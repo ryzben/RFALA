@@ -55,7 +55,7 @@ export const ecosystemAssets = [
   {
     href: "https://studio.rfala.com",
     logo: "/assets/logos/rfala-studio.svg",
-    logoClassName: "bg-ink",
+    logoClassName: "border-studio-ink bg-studio-ink",
     icon: Palette
   }
 ];

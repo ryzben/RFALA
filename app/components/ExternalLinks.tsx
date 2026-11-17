@@ -62,7 +62,9 @@ export function StudioCta({ dictionary }: { dictionary: Messages }) {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_30%,rgba(206,75,67,0.22),transparent_32%),radial-gradient(circle_at_14%_70%,rgba(47,178,132,0.18),transparent_30%)]" />
       <div className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-          <img src="/assets/logos/rfala-studio.svg" alt="RFALA Studio logo" className="h-20 w-auto shrink-0 self-start rounded-2xl sm:self-auto" />
+          <div className="flex h-28 w-full max-w-xs shrink-0 items-center justify-center overflow-hidden rounded-lg border border-studio-ink bg-studio-ink p-4 shadow-sm">
+            <img src="/assets/logos/rfala-studio.svg" alt="RFALA Studio logo" className="max-h-20 max-w-full object-contain" />
+          </div>
           <div>
             <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{cta.label}</p>
             <h2 className="max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{cta.title}</h2>

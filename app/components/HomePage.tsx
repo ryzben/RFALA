@@ -61,7 +61,7 @@ const ecosystem: { name: string; href: string; logo: string; logoClassName?: str
     name: "RFALA Studio",
     href: "https://studio.rfala.com",
     logo: "/assets/logos/rfala-studio.svg",
-    logoClassName: "bg-ink",
+    logoClassName: "border-studio-ink bg-studio-ink",
     description: "Digital marketing, branding, web development, lead generation, and creative solutions."
   }
 ];
