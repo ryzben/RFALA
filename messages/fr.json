@@ -44,7 +44,7 @@
     "aiText": "Intelligence d’apprentissage",
     "growth": "Croissance de l’écosystème",
     "stats": [
-      { "value": "30+", "label": "Ans d’expérience technologique" },
+      { "value": "25+", "label": "Ans d’expérience technologique" },
       { "value": "4", "label": "Plateformes actives" },
       { "value": "2", "label": "Continents" },
       { "value": "∞", "label": "Ambition" }

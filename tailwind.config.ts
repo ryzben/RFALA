@@ -12,7 +12,7 @@ const config: Config = {
         mint: "#72dfbd",
         gold: "#d7a847",
         sky: "#6dc8ff",
-        "studio-ink": "#0f2340"
+        "studio-ink": "#0e1a2b"
       },
       boxShadow: {
         glow: "0 0 60px rgba(47, 178, 132, 0.25)",
