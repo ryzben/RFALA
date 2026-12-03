@@ -40,6 +40,68 @@ export function StatusBadgeLight({ children }: { children: string }) {
   );
 }
 
+/** One entry of `ecosystem.items` in the messages. Cards with a brand accent also carry a tagline and their own button label. */
+export type EcosystemItem = { name: string; description: string; badge?: string; tagline?: string; cta?: string };
+
+export type EcosystemAccentKey = "wateragent" | "studio";
+
+/**
+ * Brand accents for the WaterAgent and RFALA Studio ecosystem cards.
+ * WaterAgent: teal #2EE6D6 + amber #FFB547 (wateragent.net/icon.svg). RFALA Studio: navy #0E1A2B + red #CE4B43.
+ * `dark` is for the ink pages (/ecosystem); `light` is for the white homepage cards, where text uses deeper shades
+ * of the same hues to stay readable. Class names are written out in full so Tailwind can find them.
+ */
+export const ecosystemAccents = {
+  wateragent: {
+    dark: {
+      article: "border-[#2EE6D6]/30 hover:border-[#2EE6D6]/60",
+      badge: "border-[#FFB547]/40 bg-[#FFB547]/10 text-[#FFB547]",
+      tagline: "text-[#2EE6D6]",
+      cta: "text-[#2EE6D6] hover:text-[#FFB547]"
+    },
+    light: {
+      article: "border-[#2EE6D6]/50 hover:border-[#2EE6D6]",
+      badge: "border-[#FFB547]/60 bg-[#FFB547]/15 text-[#7A4F00]",
+      tagline: "text-[#0B7A72]",
+      cta: "text-[#0B7A72] hover:text-[#7A4F00]"
+    },
+    bar: "from-[#2EE6D6] to-[#FFB547]",
+    dot: "bg-[#FFB547]"
+  },
+  studio: {
+    dark: {
+      article: "border-[#CE4B43]/35 bg-[#0E1A2B]/70 hover:border-[#CE4B43]/70",
+      badge: "border-[#CE4B43]/50 bg-[#CE4B43]/15 text-[#F08A82]",
+      tagline: "text-[#F08A82]",
+      cta: "text-[#F08A82] hover:text-white"
+    },
+    light: {
+      article: "border-[#CE4B43]/40 hover:border-[#CE4B43]",
+      badge: "border-[#CE4B43]/40 bg-[#CE4B43]/10 text-[#0E1A2B]",
+      tagline: "text-[#B33A33]",
+      cta: "text-[#B33A33] hover:text-[#0E1A2B]"
+    },
+    bar: "from-[#0E1A2B] via-[#CE4B43] to-[#CE4B43]",
+    dot: "bg-[#CE4B43]"
+  }
+} as const;
+
+/** Status pill in a card's brand colours. */
+export function BrandBadge({ accent, tone, children }: { accent: EcosystemAccentKey; tone: "dark" | "light"; children: string }) {
+  const a = ecosystemAccents[accent];
+  return (
+    <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${a[tone].badge}`}>
+      <span aria-hidden="true" className={`size-1.5 rounded-full ${a.dot}`} />
+      <span className="text-[0.66rem] font-extrabold uppercase tracking-[0.2em]">{children}</span>
+    </span>
+  );
+}
+
+/** Thin gradient strip along the top of a brand-accented card; the card needs `relative overflow-hidden`. */
+export function BrandBar({ accent }: { accent: EcosystemAccentKey }) {
+  return <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${ecosystemAccents[accent].bar}`} />;
+}
+
 /**
  * Five ecosystem cards: one column on phones; two columns from md with the first (featured) card spanning both,
  * so the rows read 1 + 2 + 2; a single row of five from xl.

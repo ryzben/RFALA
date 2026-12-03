@@ -50,7 +50,7 @@ export function WaterAgentVisual({ labels, illustrationLabel, className = "" }: 
         <div className="flex items-center gap-2 rounded-md border border-gold/40 bg-gold/10 px-2.5 py-1.5">
           <ArrowRight className="size-3.5 shrink-0 text-gold" />
           <span className="min-w-0 truncate text-[0.62rem] font-bold text-white/85">
-            <span className="font-extrabold text-gold">{labels.nextStep}:</span> {labels.nextStepText}
+            <span className="font-extrabold text-gold">{labels.nextStep}</span> {labels.nextStepText}
           </span>
         </div>
       </div>

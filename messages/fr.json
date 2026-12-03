@@ -1,6 +1,7 @@
 {
   "_needsNativeReview": [
-    "ecosystem.items[0] (WaterAgent: description, badge)",
+    "ecosystem.items[0] (WaterAgent: badge, tagline, description, cta)",
+    "ecosystem.items[4] (RFALA Studio: badge, tagline, description, cta)",
     "contact.whatsappLabel",
     "contact.whatsappMessage",
     "products.illustration",
@@ -68,8 +69,10 @@
     "items": [
       {
         "name": "WaterAgent",
-        "badge": "Pilote",
-        "description": "Indique quelles données sur les eaux souterraines existent pour un lieu au Maroc, ce qui manque et ce qu’il faut vérifier ensuite. Phase pilote."
+        "badge": "Pilote Maroc",
+        "tagline": "Sachez ce qui se trouve sous terre avant de forer.",
+        "description": "Aide à la décision pour les eaux souterraines au Maroc. Choisissez un site pour voir les données disponibles, sourcées et datées, ce qui manque et ce qu’il faut étudier ensuite. Vous obtenez un rapport imprimable. Pilote en cours à Oulad Teima.",
+        "cta": "Évaluer un site"
       },
       {
         "name": "Maroclist",
@@ -85,7 +88,10 @@
       },
       {
         "name": "RFALA Studio",
-        "description": "Marketing digital, branding, développement web, génération de prospects et solutions créatives."
+        "badge": "USA & Maroc",
+        "tagline": "Des solutions digitales fondées sur les données",
+        "description": "Sites web, applications, Google Ads, SEO et IA pour les entreprises en croissance, appuyés sur plus de 25 ans d’ingénierie des données. Une seule équipe senior, qui travaille en anglais, français et arabe.",
+        "cta": "Découvrir le Studio"
       }
     ]
   },
@@ -316,11 +322,11 @@
     "meta": {
       "index": {
         "title": "Produits technologiques RFALA | WaterAgent",
-        "description": "Découvrez les produits technologiques RFALA, dont WaterAgent, un outil pilote de données sur les eaux souterraines pour des lieux au Maroc."
+        "description": "Découvrez les produits technologiques RFALA, dont WaterAgent, l’aide à la décision pour les eaux souterraines au Maroc. Pilote au Maroc, à Oulad Teima."
       },
       "water": {
         "title": "WaterAgent par RFALA | Rapports de données sur les eaux souterraines au Maroc",
-        "description": "WaterAgent indique quelles données sur les eaux souterraines existent pour un lieu au Maroc, ce qui manque et ce qu’il faut vérifier ensuite, dans un rapport préliminaire imprimable. Phase pilote. Il ne prédit pas la présence d’eau souterraine."
+        "description": "WaterAgent : aide à la décision pour les eaux souterraines au Maroc. Données sourcées et datées d’un site, ce qui manque, quoi étudier ensuite. Pilote au Maroc."
       }
     },
     "visuals": {
@@ -334,7 +340,7 @@
         { "name": "Tendance régionale du stock d’eau", "available": false },
         { "name": "Puits et points de suivi", "available": false }
       ],
-      "nextStep": "Étape suivante",
+      "nextStep": "Étape suivante :",
       "nextStepText": "Consulter un hydrogéologue local qualifié",
       "evidenceAlt": "Illustration d’une synthèse des données WaterAgent, inspirée du rapport d’exemple : relief, climat et précipitations, géologie et aquifère sont disponibles ; la tendance régionale du stock d’eau ainsi que les puits et points de suivi sont manquants. Étape suivante : consulter un hydrogéologue local qualifié."
     },
@@ -344,7 +350,7 @@
       "nameHighlight": "WaterAgent",
       "badge": "Pilote en ligne · une zone test",
       "tagline": "Des rapports de données sur les eaux souterraines pour des lieux au Maroc",
-      "summary": "Choisissez un lieu au Maroc : WaterAgent indique quelles données existent pour ce lieu (relief, précipitations, géologie régionale…), ce qui manque et ce qu’il faut vérifier ensuite, dans un rapport préliminaire imprimable. Il ne prédit pas la présence d’eau souterraine. Phase pilote, sur une seule zone test.",
+      "summary": "Choisissez un lieu au Maroc : WaterAgent indique quelles données existent pour ce lieu (relief, précipitations, géologie régionale…), ce qui manque et ce qu’il faut vérifier ensuite, dans un rapport préliminaire imprimable. Il ne prédit pas la présence d’eau souterraine. Pilote à Oulad Teima, au Maroc.",
       "description": [
         "WaterAgent est une application web d’aide à la décision pour les questions d’eau souterraine au Maroc. Vous choisissez un lieu, et l’outil indique quelles données sont disponibles pour ce point : relief (altitude et pente), climat et précipitations, et contexte géologique et aquifère régional.",
         "Il indique tout aussi clairement ce qui manque, par exemple les données sur les puits voisins, et liste les vérifications à mener ensuite, comme consulter un hydrogéologue local qualifié ou demander les données existantes à l’Agence du bassin hydraulique (ABH). Le résultat est un rapport préliminaire imprimable.",

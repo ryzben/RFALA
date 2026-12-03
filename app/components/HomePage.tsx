@@ -19,7 +19,8 @@ import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
 import { AdvisorySection } from "./AdvisorySection";
 import { whatsappHref } from "../lib/contact";
-import { ProductsShowcase, StatusBadgeLight, ecosystemFeatured, ecosystemGrid } from "./ProductsShowcase";
+import { BrandBadge, BrandBar, ProductsShowcase, StatusBadgeLight, ecosystemAccents, ecosystemFeatured, ecosystemGrid } from "./ProductsShowcase";
+import type { EcosystemAccentKey, EcosystemItem } from "./ProductsShowcase";
 import { capabilitiesMobileItem, capabilitiesNav, productsMobileItem, productsNav, studioMobileItem, wateragentUrl } from "./siteNav";
 import { SocialLinks, StudioCta, StudioNavLink } from "./ExternalLinks";
 import enMessages from "../../messages/en.json";
@@ -28,14 +29,21 @@ type IconType = ComponentType<{ className?: string }>;
 type Messages = typeof enMessages;
 type Locale = "en" | "fr";
 
-/** Index-aligned with `ecosystem.items` in the messages; keep both in the same order. */
-const ecosystem: { name: string; href: string; logo: string; logoClassName?: string; description: string }[] = [
+/**
+ * Index-aligned with `ecosystem.items` in the messages; keep both in the same order.
+ * The copy here is only a fallback for a missing translation; the messages are the source of truth.
+ */
+const ecosystem: (EcosystemItem & { href: string; logo: string; logoClassName?: string; accent?: EcosystemAccentKey })[] = [
   {
     name: "WaterAgent",
     href: wateragentUrl,
     logo: "/assets/logos/wateragent.svg",
     logoClassName: "bg-white",
-    description: "Shows what groundwater evidence exists for a location in Morocco, what is missing, and what to investigate next. Pilot stage."
+    accent: "wateragent",
+    badge: "Morocco pilot",
+    tagline: "Know what lies beneath before you drill.",
+    description: "Groundwater decision support for Morocco. Pick a location to see the sourced, dated evidence that exists, what data is missing, and what to investigate next. You get a printable site report. The pilot runs in Oulad Teima.",
+    cta: "Assess a location"
   },
   {
     name: "Maroclist",
@@ -62,7 +70,11 @@ const ecosystem: { name: string; href: string; logo: string; logoClassName?: str
     href: "https://studio.rfala.com",
     logo: "/assets/logos/rfala-studio.svg",
     logoClassName: "border-studio-ink bg-studio-ink",
-    description: "Digital marketing, branding, web development, lead generation, and creative solutions."
+    accent: "studio",
+    badge: "USA & Morocco",
+    tagline: "Digital Solutions Built on Data",
+    description: "Websites, apps, Google Ads, SEO and AI for growing businesses, built on 25+ years of data engineering. One senior team works in English, French and Arabic.",
+    cta: "Visit the Studio"
   }
 ];
 
@@ -150,12 +162,10 @@ function SectionIntro({ label, title, text }: { label: string; title: string; te
 export function HomePage({ dictionary = enMessages, locale = "en" }: { dictionary?: Messages; locale?: Locale }) {
   const t = dictionary;
   const route = (path: string) => locale === "fr" ? `/fr${path === "/" ? "" : path}` : path;
-  const localizedEcosystem = ecosystem.map((item, index) => ({
-    ...item,
-    name: t.ecosystem.items[index]?.name ?? item.name,
-    description: t.ecosystem.items[index]?.description ?? item.description,
-    badge: (t.ecosystem.items[index] as { badge?: string } | undefined)?.badge
-  }));
+  const localizedEcosystem = ecosystem.map((item, index) => {
+    const copy = (t.ecosystem.items as EcosystemItem[])[index];
+    return copy ? { ...item, ...copy } : item;
+  });
   const localizedServices = services.map((item, index) => ({
     ...item,
     name: t.services.items[index]?.name ?? item.name,
@@ -346,18 +356,25 @@ export function HomePage({ dictionary = enMessages, locale = "en" }: { dictionar
           <SectionIntro label={t.ecosystem.label} title={t.ecosystem.title} text={t.ecosystem.description} />
           <div className={ecosystemGrid}>
             {localizedEcosystem.map((item, index) => {
+              const accent = item.accent ? ecosystemAccents[item.accent].light : undefined;
+              const external = item.href.startsWith("http");
               return (
-                <motion.article key={item.name} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ duration: 0.5, delay: index * 0.08 }} className={`${index === 0 ? ecosystemFeatured : ""} group flex min-h-[310px] flex-col rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald/40 hover:shadow-soft`}>
+                <motion.article key={item.name} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ duration: 0.5, delay: index * 0.08 }} className={`${index === 0 ? ecosystemFeatured : ""} group relative flex min-h-[310px] flex-col overflow-hidden rounded-lg border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft ${accent ? accent.article : "border-slate-200 hover:border-emerald/40"}`}>
+                  {item.accent ? <BrandBar accent={item.accent} /> : null}
                   <div className={`mb-6 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-slate-200 p-4 shadow-sm ${item.logoClassName ?? "bg-white"}`}>
                     <img src={item.logo} alt={`${item.name} logo`} className="max-h-20 max-w-full object-contain" />
                   </div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <h3 className="text-xl font-black text-ink">{item.name}</h3>
-                    {item.badge ? <StatusBadgeLight>{item.badge}</StatusBadgeLight> : null}
+                    {item.badge ? (
+                      item.accent ? <BrandBadge accent={item.accent} tone="light">{item.badge}</BrandBadge> : <StatusBadgeLight>{item.badge}</StatusBadgeLight>
+                    ) : null}
                   </div>
+                  {item.tagline ? <p className={`mt-2 font-bold ${accent ? accent.tagline : "text-emerald"}`}>{item.tagline}</p> : null}
                   <p className="mt-3 flex-1 text-slate-600">{item.description}</p>
-                  <a href={item.href.startsWith("/") ? route(item.href) : item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener" : undefined} className="mt-6 inline-flex items-center gap-2 font-extrabold text-emerald">
-                    {t.ecosystem.learnMore} {item.href.startsWith("http") ? <ExternalLink className="size-4" /> : <ArrowRight className="size-4" />}
+                  <a href={item.href.startsWith("/") ? route(item.href) : item.href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} className={`mt-6 inline-flex items-center gap-2 font-extrabold ${accent ? accent.cta : "text-emerald"}`}>
+                    {item.cta ?? t.ecosystem.learnMore} {external ? <ExternalLink className="size-4" /> : <ArrowRight className="size-4" />}
+                    {item.cta && external ? <span className="sr-only"> ({t.nav.productsMenu.newTab})</span> : null}
                   </a>
                 </motion.article>
               );

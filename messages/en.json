@@ -56,8 +56,10 @@
     "items": [
       {
         "name": "WaterAgent",
-        "badge": "Pilot",
-        "description": "Shows what groundwater evidence exists for a location in Morocco, what is missing, and what to investigate next. Pilot stage."
+        "badge": "Morocco pilot",
+        "tagline": "Know what lies beneath before you drill.",
+        "description": "Groundwater decision support for Morocco. Pick a location to see the sourced, dated evidence that exists, what data is missing, and what to investigate next. You get a printable site report. The pilot runs in Oulad Teima.",
+        "cta": "Assess a location"
       },
       {
         "name": "Maroclist",
@@ -73,7 +75,10 @@
       },
       {
         "name": "RFALA Studio",
-        "description": "Digital marketing, branding, web development, lead generation, and creative solutions."
+        "badge": "USA & Morocco",
+        "tagline": "Digital Solutions Built on Data",
+        "description": "Websites, apps, Google Ads, SEO and AI for growing businesses, built on 25+ years of data engineering. One senior team works in English, French and Arabic.",
+        "cta": "Visit the Studio"
       }
     ]
   },
@@ -304,11 +309,11 @@
     "meta": {
       "index": {
         "title": "RFALA Technology Products | WaterAgent",
-        "description": "Explore RFALA technology products, including WaterAgent, a pilot groundwater evidence tool for locations in Morocco."
+        "description": "Explore RFALA technology products, including WaterAgent, groundwater decision support for Morocco. Morocco pilot in Oulad Teima."
       },
       "water": {
         "title": "WaterAgent by RFALA | Groundwater Evidence Reports for Morocco",
-        "description": "WaterAgent shows what groundwater evidence exists for a location in Morocco, what is missing, and what to investigate next, in a printable preliminary report. Pilot stage. It does not predict groundwater."
+        "description": "WaterAgent: groundwater decision support for Morocco. See the sourced, dated evidence for a site, what data is missing and what to check next. Morocco pilot."
       }
     },
     "visuals": {
@@ -322,7 +327,7 @@
         { "name": "Regional water-storage trend", "available": false },
         { "name": "Wells and monitoring points", "available": false }
       ],
-      "nextStep": "Next step",
+      "nextStep": "Next step:",
       "nextStepText": "Consult a qualified local hydrogeologist",
       "evidenceAlt": "Illustration of a WaterAgent evidence summary, modelled on the sample report: terrain, climate and rainfall, and geology and aquifer are available; regional water-storage trend and wells and monitoring points are missing. Next step: consult a qualified local hydrogeologist."
     },
@@ -332,7 +337,7 @@
       "nameHighlight": "WaterAgent",
       "badge": "Live pilot · One test area",
       "tagline": "Groundwater evidence reports for locations in Morocco",
-      "summary": "Pick a location in Morocco and WaterAgent shows which evidence exists for it, such as terrain, rainfall, and regional geology, what is missing, and what to investigate next, in a printable preliminary report. It does not predict groundwater. Pilot stage, covering one test area.",
+      "summary": "Pick a location in Morocco and WaterAgent shows which evidence exists for it, such as terrain, rainfall, and regional geology, what is missing, and what to investigate next, in a printable preliminary report. It does not predict groundwater. Pilot in Oulad Teima, Morocco.",
       "description": [
         "WaterAgent is a decision-support web app for groundwater questions in Morocco. You pick a location, and it reports which evidence is available for that spot: terrain (elevation and slope), climate and rainfall, and regional geology and aquifer context.",
         "It is just as clear about what is missing, such as records of nearby wells, and it lists what to investigate next, such as consulting a qualified local hydrogeologist or asking the Hydraulic Basin Agency (ABH) for existing records. The result is a printable preliminary report.",

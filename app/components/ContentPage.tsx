@@ -18,7 +18,8 @@ import {
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
-import { StatusBadge, ecosystemGrid, ecosystemFeatured } from "./ProductsShowcase";
+import { BrandBadge, BrandBar, StatusBadge, ecosystemAccents, ecosystemGrid, ecosystemFeatured } from "./ProductsShowcase";
+import type { EcosystemAccentKey, EcosystemItem } from "./ProductsShowcase";
 import { whatsappHref } from "../lib/contact";
 import { advisoryPath, capabilitiesMobileItem, capabilitiesNav, localizedPath, productsMobileItem, productsNav, studioMobileItem, wateragentUrl } from "./siteNav";
 import { SocialLinks, StudioNavLink } from "./ExternalLinks";
@@ -26,13 +27,21 @@ import type { Locale, Messages } from "./siteNav";
 type PageKind = "about" | "ecosystem" | "institute" | "services" | "vision";
 
 /** Index-aligned with `ecosystem.items` in the messages; keep both in the same order. */
-export const ecosystemAssets = [
+export const ecosystemAssets: {
+  href: string;
+  logo: string;
+  logoClassName: string;
+  icon: typeof Droplets;
+  showcased?: boolean;
+  accent?: EcosystemAccentKey;
+}[] = [
   {
     href: wateragentUrl,
     logo: "/assets/logos/wateragent.svg",
     logoClassName: "bg-white",
     icon: Droplets,
-    showcased: true
+    showcased: true,
+    accent: "wateragent"
   },
   {
     href: "https://maroclist.com",
@@ -56,7 +65,8 @@ export const ecosystemAssets = [
     href: "https://studio.rfala.com",
     logo: "/assets/logos/rfala-studio.svg",
     logoClassName: "border-studio-ink bg-studio-ink",
-    icon: Palette
+    icon: Palette,
+    accent: "studio"
   }
 ];
 
@@ -294,21 +304,28 @@ function EcosystemBody({ dictionary, locale }: { dictionary: Messages; locale: L
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">{t.ecosystem.description}</p>
         </div>
         <div className={ecosystemGrid}>
-          {t.ecosystem.items.map((item, index) => {
+          {(t.ecosystem.items as EcosystemItem[]).map((item, index) => {
             const asset = ecosystemAssets[index];
             const href = asset.href.startsWith("/") ? localizedPath(locale, asset.href) : asset.href;
+            const external = asset.href.startsWith("http");
+            const accent = asset.accent ? ecosystemAccents[asset.accent].dark : undefined;
             return (
-              <article key={item.name} className={`${index === 0 ? ecosystemFeatured : ""} group flex min-h-[310px] flex-col rounded-lg border border-white/10 bg-white/[0.08] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition hover:-translate-y-1 hover:border-mint/40 hover:bg-white/[0.12]`}>
+              <article key={item.name} className={`${index === 0 ? ecosystemFeatured : ""} group relative flex min-h-[310px] flex-col overflow-hidden rounded-lg border bg-white/[0.08] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition hover:-translate-y-1 hover:bg-white/[0.12] ${accent ? accent.article : "border-white/10 hover:border-mint/40"}`}>
+                {asset.accent ? <BrandBar accent={asset.accent} /> : null}
                 <div className={`mb-6 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-slate-200 p-4 shadow-sm ${asset.logoClassName}`}>
                   <img src={asset.logo} alt={`${item.name} logo`} className="max-h-20 max-w-full object-contain" />
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <h2 className="text-xl font-black text-white">{item.name}</h2>
-                  {"badge" in item && item.badge ? <StatusBadge>{item.badge}</StatusBadge> : null}
+                  {item.badge ? (
+                    asset.accent ? <BrandBadge accent={asset.accent} tone="dark">{item.badge}</BrandBadge> : <StatusBadge>{item.badge}</StatusBadge>
+                  ) : null}
                 </div>
+                {item.tagline ? <p className={`mt-2 font-bold ${accent ? accent.tagline : "text-mint"}`}>{item.tagline}</p> : null}
                 <p className="mt-3 flex-1 text-slate-300">{item.description}</p>
-                <Link href={href} target={asset.href.startsWith("http") ? "_blank" : undefined} rel={asset.href.startsWith("http") ? "noopener" : undefined} className="mt-6 inline-flex items-center gap-2 font-extrabold text-mint">
-                  {t.ecosystem.learnMore} {asset.href.startsWith("http") ? <ExternalLink className="size-4" /> : <ArrowRight className="size-4" />}
+                <Link href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} className={`mt-6 inline-flex items-center gap-2 font-extrabold ${accent ? accent.cta : "text-mint"}`}>
+                  {item.cta ?? t.ecosystem.learnMore} {external ? <ExternalLink className="size-4" /> : <ArrowRight className="size-4" />}
+                  {item.cta && external ? <span className="sr-only"> ({t.nav.productsMenu.newTab})</span> : null}
                 </Link>
               </article>
             );

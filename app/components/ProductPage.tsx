@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CircleCheck, ExternalLink, ShieldAlert } from "l
 import { Footer, Header, ecosystemAssets } from "./ContentPage";
 import { ProductInterestForm } from "./ProductInterestForm";
 import { DotGrid, ExternalButton, ProductVisual, ProductsShowcase, StatusBadge, gradientText, primaryButton, secondaryButton } from "./ProductsShowcase";
+import type { EcosystemItem } from "./ProductsShowcase";
 import { advisoryPath, localizedPath, productExternalLinks } from "./siteNav";
 import type { Locale, Messages, ProductKey } from "./siteNav";
 
@@ -162,7 +163,7 @@ export function ProductsIndexPage({ dictionary, locale }: { dictionary: Messages
           <SectionHeading>{t.products.index.existingTitle}</SectionHeading>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{t.products.index.existingDescription}</p>
           <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {t.ecosystem.items.map((item, index) => {
+            {(t.ecosystem.items as EcosystemItem[]).map((item, index) => {
               const asset = ecosystemAssets[index];
               // Products with their own card in the showcase above are not repeated here.
               if (asset.showcased) return null;
@@ -180,7 +181,7 @@ export function ProductsIndexPage({ dictionary, locale }: { dictionary: Messages
                     rel={external ? "noopener" : undefined}
                     className="mt-5 inline-flex items-center gap-2 font-extrabold text-mint hover:text-white"
                   >
-                    {t.ecosystem.learnMore}
+                    {item.cta ?? t.ecosystem.learnMore}
                     {external ? <ExternalLink className="size-4" /> : <ArrowRight className="size-4" />}
                     <span className="sr-only">: {item.name}{external ? ` (${t.nav.productsMenu.newTab})` : ""}</span>
                   </Link>
