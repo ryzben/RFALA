@@ -10,6 +10,22 @@
   --color-sky: #6dc8ff;
   /* RFALA Studio brand tile behind the transparent Studio logo. */
   --color-studio-ink: #0e1a2b;
+  /* Home page redesign (docs/design/home-redesign-brief.md). Gold is the only accent for RFALA itself. */
+  --color-rf-ink: #0b1220;
+  --color-rf-deep: #0f1726;
+  --color-rf-panel: #121a2a;
+  --color-rf-line: #243047;
+  --color-rf-rule: #1e2738;
+  --color-rf-ivory: #f7f5f0;
+  --color-rf-sand: #e4dfd3;
+  --color-rf-muted: #c7ccd6;
+  --color-rf-subtle: #8a93a3;
+  --color-rf-slate: #4a5263;
+  --color-rf-gold: #c9a45c;
+  --color-rf-gold-light: #e2c285;
+  /* Darker gold for small labels on ivory, where #c9a45c and the mock-up's #9a7a3a fall below 4.5:1. */
+  --color-rf-gold-deep: #8a6a20;
+  --font-times: "Times New Roman", var(--font-tinos), Times, serif;
   --shadow-glow: 0 0 60px rgba(47, 178, 132, 0.25);
   --shadow-soft: 0 24px 80px rgba(7, 20, 38, 0.16);
 }

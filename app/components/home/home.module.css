@@ -1,0 +1,88 @@
+/*
+ * Motion for the home page (docs/design/home-redesign-brief.md).
+ * Everything here is decoration: the page reads the same with all of it switched off,
+ * and prefers-reduced-motion switches it off (the global rule in globals.css also shortens animations).
+ */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dashed outer orbit of the strengths ring: one turn every 90 s around the centre of the 560 × 560 viewBox. */
+.orbit {
+  transform-box: view-box;
+  transform-origin: 280px 280px;
+  animation: spin 90s linear infinite;
+}
+
+/* Satellite dot of the header logo: one turn every 14 s around the centre of the 40 × 40 viewBox. */
+.satellite {
+  transform-box: view-box;
+  transform-origin: 20px 20px;
+  animation: spin 14s linear infinite;
+}
+
+/*
+ * Gold dots travelling outward along the six spokes. Each dot sits at the spoke's inner end and moves by
+ * (--dx, --dy) in viewBox units; --delay staggers them by 0.5 s.
+ */
+@keyframes pulse {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+.pulse {
+  opacity: 0;
+  animation: pulse 3s linear infinite;
+  animation-delay: var(--delay);
+}
+
+/* A strength on the ring. Scale and colour changes take about 350 ms, as in the mock-up. */
+.node {
+  transition:
+    transform 0.35s ease-out,
+    opacity 0.35s ease-out;
+}
+
+.node:hover {
+  transform: translate(-50%, -50%) scale(1.08) !important;
+}
+
+.nodeCircle,
+.nodeText {
+  transition:
+    color 0.35s ease-out,
+    border-color 0.35s ease-out,
+    box-shadow 0.35s ease-out;
+}
+
+/* Strengths ring after the visitor presses its pause button: the orbit stops where it is and the pulses go. */
+.paused .orbit {
+  animation-play-state: paused;
+}
+
+.paused .pulse {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .satellite {
+    animation: none;
+  }
+
+  .pulse {
+    display: none;
+  }
+}

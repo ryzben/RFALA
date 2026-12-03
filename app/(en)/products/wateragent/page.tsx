@@ -1,6 +1,6 @@
-import { ProductPage } from "../../components/ProductPage";
-import { productPageMetadata } from "../../lib/productMeta";
-import enMessages from "../../../messages/en.json";
+import { ProductPage } from "../../../components/ProductPage";
+import { productPageMetadata } from "../../../lib/productMeta";
+import enMessages from "../../../../messages/en.json";
 
 export const metadata = productPageMetadata("water", "en");
 

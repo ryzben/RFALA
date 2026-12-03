@@ -3,9 +3,9 @@ import { pageMeta } from "../lib/pageMeta";
 import frMessages from "../../messages/fr.json";
 
 export const metadata = pageMeta("/", "fr", {
-  title: "RFALA | Partenaire d'innovation IA",
-  description:
-    "RFALA aide les entreprises, startups et institutions à concevoir, construire et déployer des systèmes et applications intelligentes basés sur l'IA, de la stratégie et l'audit IA aux plateformes de données et à l'ingénierie IA sur mesure."
+  title: "RFALA | Le conseil des grands cabinets pour les petites entreprises",
+  // The hero subhead, so search results and the page say the same thing (149 characters).
+  description: frMessages.home.hero.subhead
 });
 
 export default function FrenchHome() {

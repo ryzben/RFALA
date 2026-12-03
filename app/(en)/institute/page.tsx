@@ -1,6 +1,6 @@
-import { ContentPage } from "../components/ContentPage";
-import enMessages from "../../messages/en.json";
-import { pageMeta } from "../lib/pageMeta";
+import { ContentPage } from "../../components/ContentPage";
+import enMessages from "../../../messages/en.json";
+import { pageMeta } from "../../lib/pageMeta";
 
 export const metadata = pageMeta("/institute", "en", {
   title: "RFALA Institute | Guided Learning for the AI Era",

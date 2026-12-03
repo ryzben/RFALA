@@ -51,36 +51,3 @@ export function SocialLinks({ dictionary }: { dictionary: Messages }) {
     </div>
   );
 }
-
-/** Short home-page call to action for RFALA Studio. */
-export function StudioCta({ dictionary }: { dictionary: Messages }) {
-  const t = dictionary;
-  const cta = t.studioCta;
-
-  return (
-    <section id="studio" className="relative isolate overflow-hidden bg-ink py-20 text-white">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_30%,rgba(206,75,67,0.22),transparent_32%),radial-gradient(circle_at_14%_70%,rgba(47,178,132,0.18),transparent_30%)]" />
-      <div className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-          <div className="flex h-28 w-full max-w-xs shrink-0 items-center justify-center overflow-hidden rounded-lg border border-studio-ink bg-studio-ink p-4 shadow-sm">
-            <img src="/assets/logos/rfala-studio.svg" alt="RFALA Studio logo" className="max-h-20 max-w-full object-contain" />
-          </div>
-          <div>
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{cta.label}</p>
-            <h2 className="max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{cta.title}</h2>
-          </div>
-        </div>
-        <a
-          href={studioUrl}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald px-8 py-4 text-sm font-extrabold text-white shadow-[0_0_32px_rgba(47,178,132,0.35)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_48px_rgba(47,178,132,0.5)]"
-        >
-          {cta.cta}
-          <ExternalLink className="size-4" aria-hidden="true" />
-          <span className="sr-only">({t.nav.productsMenu.newTab})</span>
-        </a>
-      </div>
-    </section>
-  );
-}

@@ -1,6 +1,6 @@
-import { ContentPage } from "../components/ContentPage";
-import enMessages from "../../messages/en.json";
-import { pageMeta } from "../lib/pageMeta";
+import { ContentPage } from "../../components/ContentPage";
+import enMessages from "../../../messages/en.json";
+import { pageMeta } from "../../lib/pageMeta";
 
 export const metadata = pageMeta("/vision", "en", {
   title: "RFALA Vision | Technology, Innovation, and Education",

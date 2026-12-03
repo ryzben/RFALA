@@ -1,6 +1,6 @@
-import { PrivacyPage } from "../components/PrivacyPage";
-import { pageMeta } from "../lib/pageMeta";
-import enMessages from "../../messages/en.json";
+import { PrivacyPage } from "../../components/PrivacyPage";
+import { pageMeta } from "../../lib/pageMeta";
+import enMessages from "../../../messages/en.json";
 
 export const metadata = pageMeta("/privacy", "en", {
   title: enMessages.privacy.meta.title,

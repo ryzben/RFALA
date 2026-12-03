@@ -1,6 +1,6 @@
-import { AdvisoryPage } from "../../components/AdvisoryPage";
-import { productPageMetadata } from "../../lib/productMeta";
-import enMessages from "../../../messages/en.json";
+import { AdvisoryPage } from "../../../components/AdvisoryPage";
+import { productPageMetadata } from "../../../lib/productMeta";
+import enMessages from "../../../../messages/en.json";
 
 export const metadata = productPageMetadata("advisory", "en");
 

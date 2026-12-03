@@ -22,21 +22,203 @@
       "advisory": "Technology & Product Advisory"
     }
   },
-  "hero": {
-    "label": "Est. 2006 · Technology + AI + Innovation",
-    "title": "Transforming Ideas into Intelligent Solutions",
-    "description": "We help organizations design, build, and deploy AI-powered systems, applying deep technical expertise wherever it creates the most value.",
-    "primary": "Explore Capabilities",
-    "secondary": "Get in Touch",
-    "aiLabel": "AI Layer",
-    "aiText": "Learning intelligence",
-    "growth": "Ecosystem Growth",
-    "stats": [
-      { "value": "25+", "label": "Years of Technology Experience" },
-      { "value": "4", "label": "Active Platforms" },
-      { "value": "2", "label": "Continents" },
-      { "value": "∞", "label": "Ambition" }
-    ]
+  "home": {
+    "brandTagline": "Consulting, data and AI",
+    "homeLabel": "RFALA home",
+    "nav": {
+      "label": "Main",
+      "services": "Services",
+      "ecosystem": "Ecosystem",
+      "method": "How we work",
+      "leadership": "Leadership",
+      "language": "Language"
+    },
+    "bookConsultation": "Book a consultation",
+    "hero": {
+      "eyebrow": "RFALA · CONSULTING · DATA · AI · SINCE 2006",
+      "titleLead": "Big-firm consulting.",
+      "titleAccent": "Built for small businesses.",
+      "subhead": "Strategy, data and technology with the rigor of a top consulting firm, at a price growing businesses can afford. In the USA and Morocco.",
+      "secondary": "Explore the ecosystem",
+      "ledBy": "Led by",
+      "leaderName": "Dr. Abdellah Benaoussar",
+      "leaderCredential": "Doctor of Science in Computer Science"
+    },
+    "ring": {
+      "label": "RFALA strengths",
+      "core": "CORE",
+      "proofLabel": "Proof:",
+      "pause": "Pause animation",
+      "play": "Play animation",
+      "items": [
+        {
+          "name": "Business Consulting",
+          "tag": "BIG-FIRM THINKING",
+          "line": "Strategy consulting with the rigor of a top firm, priced for small and growing businesses.",
+          "proof": "a team with doctorates, 25+ years in data and industry experience with banks and insurers."
+        },
+        {
+          "name": "AI & Machine Learning",
+          "tag": "DOCTORATE-LED",
+          "line": "Models that turn raw data into decisions, led by a doctorate in computer science.",
+          "proof": "sentiment analysis and evidence engines in our own platforms."
+        },
+        {
+          "name": "Tech & Product Advisory",
+          "tag": "INDEPENDENT",
+          "line": "Independent oversight of your developers, from idea to launch.",
+          "proof": "clear requirements, priorities and quality control on every project."
+        },
+        {
+          "name": "Product Build",
+          "tag": "FULL-STACK",
+          "line": "Websites, web apps and platforms, designed, built and run in-house.",
+          "proof": "5 platforms built and operated by RFALA."
+        },
+        {
+          "name": "Growth & Marketing",
+          "tag": "ADS · SEO",
+          "line": "Google Ads, SEO and analytics, with tracking you can read.",
+          "proof": "success measures defined before launch, not after."
+        },
+        {
+          "name": "Learning",
+          "tag": "AI TRAINING",
+          "line": "AI learning pathways and bootcamps for students and teams.",
+          "proof": "RFALA Institute and 10 years of university teaching."
+        }
+      ]
+    },
+    "proof": {
+      "label": "Proof",
+      "items": [
+        {
+          "value": "25+ years",
+          "label": "in data engineering and architecture"
+        },
+        {
+          "value": "5 platforms",
+          "label": "designed, built and run in-house"
+        },
+        {
+          "value": "USA & Morocco",
+          "label": "two markets, one team"
+        },
+        {
+          "value": "EN · FR · AR",
+          "label": "we work in three languages"
+        }
+      ]
+    },
+    "ecosystem": {
+      "label": "THE ECOSYSTEM",
+      "title": "Five platforms. One standard of quality.",
+      "intro": "Every RFALA brand solves a real problem, and every one is proof of how we build for clients.",
+      "cards": [
+        {
+          "summary": "Groundwater decision support. Know what lies beneath before you drill."
+        },
+        {
+          "status": "Live",
+          "summary": "Moroccan property sellers, connected with buyers in the US and Canada.",
+          "cta": "Visit Maroclist"
+        },
+        {
+          "status": "Launching",
+          "summary": "School directory and reviews, with machine-learning sentiment analysis of what parents say.",
+          "cta": "Find a school"
+        },
+        {
+          "status": "Learning",
+          "summary": "Learning pathways for the AI era: mentorship and hands-on bootcamps.",
+          "cta": "Start learning"
+        },
+        {
+          "status": "Client work",
+          "summary": "Websites, apps, Google Ads, SEO and AI for growing businesses."
+        }
+      ]
+    },
+    "clients": {
+      "label": "FOR CLIENTS",
+      "title": "Advise. Build. Teach.",
+      "intro": "The rigor we use on our own platforms, applied to your business.",
+      "items": [
+        {
+          "kicker": "01 · ADVISE",
+          "title": "Consulting & Advisory",
+          "body": "Big-firm strategy for small businesses, plus independent oversight between you and your developers: clear requirements, priorities and a data-led roadmap.",
+          "cta": "Book a discovery session"
+        },
+        {
+          "kicker": "02 · BUILD",
+          "title": "RFALA Studio",
+          "body": "Websites, apps, Google Ads, SEO and AI systems, with tracking and success measures defined before launch.",
+          "cta": "Start a project"
+        },
+        {
+          "kicker": "03 · TEACH",
+          "title": "RFALA Institute",
+          "body": "AI learning pathways and bootcamps for students and teams, built around real projects and mentorship.",
+          "cta": "Explore the Institute"
+        }
+      ]
+    },
+    "method": {
+      "title": "Quality first, measured from day one.",
+      "intro": "Every signed project gets full quality, whatever its size. Our names are on it.",
+      "steps": [
+        {
+          "title": "Discover",
+          "body": "Understand the business, its data and its goals."
+        },
+        {
+          "title": "Strategize",
+          "body": "Define the solution, the scope and the success measures, in writing."
+        },
+        {
+          "title": "Build",
+          "body": "Design, develop and test, with weekly reviews."
+        },
+        {
+          "title": "Measure",
+          "body": "Launch, track the results and keep improving."
+        }
+      ]
+    },
+    "leadership": {
+      "label": "LEADERSHIP",
+      "title": "The people you meet are the people who build.",
+      "people": [
+        {
+          "name": "Dr. Abdellah Benaoussar",
+          "initials": "AB",
+          "role": "Founder & CEO",
+          "bio": "Doctor of Science in Computer Science. 25+ years in analytics, data engineering and architecture across healthcare, insurance and enterprise."
+        },
+        {
+          "name": "Dr. Houda Rabah",
+          "initials": "HR",
+          "role": "Vice President",
+          "bio": "Customer-relationship expert with experience working with major US insurers."
+        },
+        {
+          "name": "Rayane Yahya",
+          "initials": "RY",
+          "role": "IT Director",
+          "bio": "Electrical engineer leading technology and digital marketing for RFALA platforms."
+        }
+      ]
+    },
+    "vision": {
+      "label": "VISION",
+      "title": "Data and AI that solve real problems, from Morocco to the USA.",
+      "body": "In water, property, education and business. Have a challenge worth solving? Let’s talk.",
+      "cta": "Work with RFALA"
+    },
+    "footer": {
+      "copyright": "© 2026 RFALA LLC · Florida, USA"
+    }
   },
   "about": {
     "label": "About RFALA",
@@ -489,11 +671,6 @@
       "successTitle": "Thank you, your request was received.",
       "successBody": "We will reply by email to arrange a time."
     }
-  },
-  "studioCta": {
-    "label": "RFALA Studio",
-    "title": "Websites, apps, AI and digital ecosystems — built on data.",
-    "cta": "Visit RFALA Studio"
   },
   "privacy": {
     "meta": {

@@ -1,6 +1,6 @@
-import { ContentPage } from "../components/ContentPage";
-import enMessages from "../../messages/en.json";
-import { pageMeta } from "../lib/pageMeta";
+import { ContentPage } from "../../components/ContentPage";
+import enMessages from "../../../messages/en.json";
+import { pageMeta } from "../../lib/pageMeta";
 
 export const metadata = pageMeta("/about", "en", {
   title: "About RFALA | AI Innovation Partner",

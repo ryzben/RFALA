@@ -1,6 +1,6 @@
-import { ContactPage } from "../components/ContactPage";
-import enMessages from "../../messages/en.json";
-import { pageMeta } from "../lib/pageMeta";
+import { ContactPage } from "../../components/ContactPage";
+import enMessages from "../../../messages/en.json";
+import { pageMeta } from "../../lib/pageMeta";
 
 export const metadata = pageMeta("/contact", "en", {
   title: "Contact RFALA | AI Innovation Partner",

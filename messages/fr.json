@@ -9,7 +9,8 @@
     "products.meta.water",
     "products.visuals.evidenceTitle, available, missing, evidence, nextStep, nextStepText, evidenceAlt",
     "products.water (all strings)",
-    "forms.water.title, forms.water.intro"
+    "forms.water.title, forms.water.intro",
+    "home (all strings)"
   ],
   "locale": "fr",
   "nav": {
@@ -34,21 +35,203 @@
       "advisory": "Conseil en technologie et produit"
     }
   },
-  "hero": {
-    "label": "Technologie + IA + Innovation + Éducation",
-    "title": "Transformer les idées en solutions intelligentes",
-    "description": "Nous aidons les organisations à concevoir, construire et déployer des systèmes alimentés par l’IA, en appliquant une expertise technique approfondie là où elle crée le plus de valeur.",
-    "primary": "Explorer nos expertises",
-    "secondary": "Nous contacter",
-    "aiLabel": "Couche IA",
-    "aiText": "Intelligence d’apprentissage",
-    "growth": "Croissance de l’écosystème",
-    "stats": [
-      { "value": "25+", "label": "Ans d’expérience technologique" },
-      { "value": "4", "label": "Plateformes actives" },
-      { "value": "2", "label": "Continents" },
-      { "value": "∞", "label": "Ambition" }
-    ]
+  "home": {
+    "brandTagline": "Conseil, données et IA",
+    "homeLabel": "Accueil RFALA",
+    "nav": {
+      "label": "Principale",
+      "services": "Services",
+      "ecosystem": "Écosystème",
+      "method": "Notre méthode",
+      "leadership": "Direction",
+      "language": "Langue"
+    },
+    "bookConsultation": "Réserver une consultation",
+    "hero": {
+      "eyebrow": "RFALA · CONSEIL · DATA · IA · DEPUIS 2006",
+      "titleLead": "Le conseil des grands cabinets.",
+      "titleAccent": "Pensé pour les petites entreprises.",
+      "subhead": "Stratégie, données et technologie avec la rigueur d’un grand cabinet, à un prix accessible aux entreprises en croissance. Aux États-Unis et au Maroc.",
+      "secondary": "Découvrir l’écosystème",
+      "ledBy": "Dirigé par",
+      "leaderName": "Dr. Abdellah Benaoussar",
+      "leaderCredential": "Docteur ès sciences en informatique"
+    },
+    "ring": {
+      "label": "Les forces de RFALA",
+      "core": "CŒUR",
+      "proofLabel": "Preuve :",
+      "pause": "Mettre en pause l’animation",
+      "play": "Relancer l’animation",
+      "items": [
+        {
+          "name": "Conseil aux entreprises",
+          "tag": "RIGUEUR DE GRAND CABINET",
+          "line": "Du conseil en stratégie avec la rigueur d’un grand cabinet, à un prix adapté aux petites entreprises et aux entreprises en croissance.",
+          "proof": "une équipe de docteurs, plus de 25 ans dans la donnée et une expérience auprès de banques et d’assureurs."
+        },
+        {
+          "name": "IA et apprentissage automatique",
+          "tag": "PILOTÉ PAR UN DOCTEUR",
+          "line": "Des modèles qui transforment les données brutes en décisions, sous la direction d’un docteur en informatique.",
+          "proof": "analyse de sentiment et moteurs de données probantes dans nos propres plateformes."
+        },
+        {
+          "name": "Conseil tech et produit",
+          "tag": "INDÉPENDANT",
+          "line": "Une supervision indépendante de vos développeurs, de l’idée au lancement.",
+          "proof": "des exigences claires, des priorités et un contrôle qualité sur chaque projet."
+        },
+        {
+          "name": "Développement produit",
+          "tag": "FULL-STACK",
+          "line": "Sites web, applications web et plateformes, conçus, développés et exploités en interne.",
+          "proof": "5 plateformes développées et exploitées par RFALA."
+        },
+        {
+          "name": "Croissance et marketing",
+          "tag": "ADS · SEO",
+          "line": "Google Ads, SEO et analytique, avec un suivi lisible.",
+          "proof": "des indicateurs de réussite définis avant le lancement, pas après."
+        },
+        {
+          "name": "Formation",
+          "tag": "FORMATION IA",
+          "line": "Parcours d’apprentissage et bootcamps IA pour étudiants et équipes.",
+          "proof": "RFALA Institute et 10 ans d’enseignement universitaire."
+        }
+      ]
+    },
+    "proof": {
+      "label": "Preuves",
+      "items": [
+        {
+          "value": "25+ ans",
+          "label": "dans l’ingénierie et l’architecture des données"
+        },
+        {
+          "value": "5 plateformes",
+          "label": "conçues, développées et exploitées en interne"
+        },
+        {
+          "value": "États-Unis & Maroc",
+          "label": "deux marchés, une seule équipe"
+        },
+        {
+          "value": "EN · FR · AR",
+          "label": "nous travaillons en trois langues"
+        }
+      ]
+    },
+    "ecosystem": {
+      "label": "L’ÉCOSYSTÈME",
+      "title": "Cinq plateformes. Une même exigence de qualité.",
+      "intro": "Chaque marque RFALA résout un vrai problème, et chacune montre comment nous construisons pour nos clients.",
+      "cards": [
+        {
+          "summary": "Aide à la décision pour les eaux souterraines. Sachez ce qui se trouve sous terre avant de forer."
+        },
+        {
+          "status": "En ligne",
+          "summary": "Des vendeurs immobiliers marocains mis en relation avec des acheteurs aux États-Unis et au Canada.",
+          "cta": "Visiter Maroclist"
+        },
+        {
+          "status": "Lancement",
+          "summary": "Annuaire et avis d’écoles, avec une analyse de sentiment par apprentissage automatique de ce que disent les parents.",
+          "cta": "Trouver une école"
+        },
+        {
+          "status": "Formation",
+          "summary": "Des parcours d’apprentissage pour l’ère de l’IA : mentorat et bootcamps pratiques.",
+          "cta": "Commencer à apprendre"
+        },
+        {
+          "status": "Projets clients",
+          "summary": "Sites web, applications, Google Ads, SEO et IA pour les entreprises en croissance."
+        }
+      ]
+    },
+    "clients": {
+      "label": "POUR NOS CLIENTS",
+      "title": "Conseiller. Construire. Former.",
+      "intro": "La rigueur que nous appliquons à nos propres plateformes, au service de votre entreprise.",
+      "items": [
+        {
+          "kicker": "01 · CONSEILLER",
+          "title": "Conseil et accompagnement",
+          "body": "Une stratégie de grand cabinet pour les petites entreprises, et une supervision indépendante entre vous et vos développeurs : des exigences claires, des priorités et une feuille de route fondée sur les données.",
+          "cta": "Réserver une séance découverte"
+        },
+        {
+          "kicker": "02 · CONSTRUIRE",
+          "title": "RFALA Studio",
+          "body": "Sites web, applications, Google Ads, SEO et systèmes d’IA, avec un suivi et des indicateurs de réussite définis avant le lancement.",
+          "cta": "Lancer un projet"
+        },
+        {
+          "kicker": "03 · FORMER",
+          "title": "RFALA Institute",
+          "body": "Parcours d’apprentissage et bootcamps IA pour étudiants et équipes, construits autour de projets réels et de mentorat.",
+          "cta": "Découvrir l’Institute"
+        }
+      ]
+    },
+    "method": {
+      "title": "La qualité d’abord, mesurée dès le premier jour.",
+      "intro": "Chaque projet signé reçoit la même qualité, quelle que soit sa taille. Nos noms y sont associés.",
+      "steps": [
+        {
+          "title": "Découvrir",
+          "body": "Comprendre l’entreprise, ses données et ses objectifs."
+        },
+        {
+          "title": "Définir la stratégie",
+          "body": "Définir la solution, le périmètre et les indicateurs de réussite, par écrit."
+        },
+        {
+          "title": "Construire",
+          "body": "Concevoir, développer et tester, avec des revues hebdomadaires."
+        },
+        {
+          "title": "Mesurer",
+          "body": "Lancer, suivre les résultats et continuer à améliorer."
+        }
+      ]
+    },
+    "leadership": {
+      "label": "DIRECTION",
+      "title": "Les personnes que vous rencontrez sont celles qui construisent.",
+      "people": [
+        {
+          "name": "Dr. Abdellah Benaoussar",
+          "initials": "AB",
+          "role": "Fondateur et PDG",
+          "bio": "Docteur ès sciences en informatique. Plus de 25 ans en analytique, ingénierie et architecture des données, dans la santé, l’assurance et les grandes entreprises."
+        },
+        {
+          "name": "Dr. Houda Rabah",
+          "initials": "HR",
+          "role": "Vice-présidente",
+          "bio": "Experte de la relation client, avec une expérience auprès de grands assureurs américains."
+        },
+        {
+          "name": "Rayane Yahya",
+          "initials": "RY",
+          "role": "Directeur informatique",
+          "bio": "Ingénieur électricien, il dirige la technologie et le marketing digital des plateformes RFALA."
+        }
+      ]
+    },
+    "vision": {
+      "label": "VISION",
+      "title": "Des données et une IA qui résolvent de vrais problèmes, du Maroc aux États-Unis.",
+      "body": "Dans l’eau, l’immobilier, l’éducation et les affaires. Vous avez un défi qui mérite d’être relevé ? Parlons-en.",
+      "cta": "Travailler avec RFALA"
+    },
+    "footer": {
+      "copyright": "© 2026 RFALA LLC · Floride, États-Unis"
+    }
   },
   "about": {
     "label": "À propos de RFALA",
@@ -502,11 +685,6 @@
       "successTitle": "Merci, votre demande a bien été reçue.",
       "successBody": "Nous vous répondrons par e-mail pour convenir d’un créneau."
     }
-  },
-  "studioCta": {
-    "label": "RFALA Studio",
-    "title": "Sites web, applications, IA et écosystèmes digitaux — construits sur la donnée.",
-    "cta": "Découvrir RFALA Studio"
   },
   "privacy": {
     "meta": {
