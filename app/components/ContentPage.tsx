@@ -21,7 +21,7 @@ import { whatsappHref } from "../lib/contact";
 import { capabilitiesMobileItem, capabilitiesNav, localizedPath, productsMobileItem, productsNav, studioMobileItem, wateragentUrl } from "./siteNav";
 import { SocialLinks, StudioNavLink } from "./ExternalLinks";
 import type { Locale, Messages } from "./siteNav";
-type PageKind = "about" | "institute" | "vision";
+type PageKind = "institute" | "vision";
 
 /** Index-aligned with `ecosystem.items` in the messages; keep both in the same order. */
 export const ecosystemAssets: {
@@ -88,7 +88,7 @@ export function Header({ dictionary, locale }: { dictionary: Messages; locale: L
   const products = productsNav(t, locale);
   const capabilities = capabilitiesNav(t, locale);
   const navItems = [
-    { href: localizedPath(locale, "/about"), label: t.nav.about },
+    { href: localizedPath(locale, "/leadership"), label: t.home.nav.leadership },
     { href: localizedPath(locale, "/ecosystem"), label: t.nav.ecosystem },
     { href: localizedPath(locale, "/institute"), label: t.nav.institute },
     productsMobileItem(products),
@@ -105,7 +105,7 @@ export function Header({ dictionary, locale }: { dictionary: Messages; locale: L
           <img src="/assets/logos/rfala-logo.png" alt="RFALA" className="h-14 w-52 object-contain sm:h-16 sm:w-60" />
         </Link>
         <div className="hidden items-center gap-5 whitespace-nowrap text-sm font-bold text-white/80 lg:flex xl:gap-7">
-          <Link href={localizedPath(locale, "/about")} className="transition hover:text-mint">{t.nav.about}</Link>
+          <Link href={localizedPath(locale, "/leadership")} className="transition hover:text-mint">{t.home.nav.leadership}</Link>
           <Link href={localizedPath(locale, "/ecosystem")} className="transition hover:text-mint">{t.nav.ecosystem}</Link>
           <Link href={localizedPath(locale, "/institute")} className="transition hover:text-mint">{t.nav.institute}</Link>
           <NavDropdown nav={products} />
@@ -121,7 +121,7 @@ export function Header({ dictionary, locale }: { dictionary: Messages; locale: L
   );
 }
 
-function PageHero({ dictionary, locale, kind }: { dictionary: Messages; locale: Locale; kind: Exclude<PageKind, "about"> }) {
+function PageHero({ dictionary, locale, kind }: { dictionary: Messages; locale: Locale; kind: PageKind }) {
   const t = dictionary;
   const page = t.pages[kind];
 
@@ -186,7 +186,7 @@ export function Footer({ dictionary, locale }: { dictionary: Messages; locale: L
           <h3 className="mb-4 font-black">{t.footer.quickLinks}</h3>
           <div className="grid gap-2 text-slate-400">
             <Link href={localizedPath(locale, "/")} className="hover:text-mint">{t.nav.home}</Link>
-            <Link href={localizedPath(locale, "/about")} className="hover:text-mint">{t.nav.about}</Link>
+            <Link href={localizedPath(locale, "/leadership")} className="hover:text-mint">{t.home.nav.leadership}</Link>
             <Link href={localizedPath(locale, "/ecosystem")} className="hover:text-mint">{t.nav.ecosystem}</Link>
             <Link href={localizedPath(locale, "/institute")} className="hover:text-mint">{t.nav.institute}</Link>
             <Link href={localizedPath(locale, "/products")} className="hover:text-mint">{t.nav.products}</Link>
@@ -211,63 +211,6 @@ export function Footer({ dictionary, locale }: { dictionary: Messages; locale: L
         </div>
       </div>
     </footer>
-  );
-}
-
-const teamMembers = [
-  { name: "Dr. Abdellah", role: "Founder", description: "Visionary behind RFALA. Leading the ecosystem strategy, partnerships, and long-term direction since ryztech.com in 2006.", initials: "AB", gradient: "from-emerald to-sky" },
-  { name: "Dr. Houda", role: "VP Customer Satisfaction", description: "Ensures every client, partner, and community member has an exceptional experience across all RFALA initiatives.", initials: "HO", gradient: "from-sky to-mint" },
-  { name: "Ilyass", role: "Digital Marketing Director", description: "Leads RFALA's digital marketing strategy, brand growth, and online presence across all platforms and initiatives.", initials: "IL", gradient: "from-gold to-emerald" },
-  { name: "Rayan", role: "IT Director", description: "Drives the technical architecture and engineering across RFALA's platforms, products, and digital infrastructure.", initials: "RA", gradient: "from-sky to-emerald" }
-];
-
-function AboutBody({ dictionary }: { dictionary: Messages }) {
-  const t = dictionary;
-
-  return (
-    <>
-      <section className="relative isolate overflow-hidden bg-ink py-24 text-white">
-        <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_16%,rgba(47,178,132,0.22),transparent_28%),radial-gradient(circle_at_82%_20%,rgba(109,200,255,0.16),transparent_26%),linear-gradient(135deg,#071426_0%,#102c3b_52%,#0f172a_100%)]" />
-        <div className="absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:72px_72px]" />
-        <div className="mx-auto grid w-[min(1120px,calc(100%-32px))] gap-12 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{t.about.label}</p>
-            <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">{t.about.title}</h1>
-          </div>
-          <div className="space-y-6 rounded-2xl border border-white/10 bg-white/[0.08] p-6 text-lg leading-8 text-slate-300 shadow-[0_24px_90px_rgba(0,0,0,0.28)] backdrop-blur-2xl sm:p-8">
-            {t.about.paragraphs.map((paragraph, index) => (
-              <p key={paragraph} className={index === t.about.paragraphs.length - 1 ? "font-extrabold text-white" : undefined}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-24">
-        <div className="mx-auto w-[min(1120px,calc(100%-32px))]">
-          <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-emerald">The Team</p>
-          <h2 className="mb-4 text-4xl font-black leading-tight tracking-tight text-ink sm:text-5xl">People behind RFALA</h2>
-          <p className="mb-14 max-w-2xl text-lg leading-8 text-slate-600">A small, focused team with over 20 years of combined experience in technology, business, and digital innovation.</p>
-          <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
-            {teamMembers.map((member) => (
-              <div key={member.name} className="group rounded-xl border border-slate-200 bg-slate-50 p-8 transition hover:border-emerald/40 hover:bg-white hover:shadow-lg">
-                <div className={`mb-6 grid size-16 place-items-center rounded-xl bg-gradient-to-br ${member.gradient} text-xl font-black text-white shadow-sm`}>
-                  {member.initials}
-                </div>
-                <h3 className="text-xl font-black text-ink">{member.name}</h3>
-                <p className="mb-3 text-sm font-bold uppercase tracking-widest text-emerald">{member.role}</p>
-                <p className="leading-7 text-slate-600">{member.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 rounded-xl border border-slate-200 bg-slate-50 p-8 sm:p-10">
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-emerald">Leadership & Industry Experience</p>
-            <h3 className="mb-4 text-2xl font-black leading-tight tracking-tight text-ink sm:text-3xl">Grounded in real-world enterprise experience</h3>
-            <p className="max-w-3xl text-lg leading-8 text-slate-600">RFALA's founder and co-founder bring hands-on professional consulting and enterprise experience across the Government, Healthcare, Financial Services, and Manufacturing sectors. Years spent working inside large organizations taught us how businesses actually adopt technology, and where AI initiatives succeed or stall. That real-world exposure shapes everything RFALA builds: practical, industry-ready AI solutions designed for how organizations really operate.</p>
-          </div>
-        </div>
-      </section>
-    </>
   );
 }
 
@@ -349,7 +292,6 @@ export function ContentPage({ dictionary, locale, kind }: { dictionary: Messages
   return (
     <main className="min-h-screen bg-ink text-white">
       <Header dictionary={dictionary} locale={locale} />
-      {kind === "about" ? <AboutBody dictionary={dictionary} /> : null}
       {kind === "institute" ? <InstituteBody dictionary={dictionary} /> : null}
       {kind === "vision" ? <VisionBody dictionary={dictionary} /> : null}
       <Footer dictionary={dictionary} locale={locale} />

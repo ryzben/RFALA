@@ -12,7 +12,10 @@ const nextConfig: NextConfig = {
       { source: "/fr/products/water-intelligence", destination: "/fr/products/wateragent", permanent: true },
       // CareerAI was withdrawn; send its old pages to the products overview.
       { source: "/products/careerai", destination: "/products", permanent: true },
-      { source: "/fr/products/careerai", destination: "/fr/products", permanent: true }
+      { source: "/fr/products/careerai", destination: "/fr/products", permanent: true },
+      // The About page was replaced by the Leadership page.
+      { source: "/about", destination: "/leadership", permanent: true },
+      { source: "/fr/about", destination: "/fr/leadership", permanent: true }
     ];
   }
 };

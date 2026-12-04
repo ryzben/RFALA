@@ -25,7 +25,7 @@ export function ContactPage({ dictionary, locale }: { dictionary: Messages; loca
   const products = productsNav(t, locale);
   const capabilities = capabilitiesNav(t, locale);
   const navItems = [
-    { href: locale === "fr" ? "/fr/about" : "/about", label: t.nav.about },
+    { href: locale === "fr" ? "/fr/leadership" : "/leadership", label: t.home.nav.leadership },
     { href: locale === "fr" ? "/fr/ecosystem" : "/ecosystem", label: t.nav.ecosystem },
     { href: locale === "fr" ? "/fr/institute" : "/institute", label: t.nav.institute },
     productsMobileItem(products),
@@ -43,7 +43,7 @@ export function ContactPage({ dictionary, locale }: { dictionary: Messages; loca
             <img src="/assets/logos/rfala-logo.png" alt="RFALA" className="h-14 w-52 object-contain sm:h-16 sm:w-60" />
           </Link>
           <div className="hidden items-center gap-5 whitespace-nowrap text-sm font-bold text-white/80 lg:flex xl:gap-7">
-            <Link href={locale === "fr" ? "/fr/about" : "/about"} className="transition hover:text-mint">{t.nav.about}</Link>
+            <Link href={locale === "fr" ? "/fr/leadership" : "/leadership"} className="transition hover:text-mint">{t.home.nav.leadership}</Link>
             <Link href={locale === "fr" ? "/fr/ecosystem" : "/ecosystem"} className="transition hover:text-mint">{t.nav.ecosystem}</Link>
             <Link href={locale === "fr" ? "/fr/institute" : "/institute"} className="transition hover:text-mint">{t.nav.institute}</Link>
             <NavDropdown nav={products} />

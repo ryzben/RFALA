@@ -10,7 +10,6 @@ export type Locale = "en" | "fr";
  */
 export const sitePaths = [
   "/",
-  "/about",
   "/ecosystem",
   "/institute",
   "/products",
@@ -27,7 +26,7 @@ export const sitePaths = [
 export type SitePath = (typeof sitePaths)[number];
 
 /**
- * Absolute URL of a page in the given language, e.g. ("/about", "fr") -> https://www.rfala.com/fr/about.
+ * Absolute URL of a page in the given language, e.g. ("/leadership", "fr") -> https://www.rfala.com/fr/leadership.
  * The home page has no trailing slash, matching how Next.js renders the root URL in <link> tags.
  */
 export function pageUrl(path: SitePath, locale: Locale): string {

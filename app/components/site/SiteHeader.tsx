@@ -31,7 +31,6 @@ export function SiteHeader({ dictionary, locale, path, current }: SiteHeaderProp
   const mobileItems = [
     ...pages.map(({ href, label }) => ({ href, label })),
     { href: localizedPath(locale, advisoryPath), label: t.nav.capabilitiesMenu.advisory },
-    { href: localizedPath(locale, "/about"), label: t.nav.about },
     productsMobileItem(productsNav(t, locale)),
     studioMobileItem(t),
     { href: localizedPath(locale, "/contact"), label: t.nav.contact }

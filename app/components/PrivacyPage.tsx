@@ -15,7 +15,7 @@ export function PrivacyPage({ dictionary, locale }: { dictionary: Messages; loca
   const t = dictionary;
   const page = t.privacy;
   const navItems = [
-    { href: localizedPath(locale, "/about"), label: t.nav.about },
+    { href: localizedPath(locale, "/leadership"), label: t.home.nav.leadership },
     { href: localizedPath(locale, "/ecosystem"), label: t.nav.ecosystem },
     { href: localizedPath(locale, "/institute"), label: t.nav.institute },
     productsMobileItem(productsNav(t, locale)),
@@ -33,7 +33,7 @@ export function PrivacyPage({ dictionary, locale }: { dictionary: Messages; loca
             <img src="/assets/logos/rfala-logo.png" alt="RFALA" className="h-14 w-52 object-contain sm:h-16 sm:w-60" />
           </Link>
           <div className="hidden items-center gap-5 text-sm font-bold text-white/70 lg:flex">
-            <Link href={localizedPath(locale, "/about")} className="hover:text-mint">{t.nav.about}</Link>
+            <Link href={localizedPath(locale, "/leadership")} className="hover:text-mint">{t.home.nav.leadership}</Link>
             <Link href={localizedPath(locale, "/ecosystem")} className="hover:text-mint">{t.nav.ecosystem}</Link>
             <Link href={localizedPath(locale, "/contact")} className="hover:text-mint">{t.nav.contact}</Link>
           </div>
