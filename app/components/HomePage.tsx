@@ -105,7 +105,7 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
 
         {/* Proof strip */}
         <section aria-label={h.proof.label} className="bg-rf-ivory text-rf-ink">
-          <ul className={`${container} m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6 py-8`}>
+          <ul className={`${container} m-0 grid list-none grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4`}>
             {h.proof.items.map((item) => (
               <li key={item.value}>
                 <p className="m-0 text-[30px] sm:text-[34px]">{item.value}</p>
