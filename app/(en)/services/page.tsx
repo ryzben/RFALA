@@ -1,12 +1,9 @@
-import { ContentPage } from "../../components/ContentPage";
-import enMessages from "../../../messages/en.json";
+import { ServicesView } from "../../components/site/ServicesView";
 import { pageMeta } from "../../lib/pageMeta";
+import enMessages from "../../../messages/en.json";
 
-export const metadata = pageMeta("/services", "en", {
-  title: "RFALA Capabilities | AI Innovation Partner",
-  description: "Explore RFALA's capability areas: AI strategy and innovation, intelligent data platforms, AI applications, growth and digital performance, AI auditing, and custom AI engineering."
-});
+export const metadata = pageMeta("/services", "en", enMessages.servicesPage.meta);
 
 export default function ServicesPage() {
-  return <ContentPage dictionary={enMessages} locale="en" kind="services" />;
+  return <ServicesView dictionary={enMessages} locale="en" />;
 }

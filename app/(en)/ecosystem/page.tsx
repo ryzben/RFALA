@@ -1,12 +1,9 @@
-import { ContentPage } from "../../components/ContentPage";
-import enMessages from "../../../messages/en.json";
+import { EcosystemView } from "../../components/site/EcosystemView";
 import { pageMeta } from "../../lib/pageMeta";
+import enMessages from "../../../messages/en.json";
 
-export const metadata = pageMeta("/ecosystem", "en", {
-  title: "RFALA Ecosystem | Platforms, Brands, and Innovation",
-  description: "Explore the RFALA ecosystem, including RFALA Institute, RFALA Studio, Maroclist, and Islamic School Review."
-});
+export const metadata = pageMeta("/ecosystem", "en", enMessages.ecosystemPage.meta);
 
 export default function EcosystemPage() {
-  return <ContentPage dictionary={enMessages} locale="en" kind="ecosystem" />;
+  return <EcosystemView dictionary={enMessages} locale="en" />;
 }

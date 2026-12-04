@@ -5,9 +5,7 @@ import {
   Building2,
   Code2,
   Compass,
-  Database,
   Droplets,
-  ExternalLink,
   GraduationCap,
   Network,
   Palette,
@@ -18,13 +16,12 @@ import {
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
-import { BrandBadge, BrandBar, StatusBadge, ecosystemAccents, ecosystemGrid, ecosystemFeatured } from "./ProductsShowcase";
-import type { EcosystemAccentKey, EcosystemItem } from "./ProductsShowcase";
+import type { EcosystemAccentKey } from "./ProductsShowcase";
 import { whatsappHref } from "../lib/contact";
-import { advisoryPath, capabilitiesMobileItem, capabilitiesNav, localizedPath, productsMobileItem, productsNav, studioMobileItem, wateragentUrl } from "./siteNav";
+import { capabilitiesMobileItem, capabilitiesNav, localizedPath, productsMobileItem, productsNav, studioMobileItem, wateragentUrl } from "./siteNav";
 import { SocialLinks, StudioNavLink } from "./ExternalLinks";
 import type { Locale, Messages } from "./siteNav";
-type PageKind = "about" | "ecosystem" | "institute" | "services" | "vision";
+type PageKind = "about" | "institute" | "vision";
 
 /** Index-aligned with `ecosystem.items` in the messages; keep both in the same order. */
 export const ecosystemAssets: {
@@ -69,22 +66,6 @@ export const ecosystemAssets: {
     accent: "studio"
   }
 ];
-
-const serviceAssets = [
-  { icon: Compass, accent: "from-emerald to-sky" },
-  { icon: Database, accent: "from-sky to-mint" },
-  { icon: BrainCircuit, accent: "from-gold to-emerald" },
-  { icon: Rocket, accent: "from-mint to-sky" },
-  { icon: SearchCheck, accent: "from-sky to-gold" },
-  { icon: Code2, accent: "from-emerald to-gold" }
-];
-
-type SolutionScenario = {
-  title: string;
-  problem: string;
-  approach: string;
-  capabilities: string[];
-};
 
 const instituteAssets = [
   BrainCircuit,
@@ -290,52 +271,6 @@ function AboutBody({ dictionary }: { dictionary: Messages }) {
   );
 }
 
-function EcosystemBody({ dictionary, locale }: { dictionary: Messages; locale: Locale }) {
-  const t = dictionary;
-
-  return (
-    <section className="relative isolate overflow-hidden bg-ink py-24 text-white">
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_16%,rgba(47,178,132,0.22),transparent_28%),radial-gradient(circle_at_82%_20%,rgba(109,200,255,0.16),transparent_26%),linear-gradient(135deg,#071426_0%,#102c3b_52%,#0f172a_100%)]" />
-      <div className="absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:72px_72px]" />
-      <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
-        <div className="mb-12 max-w-4xl">
-          <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{t.ecosystem.label}</p>
-          <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">{t.ecosystem.title}</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">{t.ecosystem.description}</p>
-        </div>
-        <div className={ecosystemGrid}>
-          {(t.ecosystem.items as EcosystemItem[]).map((item, index) => {
-            const asset = ecosystemAssets[index];
-            const href = asset.href.startsWith("/") ? localizedPath(locale, asset.href) : asset.href;
-            const external = asset.href.startsWith("http");
-            const accent = asset.accent ? ecosystemAccents[asset.accent].dark : undefined;
-            return (
-              <article key={item.name} className={`${index === 0 ? ecosystemFeatured : ""} group relative flex min-h-[310px] flex-col overflow-hidden rounded-lg border bg-white/[0.08] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition hover:-translate-y-1 hover:bg-white/[0.12] ${accent ? accent.article : "border-white/10 hover:border-mint/40"}`}>
-                {asset.accent ? <BrandBar accent={asset.accent} /> : null}
-                <div className={`mb-6 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-slate-200 p-4 shadow-sm ${asset.logoClassName}`}>
-                  <img src={asset.logo} alt={`${item.name} logo`} className="max-h-20 max-w-full object-contain" />
-                </div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <h2 className="text-xl font-black text-white">{item.name}</h2>
-                  {item.badge ? (
-                    asset.accent ? <BrandBadge accent={asset.accent} tone="dark">{item.badge}</BrandBadge> : <StatusBadge>{item.badge}</StatusBadge>
-                  ) : null}
-                </div>
-                {item.tagline ? <p className={`mt-2 font-bold ${accent ? accent.tagline : "text-mint"}`}>{item.tagline}</p> : null}
-                <p className="mt-3 flex-1 text-slate-300">{item.description}</p>
-                <Link href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} className={`mt-6 inline-flex items-center gap-2 font-extrabold ${accent ? accent.cta : "text-mint"}`}>
-                  {item.cta ?? t.ecosystem.learnMore} {external ? <ExternalLink className="size-4" /> : <ArrowRight className="size-4" />}
-                  {item.cta && external ? <span className="sr-only"> ({t.nav.productsMenu.newTab})</span> : null}
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function InstituteBody({ dictionary }: { dictionary: Messages }) {
   const t = dictionary;
 
@@ -395,112 +330,6 @@ function InstituteBody({ dictionary }: { dictionary: Messages }) {
   );
 }
 
-function ServicesBody({ dictionary, locale }: { dictionary: Messages; locale: Locale }) {
-  const t = dictionary;
-  const scenarios = t.services.scenarios.items as SolutionScenario[];
-
-  return (
-    <section className="relative isolate overflow-hidden bg-ink py-24 text-white">
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_16%,rgba(47,178,132,0.22),transparent_28%),radial-gradient(circle_at_82%_20%,rgba(109,200,255,0.16),transparent_26%),linear-gradient(135deg,#071426_0%,#102c3b_52%,#0f172a_100%)]" />
-      <div className="absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:72px_72px]" />
-      <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-4xl">
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{t.services.label}</p>
-            <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">{t.services.title}</h1>
-          </div>
-          <p className="max-w-xl text-lg leading-8 text-slate-300">{t.services.description}</p>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {t.services.items.map((service, index) => {
-            const asset = serviceAssets[index];
-            const Icon = asset.icon;
-            return (
-              <article key={service.name} className="group relative flex min-h-[300px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.08] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition hover:-translate-y-1 hover:border-mint/40 hover:bg-white/[0.12]">
-                <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${asset.accent}`} />
-                <div className="relative flex h-full w-full flex-col">
-                  <div className="mb-7 flex items-start justify-between gap-5">
-                    <div className={`grid size-14 place-items-center rounded-xl bg-gradient-to-br ${asset.accent} text-ink shadow-[0_0_36px_rgba(47,178,132,0.18)]`}>
-                      <span className="text-[1rem] font-black leading-none tracking-tight text-center">
-                        {service.name.split(" ").map(w => w === "&" ? "&" : /^[A-Z]{2,}$/.test(w) ? w : /^[A-Za-z]/.test(w) ? w[0] : "").join("")}
-                      </span>
-                    </div>
-                    <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-black text-slate-300">0{index + 1}</span>
-                  </div>
-                  <h2 className="text-2xl font-black tracking-tight text-white">{service.name}</h2>
-                  <p className="mt-4 flex-1 text-base leading-7 text-slate-300">{service.description}</p>
-                  <div className="mt-7 flex items-center gap-3 text-sm font-extrabold text-mint">
-                    <span className="h-px flex-1 bg-gradient-to-r from-mint/50 to-transparent" />
-                    <Link href={localizedPath(locale, "/contact")} className="inline-flex items-center gap-2 transition hover:text-white">{t.services.capability} <ArrowRight className="size-4" /></Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <p className="mt-10 max-w-3xl text-lg leading-8 text-slate-300">
-          {t.advisory.servicesLink.before}
-          <Link href={localizedPath(locale, advisoryPath)} className="font-extrabold text-mint underline underline-offset-4 hover:text-white">
-            {t.advisory.servicesLink.link}
-          </Link>
-          {t.advisory.servicesLink.after}
-        </p>
-
-        <div className="mt-16 rounded-2xl border border-white/10 bg-white/[0.06] p-8 backdrop-blur-2xl sm:p-10">
-          <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">{t.services.industries.title}</h2>
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{t.services.industries.description}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {t.services.industries.sectors.map((sector) => (
-              <span key={sector} className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-bold text-slate-200 backdrop-blur-xl">
-                {sector}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {scenarios.length > 0 ? (
-          <div className="mt-16">
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{t.services.scenarios.label}</p>
-            <h2 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">{t.services.scenarios.title}</h2>
-            <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{t.services.scenarios.description}</p>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-              {scenarios.map((scenario) => (
-                <article key={scenario.title} className="flex flex-col rounded-xl border border-white/10 bg-white/[0.08] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition hover:border-mint/40 hover:bg-white/[0.12]">
-                  <p className="mb-4 inline-flex self-start rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-bold text-gold">
-                    {t.services.scenarios.disclaimer}
-                  </p>
-                  <h3 className="text-xl font-black text-white">{scenario.title}</h3>
-                  <div className="mt-4 space-y-4 text-sm leading-6 text-slate-300">
-                    <div>
-                      <p className="mb-1 text-xs font-extrabold uppercase tracking-[0.18em] text-emerald">{t.services.scenarios.problemLabel}</p>
-                      <p>{scenario.problem}</p>
-                    </div>
-                    <div>
-                      <p className="mb-1 text-xs font-extrabold uppercase tracking-[0.18em] text-emerald">{t.services.scenarios.approachLabel}</p>
-                      <p>{scenario.approach}</p>
-                    </div>
-                  </div>
-                  <div className="mt-5 border-t border-white/10 pt-4">
-                    <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.18em] text-emerald">{t.services.scenarios.capabilitiesLabel}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {scenario.capabilities.map((capability) => (
-                        <span key={capability} className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-bold text-slate-200">
-                          {capability}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
 function VisionBody({ dictionary }: { dictionary: Messages }) {
   const t = dictionary;
 
@@ -521,9 +350,7 @@ export function ContentPage({ dictionary, locale, kind }: { dictionary: Messages
     <main className="min-h-screen bg-ink text-white">
       <Header dictionary={dictionary} locale={locale} />
       {kind === "about" ? <AboutBody dictionary={dictionary} /> : null}
-      {kind === "ecosystem" ? <EcosystemBody dictionary={dictionary} locale={locale} /> : null}
       {kind === "institute" ? <InstituteBody dictionary={dictionary} /> : null}
-      {kind === "services" ? <ServicesBody dictionary={dictionary} locale={locale} /> : null}
       {kind === "vision" ? <VisionBody dictionary={dictionary} /> : null}
       <Footer dictionary={dictionary} locale={locale} />
     </main>

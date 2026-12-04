@@ -10,7 +10,8 @@
     "products.visuals.evidenceTitle, available, missing, evidence, nextStep, nextStepText, evidenceAlt",
     "products.water (all strings)",
     "forms.water.title, forms.water.intro",
-    "home (all strings)"
+    "home (all strings)",
+    "contactBand, leaders, servicesPage, ecosystemPage, methodPage, leadershipPage (all strings)"
   ],
   "locale": "fr",
   "nav": {
@@ -54,7 +55,7 @@
       "subhead": "Stratégie, données et technologie avec la rigueur d’un grand cabinet, à un prix accessible aux entreprises en croissance. Aux États-Unis et au Maroc.",
       "secondary": "Découvrir l’écosystème",
       "ledBy": "Dirigé par",
-      "leaderName": "Dr. Abdellah Benaoussar",
+      "leaderName": "Dr Abdellah Benaoussar",
       "leaderCredential": "Docteur ès sciences en informatique"
     },
     "ring": {
@@ -201,27 +202,7 @@
     },
     "leadership": {
       "label": "DIRECTION",
-      "title": "Les personnes que vous rencontrez sont celles qui construisent.",
-      "people": [
-        {
-          "name": "Dr. Abdellah Benaoussar",
-          "initials": "AB",
-          "role": "Fondateur et PDG",
-          "bio": "Docteur ès sciences en informatique. Plus de 25 ans en analytique, ingénierie et architecture des données, dans la santé, l’assurance et les grandes entreprises."
-        },
-        {
-          "name": "Dr. Houda Rabah",
-          "initials": "HR",
-          "role": "Vice-présidente",
-          "bio": "Experte de la relation client, avec une expérience auprès de grands assureurs américains."
-        },
-        {
-          "name": "Rayane Yahya",
-          "initials": "RY",
-          "role": "Directeur informatique",
-          "bio": "Ingénieur électricien, il dirige la technologie et le marketing digital des plateformes RFALA."
-        }
-      ]
+      "title": "Les personnes que vous rencontrez sont celles qui construisent."
     },
     "vision": {
       "label": "VISION",
@@ -229,9 +210,192 @@
       "body": "Dans l’eau, l’immobilier, l’éducation et les affaires. Vous avez un défi qui mérite d’être relevé ? Parlons-en.",
       "cta": "Travailler avec RFALA"
     },
+    "more": {
+      "services": "Voir tous les services",
+      "ecosystem": "Voir tout l’écosystème",
+      "method": "Voir notre méthode",
+      "leadership": "Découvrir l’équipe de direction"
+    },
     "footer": {
       "copyright": "© 2026 RFALA LLC · Floride, États-Unis"
     }
+  },
+  "contactBand": {
+    "label": "CONTACT",
+    "title": "Un défi à relever ?",
+    "body": "Parlez-nous de votre entreprise et du résultat que vous visez. Nous vous proposerons par où commencer."
+  },
+  "leaders": [
+    {
+      "name": "Dr Abdellah Benaoussar",
+      "initials": "AB",
+      "role": "Fondateur et PDG",
+      "short": "Docteur ès sciences en informatique, avec plus de 25 ans dans l’analytique, l’ingénierie et l’architecture des données pour de grandes entreprises. Il dirige la stratégie et l’orientation technique de chaque projet RFALA.",
+      "bio": [
+        "Abdellah a passé plus de 25 ans dans l’analytique, l’ingénierie des données et l’architecture des données pour de grandes entreprises. Il est titulaire d’un Doctor of Science en informatique de l’Aspen University, avec des recherches en apprentissage automatique, et enseigne en ligne à la Southern New Hampshire University comme chargé de cours (adjunct faculty) depuis 2016.",
+        "Il a fondé RFALA pour offrir aux entreprises en croissance la même rigueur d’ingénierie et de données que celle que paient les grandes entreprises, et il dirige personnellement la stratégie et l’orientation technique de chaque projet RFALA."
+      ]
+    },
+    {
+      "name": "Dr Houda Rabah",
+      "initials": "HR",
+      "role": "Vice-présidente, relations clients",
+      "short": "Plus de 20 ans d’expérience en relations clients. Elle est le principal interlocuteur de chaque client, du premier rendez-vous à bien après la mise en ligne.",
+      "bio": [
+        "Dr Houda apporte plus de 20 ans d’expérience en relations clients. Chez RFALA, elle est le principal interlocuteur de chaque client.",
+        "Elle veille à ce que chaque projet démarre avec une compréhension claire des objectifs du client, à ce que la communication reste ouverte et honnête tout au long du projet, et à ce que chaque client soit satisfait du résultat bien après la mise en ligne."
+      ]
+    },
+    {
+      "name": "Rayane Yahya",
+      "initials": "RY",
+      "role": "Directeur informatique",
+      "short": "Ingénieur électricien, il dirige la technologie de RFALA : le développement, les performances et la sécurité des sites, applications et plateformes que nous créons.",
+      "bio": [
+        "Rayane est ingénieur électricien et dirige la technologie de RFALA.",
+        "Il supervise le développement, les performances et la sécurité des sites, applications et plateformes que nous créons."
+      ]
+    },
+    {
+      "name": "Ilyass Ajdaini",
+      "initials": "IA",
+      "role": "Directeur du marketing digital",
+      "short": "Il dirige la stratégie de marketing digital de RFALA, la croissance de la marque et sa présence en ligne sur l’ensemble des plateformes et initiatives.",
+      "bio": [
+        "Ilyass dirige la stratégie de marketing digital de RFALA, la croissance de la marque et sa présence en ligne sur l’ensemble des plateformes et initiatives."
+      ]
+    }
+  ],
+  "servicesPage": {
+    "meta": {
+      "title": "Services RFALA | Conseil, Studio et Institute",
+      "description": "Conseil de grand cabinet et supervision technologique indépendante, sites et applications par RFALA Studio, formation à l’IA par RFALA Institute."
+    },
+    "label": "SERVICES",
+    "intro": "Trois façons de travailler avec RFALA, avec l’exigence que nous appliquons à nos propres plateformes. Commencez par celle qui vous convient, ajoutez les autres quand vous en avez besoin.",
+    "listLabel": "Ce que vous obtenez",
+    "offers": [
+      {
+        "lead": "La stratégie d’un grand cabinet pour les petites entreprises et celles en croissance, et une supervision indépendante quand vous travaillez avec des développeurs.",
+        "body": [
+          "Nous vous aidons à décider quoi construire et pourquoi. Puis nous faisons le lien entre vous et votre équipe de développement : nous traduisons votre vision en exigences claires, gérons les priorités et les délais, vérifions ce qui est livré et gardons le produit aligné sur vos objectifs.",
+          "Notre fondateur apporte à chaque décision plus de 25 ans d’expérience en données, en IA et en technologies d’entreprise."
+        ],
+        "list": [
+          "Stratégie d’entreprise et technologique",
+          "Exigences produit et feuille de route",
+          "Coordination des développeurs et suivi des jalons",
+          "Revues de qualité et des livrables",
+          "Opportunités en IA, données et automatisation",
+          "Une revue de préparation avant le lancement"
+        ],
+        "cta": "Le conseil tech et produit en détail"
+      },
+      {
+        "lead": "Sites web, applications, Google Ads, SEO et systèmes d’IA, conçus par l’équipe qui exploite nos propres plateformes.",
+        "body": [
+          "Chaque projet du Studio est défini par écrit avant le début du travail de fond : ce qui est réalisé, à qui appartient quoi et comment la réussite est mesurée.",
+          "Choisissez un projet au périmètre fixe, un partenariat mensuel pour les produits qui évoluent après leur lancement, ou un accompagnement pour transformer une idée en produit."
+        ],
+        "list": [
+          "Sites web, portails clients et plateformes de données",
+          "Développement, hébergement et support mensuels",
+          "Google Ads, SEO et analytique avec un suivi lisible",
+          "Votre code, vos données et vos comptes"
+        ],
+        "cta": "Découvrir RFALA Studio"
+      },
+      {
+        "lead": "Parcours d’apprentissage et bootcamps en IA pour les étudiants et les équipes.",
+        "body": [
+          "RFALA Institute associe des contenus d’universités et de plateformes de référence à un mentorat en direct et à un enseignement guidé.",
+          "Ses bootcamps reposent sur des projets concrets : les participants acquièrent de vraies compétences en IA et reçoivent un certificat de réussite RFALA Institute."
+        ],
+        "list": [
+          "Des parcours construits autour des besoins du marché",
+          "Mentorat individuel et sessions de groupe",
+          "Bootcamps en IA fondés sur des projets",
+          "Suivi des progrès et certificat de réussite"
+        ],
+        "cta": "Découvrir l’Institute"
+      }
+    ],
+    "strengths": {
+      "label": "CE QUE NOUS APPORTONS",
+      "title": "Six atouts, chacun avec sa preuve.",
+      "intro": "Les six atouts de l’anneau de notre page d’accueil, avec ce qui les étaye."
+    }
+  },
+  "ecosystemPage": {
+    "meta": {
+      "title": "Écosystème RFALA | Cinq plateformes conçues et exploitées par RFALA",
+      "description": "WaterAgent, Maroclist, Islamic School Review, RFALA Institute et RFALA Studio : cinq plateformes que RFALA conçoit et exploite aux États-Unis et au Maroc."
+    }
+  },
+  "methodPage": {
+    "meta": {
+      "title": "Notre méthode | La qualité d’abord, mesurée dès le premier jour",
+      "description": "Nos quatre étapes : découvrir, définir la stratégie, construire et mesurer. Chaque projet signé reçoit la même qualité, avec un périmètre convenu par écrit."
+    },
+    "label": "NOTRE MÉTHODE",
+    "quality": {
+      "label": "NOTRE PRINCIPE",
+      "title": "La qualité d’abord",
+      "body": [
+        "Il n’existe pas de version allégée de RFALA pour les petits budgets. Un petit projet bénéficie du même périmètre écrit, des mêmes revues et des mêmes tests qu’un grand, car nos noms sont associés à chaque résultat.",
+        "Quand un budget ne correspond pas à la demande, nous réduisons le périmètre, pas la qualité."
+      ]
+    },
+    "stepsLabel": "LES QUATRE ÉTAPES",
+    "receiveLabel": "Vous recevez :",
+    "steps": [
+      {
+        "body": "Nous comprenons le fonctionnement de l’entreprise, ses enjeux et ses objectifs, généralement lors d’un court appel et d’une séance de travail.",
+        "receive": "une synthèse écrite du problème et des objectifs convenus."
+      },
+      {
+        "body": "Nous définissons la bonne solution, son périmètre et la façon de mesurer la réussite, et examinons les risques et la faisabilité avant de construire.",
+        "receive": "une proposition avec le périmètre, le calendrier, le prix et les indicateurs de réussite."
+      },
+      {
+        "body": "Nous concevons, développons, intégrons et testons par cycles courts, avec chaque semaine une revue de ce qui fonctionne déjà.",
+        "receive": "des démonstrations hebdomadaires et l’accès à une version de test."
+      },
+      {
+        "body": "Nous mettons en ligne, transmettons et formons votre équipe, puis mesurons les résultats par rapport aux objectifs de l’étape 2 et continuons à améliorer.",
+        "receive": "le produit en ligne, la documentation, l’accès complet à vos comptes et un bilan des résultats."
+      }
+    ],
+    "note": "Tous les projets n’ont pas besoin de toutes les étapes. Si vous disposez déjà d’un cahier des charges clair, nous pouvons commencer à l’étape « Définir la stratégie » ou « Construire ».",
+    "principles": {
+      "label": "PRINCIPES",
+      "title": "Ce qui guide chaque décision",
+      "items": [
+        {
+          "title": "Le problème d’abord",
+          "body": "Nous comprenons le vrai besoin avant de choisir une technologie. Parfois, la meilleure réponse est un projet plus modeste que celui que vous aviez en tête."
+        },
+        {
+          "title": "Pensé pour les résultats",
+          "body": "Les décisions du projet sont liées aux objectifs de l’entreprise et à des chiffres mesurables, convenus avant de commencer."
+        },
+        {
+          "title": "L’IA là où elle apporte de la valeur",
+          "body": "Nous utilisons la donnée et l’IA là où elles font une différence concrète, avec une supervision humaine, des tests et des limites claires, pas parce qu’elles sont à la mode."
+        },
+        {
+          "title": "Un partenariat clair",
+          "body": "Un périmètre transparent, des points d’avancement honnêtes, et tout ce qui compte convenu par écrit."
+        }
+      ]
+    }
+  },
+  "leadershipPage": {
+    "meta": {
+      "title": "Direction de RFALA | Les personnes qui dirigent et construisent",
+      "description": "L’équipe de direction de RFALA : Dr Abdellah Benaoussar, Dr Houda Rabah, Rayane Yahya et Ilyass Ajdaini. Ceux que vous rencontrez sont ceux qui construisent."
+    },
+    "intro": "RFALA est une petite équipe, par choix. Les personnes de votre premier rendez-vous sont celles qui planifient, construisent et répondent de votre projet."
   },
   "about": {
     "label": "À propos de RFALA",

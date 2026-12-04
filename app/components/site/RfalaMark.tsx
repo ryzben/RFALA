@@ -1,4 +1,4 @@
-import styles from "./home.module.css";
+import styles from "./site.module.css";
 
 /**
  * RFALA orbit mark from the home redesign: a gold core, two gold rings and a small ivory satellite

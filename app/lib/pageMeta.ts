@@ -17,6 +17,8 @@ export const sitePaths = [
   "/products/wateragent",
   "/services",
   "/services/technology-product-advisory",
+  "/how-we-work",
+  "/leadership",
   "/vision",
   "/contact",
   "/privacy"

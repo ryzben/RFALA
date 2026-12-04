@@ -188,27 +188,7 @@
     },
     "leadership": {
       "label": "LEADERSHIP",
-      "title": "The people you meet are the people who build.",
-      "people": [
-        {
-          "name": "Dr. Abdellah Benaoussar",
-          "initials": "AB",
-          "role": "Founder & CEO",
-          "bio": "Doctor of Science in Computer Science. 25+ years in analytics, data engineering and architecture across healthcare, insurance and enterprise."
-        },
-        {
-          "name": "Dr. Houda Rabah",
-          "initials": "HR",
-          "role": "Vice President",
-          "bio": "Customer-relationship expert with experience working with major US insurers."
-        },
-        {
-          "name": "Rayane Yahya",
-          "initials": "RY",
-          "role": "IT Director",
-          "bio": "Electrical engineer leading technology and digital marketing for RFALA platforms."
-        }
-      ]
+      "title": "The people you meet are the people who build."
     },
     "vision": {
       "label": "VISION",
@@ -216,9 +196,192 @@
       "body": "In water, property, education and business. Have a challenge worth solving? Let’s talk.",
       "cta": "Work with RFALA"
     },
+    "more": {
+      "services": "See all services",
+      "ecosystem": "See the full ecosystem",
+      "method": "See how we work",
+      "leadership": "Meet the leadership team"
+    },
     "footer": {
       "copyright": "© 2026 RFALA LLC · Florida, USA"
     }
+  },
+  "contactBand": {
+    "label": "CONTACT",
+    "title": "Have a challenge worth solving?",
+    "body": "Tell us about your business and the result you want. We will suggest where to start."
+  },
+  "leaders": [
+    {
+      "name": "Dr. Abdellah Benaoussar",
+      "initials": "AB",
+      "role": "Founder & CEO",
+      "short": "Doctor of Science in Computer Science, with more than 25 years in analytics, data engineering and data architecture for large enterprises. He leads the strategy and technical direction of every RFALA project.",
+      "bio": [
+        "Abdellah has spent more than 25 years in analytics, data engineering and data architecture for large enterprises. He holds a Doctor of Science in Computer Science from Aspen University, with research in machine learning, and has taught as an online adjunct faculty member at Southern New Hampshire University since 2016.",
+        "He founded RFALA to give growing businesses the same engineering and data rigor large companies pay for, and he personally leads the strategy and technical direction of every RFALA project."
+      ]
+    },
+    {
+      "name": "Dr. Houda Rabah",
+      "initials": "HR",
+      "role": "Vice President, Customer Relationships",
+      "short": "More than 20 years in customer relationships. She is every client’s main point of contact, from the first meeting to long after launch.",
+      "bio": [
+        "Dr. Houda brings more than 20 years of experience in customer relationships. At RFALA, she is every client’s main point of contact.",
+        "She makes sure each project starts with a clear understanding of the client’s goals, that communication stays open and honest throughout, and that every client is satisfied with the result long after launch."
+      ]
+    },
+    {
+      "name": "Rayane Yahya",
+      "initials": "RY",
+      "role": "IT Director",
+      "short": "Electrical engineer who leads the technology behind RFALA: the development, performance and security of the websites, apps and platforms we build.",
+      "bio": [
+        "Rayane is an electrical engineer who leads the technology behind RFALA.",
+        "He oversees the development, performance and security of the websites, apps and platforms we build."
+      ]
+    },
+    {
+      "name": "Ilyass Ajdaini",
+      "initials": "IA",
+      "role": "Digital Marketing Director",
+      "short": "Leads RFALA’s digital marketing strategy, brand growth and online presence across all platforms and initiatives.",
+      "bio": [
+        "Ilyass leads RFALA’s digital marketing strategy, brand growth and online presence across all platforms and initiatives."
+      ]
+    }
+  ],
+  "servicesPage": {
+    "meta": {
+      "title": "RFALA Services | Consulting, Studio and Institute",
+      "description": "Big-firm consulting and independent technology advisory, websites and apps from RFALA Studio, and AI training from RFALA Institute. USA and Morocco."
+    },
+    "label": "SERVICES",
+    "intro": "Three ways to work with RFALA, held to the standard we use on our own platforms. Start with the one that fits and add the others when you need them.",
+    "listLabel": "What you get",
+    "offers": [
+      {
+        "lead": "Big-firm strategy for small and growing businesses, and independent oversight when you work with developers.",
+        "body": [
+          "We help you decide what to build and why. Then we stay between you and your development team: we turn your vision into clear requirements, manage priorities and timelines, review what is delivered and keep the product tied to your business goals.",
+          "Our founder brings more than 25 years in data, AI and enterprise technology to every decision."
+        ],
+        "list": [
+          "Business and technology strategy",
+          "Product requirements and roadmap",
+          "Developer coordination and milestone tracking",
+          "Quality and deliverable reviews",
+          "AI, data and automation opportunities",
+          "A readiness review before launch"
+        ],
+        "cta": "Technology & Product Advisory in detail"
+      },
+      {
+        "lead": "Websites, apps, Google Ads, SEO and AI systems, built by the team that runs our own platforms.",
+        "body": [
+          "Every Studio project is defined in writing before substantial work begins: what is built, who owns what and how success is measured.",
+          "Choose a fixed-scope project, a monthly partnership for products that keep moving after launch, or help turning an idea into a product."
+        ],
+        "list": [
+          "Websites, customer portals and data platforms",
+          "Monthly development, hosting and support",
+          "Google Ads, SEO and analytics with tracking you can read",
+          "Your code, your data and your accounts"
+        ],
+        "cta": "Visit RFALA Studio"
+      },
+      {
+        "lead": "AI learning pathways and bootcamps for students and teams.",
+        "body": [
+          "RFALA Institute combines material from leading universities and learning platforms with live mentorship and guided instruction.",
+          "Its bootcamps are project-based: participants build real AI skills and receive an RFALA Institute certificate of completion."
+        ],
+        "list": [
+          "Learning pathways built around market needs",
+          "One-on-one mentorship and group sessions",
+          "Project-based AI bootcamps",
+          "Progress tracking and a certificate of completion"
+        ],
+        "cta": "Explore the Institute"
+      }
+    ],
+    "strengths": {
+      "label": "WHAT WE BRING",
+      "title": "Six strengths, each with proof.",
+      "intro": "The six strengths from the ring on our home page, with what backs each one."
+    }
+  },
+  "ecosystemPage": {
+    "meta": {
+      "title": "RFALA Ecosystem | Five platforms built and run by RFALA",
+      "description": "WaterAgent, Maroclist, Islamic School Review, RFALA Institute and RFALA Studio: five platforms RFALA designs, builds and runs in the USA and Morocco."
+    }
+  },
+  "methodPage": {
+    "meta": {
+      "title": "How RFALA Works | Quality first, measured from day one",
+      "description": "Our four steps: Discover, Strategize, Build and Measure. Every signed project gets full quality, with scope and success measures agreed in writing."
+    },
+    "label": "HOW WE WORK",
+    "quality": {
+      "label": "OUR PRINCIPLE",
+      "title": "Quality first",
+      "body": [
+        "There is no lighter version of RFALA for smaller budgets. A small project gets the same written scope, reviews and testing as a large one, because our names are on every result.",
+        "When a budget does not fit what you asked for, we reduce the scope, not the quality."
+      ]
+    },
+    "stepsLabel": "THE FOUR STEPS",
+    "receiveLabel": "You receive:",
+    "steps": [
+      {
+        "body": "We learn how the business works, its challenges and its goals, usually in a short call and a working session.",
+        "receive": "a written summary of the problem and the goals we agreed on."
+      },
+      {
+        "body": "We define the right solution, its scope and how success will be measured, and review risks and feasibility before anything is built.",
+        "receive": "a proposal with scope, timeline, price and success measures."
+      },
+      {
+        "body": "We design, develop, integrate and test in short cycles, with a weekly review of working software.",
+        "receive": "weekly demos and access to a test version."
+      },
+      {
+        "body": "We launch, hand over and train your team, then measure results against the goals from step 2 and keep improving.",
+        "receive": "the live product, documentation, full access to your accounts and a results review."
+      }
+    ],
+    "note": "Not every project needs every step. If you already have a clear specification, we can start at Strategize or Build.",
+    "principles": {
+      "label": "PRINCIPLES",
+      "title": "What guides every decision",
+      "items": [
+        {
+          "title": "Problem first",
+          "body": "We understand the real need before choosing a technology. Sometimes the best answer is a smaller project than the one you asked for."
+        },
+        {
+          "title": "Built for outcomes",
+          "body": "Project decisions are tied to business goals and to numbers we can measure, agreed before we start."
+        },
+        {
+          "title": "AI where it adds value",
+          "body": "We use data and AI where they make a practical difference, with human oversight, testing and clear limits, not because they are fashionable."
+        },
+        {
+          "title": "Clear partnership",
+          "body": "Transparent scope, honest status updates, and everything that matters agreed in writing."
+        }
+      ]
+    }
+  },
+  "leadershipPage": {
+    "meta": {
+      "title": "RFALA Leadership | The people who lead and build",
+      "description": "Meet RFALA’s leadership: Dr. Abdellah Benaoussar, Dr. Houda Rabah, Rayane Yahya and Ilyass Ajdaini. The people you meet are the people who build."
+    },
+    "intro": "RFALA is a small team on purpose. The people in your first meeting are the people who plan, build and answer for your project."
   },
   "about": {
     "label": "About RFALA",
