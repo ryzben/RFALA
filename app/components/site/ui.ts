@@ -37,6 +37,6 @@ export const cardBrands: { top: string; cta: string; dark?: boolean }[] = [
 export const leaderPhotos: (string | null)[] = [
   "/assets/team/abdellah-benaoussar.webp",
   "/assets/team/houda-rabah.webp",
-  "/assets/team/rayane-yahya.webp",
+  "/assets/team/rayan-yahya.webp",
   null
 ];
