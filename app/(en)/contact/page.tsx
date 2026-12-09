@@ -3,7 +3,7 @@ import enMessages from "../../../messages/en.json";
 import { pageMeta } from "../../lib/pageMeta";
 
 export const metadata = pageMeta("/contact", "en", {
-  title: "Contact RFALA | AI Innovation Partner",
+  title: "Contact RFALA | Book a consultation",
   description: "Contact RFALA to discuss AI strategy, intelligent data platforms, AI applications, AI auditing, custom AI engineering, and strategic partnerships."
 });
 
