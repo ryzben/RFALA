@@ -3,6 +3,7 @@ import { localizedPath, studioUrl } from "./siteNav";
 import type { Locale, Messages } from "./siteNav";
 import { ecosystemEntries } from "./site/ecosystem";
 import { BookButton, ContactBand, LeaderPortrait, MoreLink } from "./site/sections";
+import { LegacyHashRedirect } from "./site/LegacyHashRedirect";
 import { SiteShell } from "./site/SiteShell";
 import { StrengthsRing } from "./site/StrengthsRing";
 import { container, eyebrow, focusRing, outlineButton, sectionTitle } from "./site/ui";
@@ -25,13 +26,14 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
   const ecosystemCards = ecosystemEntries(t, locale);
 
   const clientLinks = [
-    { href: "#contact", external: false },
+    { href: localizedPath(locale, "/contact"), external: false },
     { href: studioUrl, external: true },
     { href: localizedPath(locale, "/institute"), external: false }
   ];
 
   return (
     <SiteShell dictionary={t} locale={locale} path="/">
+      <LegacyHashRedirect locale={locale} />
       {/* Hero: headline and buttons on the left, strengths ring on the right. */}
       <section id="top" className={`${container} flex flex-wrap items-center gap-12 pb-[72px] pt-10 sm:pt-12`}>
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
@@ -41,8 +43,8 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
           </h1>
           <p className="m-0 max-w-[520px] text-[19px] leading-[1.6] text-rf-muted">{h.hero.subhead}</p>
           <div className="flex flex-wrap gap-3.5">
-            <BookButton label={h.bookConsultation} />
-            <a href="#ecosystem" className={outlineButton}>
+            <BookButton label={h.bookConsultation} href={localizedPath(locale, "/contact")} />
+            <a href={localizedPath(locale, "/ecosystem")} className={outlineButton}>
               {h.hero.secondary}
             </a>
           </div>
@@ -77,7 +79,7 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
       </section>
 
       {/* Ecosystem teaser */}
-      <section id="ecosystem" aria-labelledby="ecosystem-title" className="border-t border-rf-sand bg-rf-ivory text-rf-ink">
+      <section aria-labelledby="ecosystem-title" className="border-t border-rf-sand bg-rf-ivory text-rf-ink">
         <div className={`${container} flex flex-col gap-12 py-20 sm:py-24`}>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[640px]">
@@ -88,7 +90,7 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
             </div>
             <p className="m-0 max-w-[420px] text-base leading-[1.6] text-rf-slate">{h.ecosystem.intro}</p>
           </div>
-          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(196px,1fr))] gap-4 p-0">
+          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {ecosystemCards.map((card) => (
               <li key={card.name} className="flex">
                 <a
@@ -118,7 +120,7 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
       </section>
 
       {/* Services teaser */}
-      <section id="services" aria-labelledby="services-title" className={`${container} flex flex-col gap-12 py-20 sm:py-[104px]`}>
+      <section aria-labelledby="services-title" className={`${container} flex flex-col gap-12 py-20 sm:py-[104px]`}>
         <div className="max-w-[680px]">
           <p className={`m-0 ${eyebrow} text-rf-gold`}>{h.clients.label}</p>
           <h2 id="services-title" className={`${sectionTitle} mt-3`}>
@@ -151,7 +153,7 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
       </section>
 
       {/* How we work teaser */}
-      <section id="method" aria-labelledby="method-title" className="border-y border-rf-rule bg-rf-deep">
+      <section aria-labelledby="method-title" className="border-y border-rf-rule bg-rf-deep">
         <div className={`${container} flex flex-col gap-11 py-20 sm:py-24`}>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="method-title" className={`${sectionTitle} max-w-[640px]`}>
@@ -175,7 +177,7 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
       </section>
 
       {/* Leadership teaser */}
-      <section id="leadership" aria-labelledby="leadership-title" className={`${container} flex flex-col gap-11 py-20 sm:py-[104px]`}>
+      <section aria-labelledby="leadership-title" className={`${container} flex flex-col gap-11 py-20 sm:py-[104px]`}>
         <div>
           <p className={`m-0 ${eyebrow} text-rf-gold`}>{h.leadership.label}</p>
           <h2 id="leadership-title" className={`${sectionTitle} mt-3`}>
@@ -198,7 +200,7 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
       </section>
 
       {/* Vision and contact */}
-      <ContactBand label={h.vision.label} title={h.vision.title} body={h.vision.body} cta={h.vision.cta} />
+      <ContactBand label={h.vision.label} title={h.vision.title} body={h.vision.body} cta={h.vision.cta} ctaHref={localizedPath(locale, "/contact")} />
     </SiteShell>
   );
 }

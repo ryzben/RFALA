@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Network,
   Palette,
+  PhoneCall,
   Rocket,
   SearchCheck,
   Sparkles
@@ -18,15 +19,20 @@ import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
 import type { EcosystemAccentKey } from "./ProductsShowcase";
 import { whatsappHref } from "../lib/contact";
-import { capabilitiesMobileItem, capabilitiesNav, localizedPath, productsMobileItem, productsNav, studioMobileItem, wateragentUrl } from "./siteNav";
+import { capabilitiesMobileItem, capabilitiesNav, localizedPath, productsMobileItem, productsNav, studioMobileItem, studioUrl, voiceUrl, wateragentUrl } from "./siteNav";
 import { SocialLinks, StudioNavLink } from "./ExternalLinks";
 import type { Locale, Messages } from "./siteNav";
 type PageKind = "institute" | "vision";
 
-/** Index-aligned with `ecosystem.items` in the messages; keep both in the same order. */
+/**
+ * Index-aligned with `ecosystem.items`, `home.ecosystem.cards` and `nav.productsMenu.existing` in the messages, and
+ * with `cardBrands` in site/ui.ts; keep all of them in the same order. The order is the ecosystem grid's, read row by row
+ * (3 × 2 on desktop): WaterAgent, RFALA Studio, ISR / RFALA Institute, RFALA Voice, Maroclist.
+ * `logo` is optional: a platform without one (RFALA Voice) shows its name in the logo box on /products.
+ */
 export const ecosystemAssets: {
   href: string;
-  logo: string;
+  logo?: string;
   logoClassName: string;
   icon: typeof Droplets;
   showcased?: boolean;
@@ -41,10 +47,11 @@ export const ecosystemAssets: {
     accent: "wateragent"
   },
   {
-    href: "https://maroclist.com",
-    logo: "/assets/logos/maroclist-logo2.jpg",
-    logoClassName: "bg-white",
-    icon: Building2
+    href: studioUrl,
+    logo: "/assets/logos/rfala-studio.svg",
+    logoClassName: "border-studio-ink bg-studio-ink",
+    icon: Palette,
+    accent: "studio"
   },
   {
     href: "https://islamicschoolreview.com",
@@ -59,11 +66,15 @@ export const ecosystemAssets: {
     icon: GraduationCap
   },
   {
-    href: "https://studio.rfala.com",
-    logo: "/assets/logos/rfala-studio.svg",
-    logoClassName: "border-studio-ink bg-studio-ink",
-    icon: Palette,
-    accent: "studio"
+    href: voiceUrl,
+    logoClassName: "bg-white",
+    icon: PhoneCall
+  },
+  {
+    href: "https://maroclist.com",
+    logo: "/assets/logos/maroclist-logo2.jpg",
+    logoClassName: "bg-white",
+    icon: Building2
   }
 ];
 

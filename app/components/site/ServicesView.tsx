@@ -24,7 +24,7 @@ export function ServicesView({ dictionary, locale }: { dictionary: Messages; loc
   return (
     <SiteShell dictionary={t} locale={locale} path="/services" current="services">
       <PageIntro label={p.label} title={h.clients.title} intro={p.intro}>
-        <BookButton label={h.bookConsultation} />
+        <BookButton label={h.bookConsultation} href={localizedPath(locale, "/contact")} />
       </PageIntro>
 
       {/* The three offers */}
@@ -106,7 +106,7 @@ export function ServicesView({ dictionary, locale }: { dictionary: Messages; loc
         </div>
       </section>
 
-      <ContactBand label={t.contactBand.label} title={t.contactBand.title} body={t.contactBand.body} cta={h.bookConsultation} />
+      <ContactBand label={t.contactBand.label} title={t.contactBand.title} body={t.contactBand.body} cta={h.bookConsultation} ctaHref={localizedPath(locale, "/contact")} />
     </SiteShell>
   );
 }

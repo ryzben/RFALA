@@ -1,9 +1,13 @@
+import { localizedPath } from "../siteNav";
 import type { Locale, Messages } from "../siteNav";
 import { ContactBand, LeaderPortrait, PageIntro } from "./sections";
 import { SiteShell } from "./SiteShell";
 import { container } from "./ui";
 
-/** /leadership: the four leaders, each with photo (or initials placeholder), role and full bio from `leaders`. */
+/**
+ * /leadership: the four leaders as cards (photo, or the initials placeholder while there is none; name; role; bio from
+ * `leaders`). Four in one row on desktop (lg), two on tablets (sm), one on phones.
+ */
 export function LeadershipView({ dictionary, locale }: { dictionary: Messages; locale: Locale }) {
   const t = dictionary;
   const h = t.home;
@@ -12,17 +16,22 @@ export function LeadershipView({ dictionary, locale }: { dictionary: Messages; l
     <SiteShell dictionary={t} locale={locale} path="/leadership" current="leadership">
       <PageIntro label={h.leadership.label} title={h.leadership.title} intro={t.leadershipPage.intro} />
 
-      <ul className={`${container} m-0 flex list-none flex-col pb-20 sm:pb-24`}>
+      <ul className={`${container} m-0 grid list-none grid-cols-1 gap-x-7 gap-y-12 pb-20 sm:grid-cols-2 sm:pb-24 lg:grid-cols-4`}>
         {t.leaders.map((leader, index) => (
-          <li key={leader.name} className="grid gap-8 border-t border-rf-rule py-12 sm:grid-cols-[minmax(0,240px)_1fr] sm:gap-12 lg:grid-cols-[300px_1fr] lg:gap-16">
-            <div className="max-w-[300px]">
-              <LeaderPortrait leader={leader} index={index} sizes="(min-width: 1024px) 300px, (min-width: 640px) 240px, 300px" priority={index === 0} />
+          <li key={leader.name} className="flex flex-col gap-5 border-t border-rf-rule pt-8">
+            <div className="w-full max-w-[360px] sm:max-w-none">
+              <LeaderPortrait
+                leader={leader}
+                index={index}
+                sizes="(min-width: 1280px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, 360px"
+                priority
+              />
             </div>
-            <div className="flex max-w-[680px] flex-col gap-4">
-              <h2 className="m-0 text-[32px] font-normal leading-tight">{leader.name}</h2>
+            <div className="flex flex-col gap-3">
+              <h2 className="m-0 text-[26px] font-normal leading-tight">{leader.name}</h2>
               <p className="m-0 text-[15px] text-rf-gold">{leader.role}</p>
               {leader.bio.map((paragraph) => (
-                <p key={paragraph} className="m-0 text-[17px] leading-[1.65] text-rf-muted">
+                <p key={paragraph} className="m-0 text-base leading-[1.65] text-rf-muted">
                   {paragraph}
                 </p>
               ))}
@@ -31,7 +40,13 @@ export function LeadershipView({ dictionary, locale }: { dictionary: Messages; l
         ))}
       </ul>
 
-      <ContactBand label={t.contactBand.label} title={t.contactBand.title} body={t.contactBand.body} cta={h.bookConsultation} />
+      <ContactBand
+        label={t.contactBand.label}
+        title={t.contactBand.title}
+        body={t.contactBand.body}
+        cta={h.bookConsultation}
+        ctaHref={localizedPath(locale, "/contact")}
+      />
     </SiteShell>
   );
 }

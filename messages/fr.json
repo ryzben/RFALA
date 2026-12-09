@@ -27,7 +27,7 @@
     "productsMenu": {
       "groupExisting": "Produits RFALA existants",
       "viewAll": "Voir tous les produits",
-      "existing": ["WaterAgent", "Maroclist", "Islamic School Review", "RFALA Institute", "RFALA Studio"],
+      "existing": ["WaterAgent", "RFALA Studio", "Islamic School Review", "RFALA Institute", "RFALA Voice", "Maroclist"],
       "newTab": "s’ouvre dans un nouvel onglet"
     },
     "capabilitiesMenu": {
@@ -38,7 +38,6 @@
   },
   "home": {
     "brandTagline": "Conseil, données et IA",
-    "homeLabel": "Accueil RFALA",
     "nav": {
       "label": "Principale",
       "services": "Services",
@@ -87,7 +86,7 @@
           "name": "Développement produit",
           "tag": "FULL-STACK",
           "line": "Sites web, applications web et plateformes, conçus, développés et exploités en interne.",
-          "proof": "5 plateformes développées et exploitées par RFALA."
+          "proof": "6 plateformes développées et exploitées par RFALA."
         },
         {
           "name": "Croissance et marketing",
@@ -108,10 +107,10 @@
       "items": [
         {
           "value": "25+ ans",
-          "label": "dans l’ingénierie et l’architecture des données"
+          "label": "en architecture de données et de solutions d’entreprise"
         },
         {
-          "value": "5 plateformes",
+          "value": "6 plateformes",
           "label": "conçues, développées et exploitées en interne"
         },
         {
@@ -126,16 +125,15 @@
     },
     "ecosystem": {
       "label": "L’ÉCOSYSTÈME",
-      "title": "Cinq plateformes. Une même exigence de qualité.",
+      "title": "Six plateformes. Une même exigence de qualité.",
       "intro": "Chaque marque RFALA résout un vrai problème, et chacune montre comment nous construisons pour nos clients.",
       "cards": [
         {
           "summary": "Aide à la décision pour les eaux souterraines. Sachez ce qui se trouve sous terre avant de forer."
         },
         {
-          "status": "En ligne",
-          "summary": "Des vendeurs immobiliers marocains mis en relation avec des acheteurs aux États-Unis et au Canada.",
-          "cta": "Visiter Maroclist"
+          "status": "Projets clients",
+          "summary": "Sites web, applications, Google Ads, SEO et IA pour les entreprises en croissance."
         },
         {
           "status": "Lancement",
@@ -148,8 +146,14 @@
           "cta": "Commencer à apprendre"
         },
         {
-          "status": "Projets clients",
-          "summary": "Sites web, applications, Google Ads, SEO et IA pour les entreprises en croissance."
+          "status": "Démo",
+          "summary": "Un réceptionniste téléphonique IA qui répond aux appels, prend les rendez-vous et assure le suivi, pour les entreprises aux États-Unis et au Maroc.",
+          "cta": "Essayer la démo"
+        },
+        {
+          "status": "En ligne",
+          "summary": "Des vendeurs immobiliers marocains mis en relation avec des acheteurs aux États-Unis et au Canada.",
+          "cta": "Visiter Maroclist"
         }
       ]
     },
@@ -230,9 +234,9 @@
       "name": "Dr Abdellah Benaoussar",
       "initials": "AB",
       "role": "Fondateur et PDG",
-      "short": "Docteur ès sciences en informatique, avec plus de 25 ans dans l’analytique, l’ingénierie et l’architecture des données pour de grandes entreprises. Il dirige la stratégie et l’orientation technique de chaque projet RFALA.",
+      "short": "Docteur ès sciences en informatique, avec plus de 25 ans à concevoir des solutions de données et d’IA pour de grandes entreprises, en tant qu’architecte de solutions. Il dirige la stratégie et l’orientation technique de chaque projet RFALA.",
       "bio": [
-        "Abdellah a passé plus de 25 ans dans l’analytique, l’ingénierie des données et l’architecture des données pour de grandes entreprises. Il est titulaire d’un Doctor of Science en informatique de l’Aspen University, avec des recherches en apprentissage automatique, et enseigne en ligne à la Southern New Hampshire University comme chargé de cours (adjunct faculty) depuis 2016.",
+        "Abdellah a passé plus de 25 ans à concevoir des solutions de données et d’IA pour de grandes entreprises, en tant qu’architecte de solutions. Il est titulaire d’un Doctor of Science en informatique, avec des recherches en apprentissage automatique, et enseigne comme chargé de cours (adjunct faculty) dans une université américaine depuis 2016.",
         "Il a fondé RFALA pour offrir aux entreprises en croissance la même rigueur d’ingénierie et de données que celle que paient les grandes entreprises, et il dirige personnellement la stratégie et l’orientation technique de chaque projet RFALA."
       ]
     },
@@ -240,10 +244,10 @@
       "name": "Dr Houda Rabah",
       "initials": "HR",
       "role": "Vice-présidente, relations clients",
-      "short": "Plus de 20 ans d’expérience en relations clients. Elle est le principal interlocuteur de chaque client, du premier rendez-vous à bien après la mise en ligne.",
+      "short": "Houda est titulaire d’un doctorat en économie et compte plus de 25 ans d’expérience en relation client auprès de grandes entreprises américaines, dont des assureurs de premier plan. Chez RFALA, elle veille à ce que chaque client soit écouté, compris et bien servi, du premier échange à bien après la mise en ligne.",
       "bio": [
-        "Dr Houda apporte plus de 20 ans d’expérience en relations clients. Chez RFALA, elle est le principal interlocuteur de chaque client.",
-        "Elle veille à ce que chaque projet démarre avec une compréhension claire des objectifs du client, à ce que la communication reste ouverte et honnête tout au long du projet, et à ce que chaque client soit satisfait du résultat bien après la mise en ligne."
+        "Houda est titulaire d’un doctorat en économie et compte plus de 25 ans d’expérience en relation client auprès de grandes entreprises américaines, dont des assureurs de premier plan.",
+        "Chez RFALA, elle veille à ce que chaque client soit écouté, compris et bien servi, du premier échange à bien après la mise en ligne."
       ]
     },
     {
@@ -329,8 +333,8 @@
   },
   "ecosystemPage": {
     "meta": {
-      "title": "Écosystème RFALA | Cinq plateformes conçues et exploitées par RFALA",
-      "description": "WaterAgent, Maroclist, Islamic School Review, RFALA Institute et RFALA Studio : cinq plateformes que RFALA conçoit et exploite aux États-Unis et au Maroc."
+      "title": "Écosystème RFALA | Six plateformes conçues et exploitées par RFALA",
+      "description": "WaterAgent, RFALA Studio, Islamic School Review, RFALA Institute, RFALA Voice et Maroclist : six plateformes que RFALA conçoit et exploite aux États-Unis et au Maroc."
     }
   },
   "methodPage": {
@@ -423,8 +427,11 @@
         "cta": "Évaluer un site"
       },
       {
-        "name": "Maroclist",
-        "description": "Plateforme moderne pour les annonces, locations et services marketplace centrés sur le Maroc."
+        "name": "RFALA Studio",
+        "badge": "USA & Maroc",
+        "tagline": "Des solutions digitales fondées sur les données",
+        "description": "Sites web, applications, Google Ads, SEO et IA pour les entreprises en croissance, appuyés sur plus de 25 ans d’architecture de données et de solutions en entreprise. Une seule équipe senior, qui travaille en anglais, français et arabe.",
+        "cta": "Découvrir le Studio"
       },
       {
         "name": "Islamic School Review (ISR)",
@@ -435,11 +442,14 @@
         "description": "Branche éducative axée sur l’IA, la technologie, le mentorat et les compétences d’avenir."
       },
       {
-        "name": "RFALA Studio",
-        "badge": "USA & Maroc",
-        "tagline": "Des solutions digitales fondées sur les données",
-        "description": "Sites web, applications, Google Ads, SEO et IA pour les entreprises en croissance, appuyés sur plus de 25 ans d’ingénierie des données. Une seule équipe senior, qui travaille en anglais, français et arabe.",
-        "cta": "Découvrir le Studio"
+        "name": "RFALA Voice",
+        "badge": "Démo",
+        "description": "Un réceptionniste téléphonique IA qui répond aux appels, prend les rendez-vous et assure le suivi, pour les entreprises aux États-Unis et au Maroc.",
+        "cta": "Essayer la démo"
+      },
+      {
+        "name": "Maroclist",
+        "description": "Plateforme moderne pour les annonces, locations et services marketplace centrés sur le Maroc."
       }
     ]
   },

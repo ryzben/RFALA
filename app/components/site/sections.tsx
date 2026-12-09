@@ -35,17 +35,19 @@ type ContactBandProps = {
   title: string;
   body: string;
   cta: string;
+  /** Where the button goes: the localized /contact page. */
+  ctaHref: string;
   /** Id of the heading, unique on the page. */
   headingId?: string;
 };
 
 /**
- * Ivory closing band with a mail button, the email address and the phone number. It carries id="contact",
- * the target of the header's "Book a consultation" on every page of the new design.
+ * Ivory closing band: a button to the contact page (`ctaHref`, the localized /contact), the email address and the
+ * phone number.
  */
-export function ContactBand({ label, title, body, cta, headingId = "contact-title" }: ContactBandProps) {
+export function ContactBand({ label, title, body, cta, ctaHref, headingId = "contact-title" }: ContactBandProps) {
   return (
-    <section id="contact" aria-labelledby={headingId} className="bg-rf-ivory text-rf-ink">
+    <section aria-labelledby={headingId} className="bg-rf-ivory text-rf-ink">
       <div className={`${container} flex flex-wrap items-end justify-between gap-12 py-20 sm:py-[104px]`}>
         <div className="min-w-0 flex-[1_1_520px]">
           <p className={`m-0 ${eyebrow} text-rf-gold-deep`}>{label}</p>
@@ -56,7 +58,7 @@ export function ContactBand({ label, title, body, cta, headingId = "contact-titl
         </div>
         <div className="flex flex-col gap-3.5">
           <a
-            href="mailto:contact@rfala.com"
+            href={ctaHref}
             className="rounded-md bg-rf-ink px-7 py-4 text-center text-[15px] font-semibold text-rf-ivory transition-colors duration-300 ease-out hover:bg-[#1A2232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rf-ink"
           >
             {cta}
@@ -76,10 +78,10 @@ export function ContactBand({ label, title, body, cta, headingId = "contact-titl
   );
 }
 
-/** "Book a consultation" button that jumps to the page's contact band. */
-export function BookButton({ label }: { label: string }) {
+/** "Book a consultation" button; `href` is the localized /contact page. */
+export function BookButton({ label, href }: { label: string; href: string }) {
   return (
-    <a href="#contact" className={goldButton}>
+    <a href={href} className={goldButton}>
       {label}
     </a>
   );
@@ -111,7 +113,7 @@ export function LeaderPortrait({ leader, index, sizes, priority = false }: { lea
       height={1000}
       sizes={sizes}
       priority={priority}
-      className="aspect-[4/5] h-auto w-full rounded-lg bg-[#162033] object-cover"
+      className="aspect-[4/5] h-auto w-full rounded-lg bg-[#162033] object-cover object-top"
     />
   );
 }

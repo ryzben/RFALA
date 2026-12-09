@@ -1,194 +1,110 @@
-import Link from "next/link";
-import { ArrowRight, BrainCircuit, ExternalLink, Globe2, GraduationCap, Mail, MessageCircle, Network, Phone, Sparkles } from "lucide-react";
-import { LanguageSwitcher } from "./LanguageSwitcher";
-import { MobileMenu } from "./MobileMenu";
-import { NavDropdown } from "./NavDropdown";
-import { capabilitiesMobileItem, capabilitiesNav, productsMobileItem, productsNav, studioMobileItem } from "./siteNav";
-import { StudioNavLink } from "./ExternalLinks";
-import { Footer } from "./ContentPage";
 import { whatsappHref } from "../lib/contact";
-import enMessages from "../../messages/en.json";
+import { localizedPath } from "./siteNav";
+import type { Locale, Messages } from "./siteNav";
+import { PageIntro } from "./site/sections";
+import { SiteShell } from "./site/SiteShell";
+import { container, eyebrow, focusRing, goldButton, outlineButton, sectionTitle } from "./site/ui";
 
-type Messages = typeof enMessages;
-type Locale = "en" | "fr";
-
-const contactIcons = [BrainCircuit, Sparkles, Network];
-const partnershipIcons = [Sparkles, Network, GraduationCap, Globe2];
-
+/**
+ * /contact in the new design: the page behind "Book a consultation" (highlighted in the header while it is open).
+ * Intro with the email, call and WhatsApp buttons; an ivory band with the contact details and the three areas we
+ * help with; then partnerships. All copy comes from `contact` in the messages.
+ */
 export function ContactPage({ dictionary, locale }: { dictionary: Messages; locale: Locale }) {
   const t = dictionary;
-  const homeHref = locale === "fr" ? "/fr" : "/";
-  const contactHref = `mailto:${t.contact.email}?subject=RFALA%20Project%20Inquiry`;
-  const partnershipHref = `mailto:${t.contact.email}?subject=RFALA%20Partnership%20Inquiry`;
+  const c = t.contact;
+  const newTab = t.nav.productsMenu.newTab;
+  const emailHref = `mailto:${c.email}?subject=RFALA%20Project%20Inquiry`;
+  const partnershipHref = `mailto:${c.email}?subject=RFALA%20Partnership%20Inquiry`;
   const phoneHref = "tel:+19175822768";
-  const whatsappLink = whatsappHref(t.contact.whatsappMessage);
-  const products = productsNav(t, locale);
-  const capabilities = capabilitiesNav(t, locale);
-  const navItems = [
-    { href: locale === "fr" ? "/fr/leadership" : "/leadership", label: t.home.nav.leadership },
-    { href: locale === "fr" ? "/fr/ecosystem" : "/ecosystem", label: t.nav.ecosystem },
-    { href: locale === "fr" ? "/fr/institute" : "/institute", label: t.nav.institute },
-    productsMobileItem(products),
-    capabilitiesMobileItem(capabilities),
-    studioMobileItem(t),
-    { href: locale === "fr" ? "/fr/vision" : "/vision", label: t.nav.vision },
-    { href: locale === "fr" ? "/fr/contact" : "/contact", label: t.nav.contact }
+  const whatsappLink = whatsappHref(c.whatsappMessage);
+
+  const channels = [
+    { label: c.emailLabel, value: c.email, href: emailHref, external: false },
+    { label: c.phoneLabel, value: c.phone, href: phoneHref, external: false },
+    { label: c.whatsapp, value: c.whatsappLabel, href: whatsappLink, external: true }
   ];
 
   return (
-    <main className="min-h-screen overflow-hidden bg-ink text-white">
-      <header className="relative z-40 border-b border-white/10 bg-black backdrop-blur-2xl">
-        <nav className="mx-auto flex h-20 w-[min(1180px,calc(100%-32px))] items-center justify-between">
-          <Link href={homeHref} className="flex items-center gap-3 font-extrabold" aria-label="RFALA home">
-            <img src="/assets/logos/rfala-logo.png" alt="RFALA" className="h-14 w-52 object-contain sm:h-16 sm:w-60" />
-          </Link>
-          <div className="hidden items-center gap-5 whitespace-nowrap text-sm font-bold text-white/80 lg:flex xl:gap-7">
-            <Link href={locale === "fr" ? "/fr/leadership" : "/leadership"} className="transition hover:text-mint">{t.home.nav.leadership}</Link>
-            <Link href={locale === "fr" ? "/fr/ecosystem" : "/ecosystem"} className="transition hover:text-mint">{t.nav.ecosystem}</Link>
-            <Link href={locale === "fr" ? "/fr/institute" : "/institute"} className="transition hover:text-mint">{t.nav.institute}</Link>
-            <NavDropdown nav={products} />
-            <NavDropdown nav={capabilities} />
-            <StudioNavLink dictionary={t} />
-            <Link href={locale === "fr" ? "/fr/vision" : "/vision"} className="transition hover:text-mint">{t.nav.vision}</Link>
-            <LanguageSwitcher locale={locale} />
-          </div>
-          <MobileMenu items={navItems} locale={locale} />
-        </nav>
-      </header>
+    <SiteShell dictionary={t} locale={locale} path="/contact" current="contact">
+      <PageIntro label={t.contactBand.label} title={c.title} intro={c.description}>
+        <a href={emailHref} className={goldButton}>
+          {c.primary}
+        </a>
+        <a href={phoneHref} className={outlineButton}>
+          {c.call} · {c.phone}
+        </a>
+        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className={outlineButton}>
+          {c.whatsappLabel}
+          <span className="sr-only"> ({newTab})</span>
+        </a>
+      </PageIntro>
 
-      <section className="relative isolate py-20 sm:py-28">
-        <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_16%,rgba(47,178,132,0.24),transparent_28%),radial-gradient(circle_at_82%_20%,rgba(109,200,255,0.18),transparent_26%),linear-gradient(135deg,#071426_0%,#102c3b_52%,#0f172a_100%)]" />
-        <div className="absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:72px_72px]" />
-
-        <div className="mx-auto grid w-[min(1180px,calc(100%-32px))] gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
-          <div>
-            <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.24em] text-mint">{t.contact.label}</p>
-            <h1 className="max-w-4xl text-5xl font-black leading-[0.96] tracking-tight sm:text-7xl">{t.contact.title}</h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300">{t.contact.description}</p>
-
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <a href={contactHref} className="inline-flex items-center justify-center gap-2 rounded-xl bg-mint px-6 py-4 text-sm font-black text-ink shadow-glow transition hover:-translate-y-0.5 hover:bg-white">
-                <Mail className="size-5" />
-                {t.contact.primary}
-              </a>
-              <a href={phoneHref} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-4 text-sm font-black text-ink shadow-[0_0_36px_rgba(215,168,71,0.22)] transition hover:-translate-y-0.5 hover:bg-white">
-                <Phone className="size-5" />
-                {t.contact.call}
-              </a>
-              <Link href={`${homeHref}#projects`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-6 py-4 text-sm font-black text-white backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-mint hover:text-mint">
-                {t.contact.secondary}
-                <ArrowRight className="size-5" />
-              </Link>
-            </div>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              {t.contact.details.map((item) => (
-                <span key={item} className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-bold text-slate-200 backdrop-blur-xl">
-                  {item}
-                </span>
+      {/* Contact details and what we help with */}
+      <section aria-labelledby="contact-details-title" className="bg-rf-ivory text-rf-ink">
+        <div className={`${container} grid gap-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
+          <div className="flex flex-col gap-8">
+            <h2 id="contact-details-title" className={`${eyebrow} m-0 font-normal text-rf-gold-deep`}>
+              {c.details.join(" · ").toUpperCase()}
+            </h2>
+            <dl className="m-0 flex flex-col gap-6">
+              {channels.map((channel) => (
+                <div key={channel.label} className="border-t border-rf-sand pt-5">
+                  <dt className="text-sm text-rf-slate">{channel.label}</dt>
+                  <dd className="m-0 mt-1.5">
+                    <a
+                      href={channel.href}
+                      target={channel.external ? "_blank" : undefined}
+                      rel={channel.external ? "noopener noreferrer" : undefined}
+                      className={`rounded-sm text-[26px] leading-tight text-rf-ink hover:text-rf-gold-deep hover:underline ${focusRing}`}
+                    >
+                      {channel.value}
+                      {channel.external ? <span className="sr-only"> ({newTab})</span> : null}
+                    </a>
+                  </dd>
+                </div>
               ))}
-            </div>
+            </dl>
+            <p className="m-0 max-w-[460px] border-l-2 border-rf-gold pl-5 text-[17px] leading-[1.6] text-rf-slate">{c.response}</p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.08] p-5 shadow-[0_24px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
-            <div className="rounded-xl border border-white/10 bg-slate-950/70 p-6">
-              <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-5">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-emerald">{t.contact.emailLabel}</p>
-                  <a href={contactHref} className="mt-2 block text-2xl font-black text-white transition hover:text-mint">{t.contact.email}</a>
-                  <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.22em] text-gold">{t.contact.phoneLabel}</p>
-                  <a href={phoneHref} className="mt-2 block text-2xl font-black text-white transition hover:text-gold">{t.contact.phone}</a>
-                  <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{t.contact.whatsapp}</p>
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-2 rounded-md text-2xl font-black text-white transition hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-                  >
-                    {t.contact.whatsappLabel}
-                    <ExternalLink aria-hidden="true" className="size-5 text-white/60" />
-                    <span className="sr-only">({t.nav.productsMenu.newTab})</span>
-                  </a>
-                </div>
-                <div className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-emerald to-sky text-ink">
-                  <Globe2 className="size-6" />
-                </div>
-              </div>
-
-              <div className="mb-5 flex gap-3">
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t.contact.whatsappLabel} (${t.nav.productsMenu.newTab})`}
-                  className="grid size-14 place-items-center rounded-full bg-[#4fce5d] text-white shadow-[0_12px_30px_rgba(79,206,93,0.32)] transition hover:-translate-y-1 hover:scale-105"
-                >
-                  <MessageCircle className="size-7" />
-                </a>
-                <a
-                  href={phoneHref}
-                  aria-label={t.contact.call}
-                  className="grid size-14 place-items-center rounded-full bg-gold text-white shadow-[0_12px_30px_rgba(215,168,71,0.3)] transition hover:-translate-y-1 hover:scale-105"
-                >
-                  <Phone className="size-7" />
-                </a>
-              </div>
-
-              <p className="rounded-xl border border-mint/20 bg-mint/10 p-4 text-base font-bold leading-7 text-slate-100">{t.contact.response}</p>
-
-              <div className="mt-5 grid gap-4">
-                {t.contact.cards.map((card, index) => {
-                  const Icon = contactIcons[index] ?? Sparkles;
-                  return (
-                    <article key={card.title} className="group rounded-xl border border-white/10 bg-white/[0.06] p-5 transition hover:-translate-y-1 hover:border-mint/50 hover:bg-white/[0.1]">
-                      <div className="flex gap-4">
-                        <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-white/10 text-mint transition group-hover:bg-mint group-hover:text-ink">
-                          <Icon className="size-5" />
-                        </div>
-                        <div>
-                          <h2 className="font-black text-white">{card.title}</h2>
-                          <p className="mt-2 text-sm leading-6 text-slate-400">{card.description}</p>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+          <ul className="m-0 grid list-none content-start gap-5 p-0 sm:grid-cols-3 lg:grid-cols-1">
+            {c.cards.map((card) => (
+              <li key={card.title} className="flex flex-col gap-3 rounded-lg border border-t-4 border-rf-sand border-t-rf-gold bg-white p-7">
+                <h3 className="m-0 text-[24px] font-normal leading-tight">{card.title}</h3>
+                <p className="m-0 text-base leading-[1.6] text-rf-slate">{card.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="relative isolate border-t border-white/10 py-20 sm:py-24">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_30%,rgba(47,178,132,0.14),transparent_30%),radial-gradient(circle_at_80%_70%,rgba(109,200,255,0.12),transparent_28%)]" />
-        <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
-          <div className="mb-12 max-w-3xl">
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-mint">{t.contact.partnerships.label}</p>
-            <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">{t.contact.partnerships.title}</h2>
-            <p className="mt-5 text-lg leading-8 text-slate-300">{t.contact.partnerships.description}</p>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {t.contact.partnerships.items.map((item, index) => {
-              const Icon = partnershipIcons[index] ?? Sparkles;
-              return (
-                <article key={item.title} className="rounded-xl border border-white/10 bg-white/[0.06] p-5 transition hover:-translate-y-1 hover:border-mint/50 hover:bg-white/[0.1]">
-                  <div className="mb-4 grid size-11 place-items-center rounded-lg bg-white/10 text-mint">
-                    <Icon className="size-5" />
-                  </div>
-                  <h3 className="font-black text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">{item.description}</p>
-                </article>
-              );
-            })}
-          </div>
-          <a href={partnershipHref} className="mt-10 inline-flex items-center justify-center gap-2 rounded-xl bg-mint px-6 py-4 text-sm font-black text-ink shadow-glow transition hover:-translate-y-0.5 hover:bg-white">
-            <Mail className="size-5" />
-            {t.contact.partnerships.cta}
+      {/* Partnerships */}
+      <section aria-labelledby="partnerships-title" className={`${container} flex flex-col gap-12 py-20 sm:py-[104px]`}>
+        <div className="max-w-[720px]">
+          <p className={`m-0 ${eyebrow} text-rf-gold`}>{c.partnerships.label.toUpperCase()}</p>
+          <h2 id="partnerships-title" className={`${sectionTitle} mt-3`}>
+            {c.partnerships.title}
+          </h2>
+          <p className="m-0 mt-4 text-[17px] leading-[1.6] text-rf-muted">{c.partnerships.description}</p>
+        </div>
+        <ul className="m-0 grid list-none grid-cols-1 gap-7 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {c.partnerships.items.map((item) => (
+            <li key={item.title} className="border-t border-rf-gold pt-5">
+              <h3 className="mb-2 mt-0 text-xl font-semibold">{item.title}</h3>
+              <p className="m-0 text-[15px] leading-[1.6] text-rf-muted">{item.description}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-3.5">
+          <a href={partnershipHref} className={goldButton}>
+            {c.partnerships.cta}
+          </a>
+          <a href={localizedPath(locale, "/ecosystem")} className={outlineButton}>
+            {c.secondary}
           </a>
         </div>
       </section>
-
-      <Footer dictionary={dictionary} locale={locale} />
-    </main>
+    </SiteShell>
   );
 }

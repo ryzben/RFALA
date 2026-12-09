@@ -19,24 +19,47 @@ export const sitePages = [
   { key: "leadership", path: "/leadership" }
 ] as const;
 
-export type SitePageKey = (typeof sitePages)[number]["key"];
+/** A header menu page, or "contact": the page behind "Book a consultation", highlighted when it is the current page. */
+export type SitePageKey = (typeof sitePages)[number]["key"] | "contact";
 
-/** Brand colours of the ecosystem cards, index-aligned with `ecosystem.items`; RFALA Studio is the dark card. */
+/**
+ * Anchors of the old one-page home and the page that replaced each. The home page sends /#services, /fr#leadership
+ * and so on to these pages (see LegacyHashRedirect), so old bookmarks and links still land on the right content.
+ */
+export const legacyHashPaths: Record<string, string> = {
+  services: "/services",
+  ecosystem: "/ecosystem",
+  projects: "/ecosystem",
+  products: "/ecosystem",
+  method: "/how-we-work",
+  "how-we-work": "/how-we-work",
+  leadership: "/leadership",
+  team: "/leadership",
+  about: "/leadership",
+  contact: "/contact"
+};
+
+/**
+ * Brand colours of the ecosystem cards, index-aligned with `ecosystem.items` (see `ecosystemAssets`): `top` is the
+ * card's top border, `cta` its link. RFALA Studio is the dark card. RFALA Voice uses purple #6D5BD0 for both
+ * (5.2:1 on white, so it passes AA as text).
+ */
 export const cardBrands: { top: string; cta: string; dark?: boolean }[] = [
   { top: "#2EB8AC", cta: "#1F8077" },
-  { top: "#E57A1F", cta: "#B35A10" },
+  { top: "#CE4B43", cta: "#F08A82", dark: true },
   { top: "#1E6B45", cta: "#1E6B45" },
   { top: "#3E8E9E", cta: "#2D6E7B" },
-  { top: "#CE4B43", cta: "#F08A82", dark: true }
+  { top: "#6D5BD0", cta: "#6D5BD0" },
+  { top: "#E57A1F", cta: "#B35A10" }
 ];
 
 /**
- * Leader portraits, index-aligned with `leaders` in the messages. All are 800 × 1000 WebP (4:5) with the same
- * backdrop and crop; `null` shows the initials placeholder until a photo is available.
+ * Leader portraits, index-aligned with `leaders` in the messages. All are 800 × 1000 WebP (4:5) in public/assets/team,
+ * with the face in the upper part of the frame; `null` shows the initials placeholder until a photo is available.
  */
 export const leaderPhotos: (string | null)[] = [
   "/assets/team/abdellah-benaoussar.webp",
   "/assets/team/houda-rabah.webp",
   "/assets/team/rayan-yahya.webp",
-  null
+  "/assets/team/ilyass-ajdaini.webp"
 ];

@@ -28,6 +28,8 @@ export const wateragentUrl = "https://www.wateragent.net";
 export const wateragentSampleReportUrl = "https://www.wateragent.net/report?lat=30.39500&lon=-9.20900";
 
 export const studioUrl = "https://studio.rfala.com";
+/** RFALA Voice demo (AI phone receptionist). */
+export const voiceUrl = "https://voice.rfala.com/";
 export const linkedinUrl = "https://www.linkedin.com/company/rfala";
 export const youtubeUrl = "https://www.youtube.com/@rfalainstitute";
 
@@ -41,13 +43,14 @@ export const productExternalLinks: Record<ProductKey, { primary: string; seconda
   water: { primary: wateragentUrl, secondary: wateragentSampleReportUrl }
 };
 
-/** Same destinations, in the same order, as the Ecosystem section. */
+/** Same destinations, in the same order, as the Ecosystem section (and `nav.productsMenu.existing`). */
 const existingProductHrefs = [
   wateragentUrl,
-  "https://maroclist.com",
+  studioUrl,
   "https://islamicschoolreview.com",
   "/institute",
-  studioUrl
+  voiceUrl,
+  "https://maroclist.com"
 ];
 
 export function productNavGroups(t: Messages, locale: Locale): NavGroup[] {

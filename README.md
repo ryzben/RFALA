@@ -34,31 +34,63 @@ Keep the working copy outside OneDrive (for example `C:\dev\RFALA`). OneDrive's 
 
 ```
 app/
-  page.tsx          Home page (English); renders components/HomePage.tsx
-  layout.tsx        Root layout and site-wide metadata (no canonical; see SEO below)
+  (en)/             English pages (route group with <html lang="en">):
+    page.tsx          Home: hero, proof strip and a short teaser of each section
+    services/         Services, plus technology-product-advisory/
+    ecosystem/        The six platforms
+    how-we-work/      Method
+    leadership/       The four leaders (/about redirects here)
+    contact/          Contact ("Book a consultation" opens this page)
+    products/, institute/, vision/, privacy/
+  fr/               French versions of the pages above (<html lang="fr">)
   sitemap.ts        Generates /sitemap.xml with EN/FR alternates
-  about/            About page (team, leadership)
-  services/         Services, plus technology-product-advisory/
-  products/         Products overview, plus wateragent/
-  ecosystem/        Ecosystem page
-  institute/        Institute page
-  vision/           Vision page
-  contact/          Contact page
-  privacy/          Privacy policy
-  fr/               French versions of the pages above
   api/              product-interest form endpoint
-  components/       Shared components (HomePage, ContentPage, ContactPage, PrivacyPage,
-                    ProductPage, AdvisoryPage, ExternalLinks, MobileMenu, NavDropdown,
-                    LanguageSwitcher) and siteNav.ts (nav items and external URLs)
+  components/
+    site/           New design: SiteShell (header + footer), SiteHeader, the page views
+                    (ServicesView, EcosystemView, MethodView, LeadershipView), shared
+                    sections, ui.ts (classes, menu pages, brand colours, leader photos),
+                    LegacyHashRedirect
+    HomePage.tsx, ContactPage.tsx   Home and contact, in the new design
+    ContentPage, ProductPage, AdvisoryPage, PrivacyPage   Older pages, older design
+    siteNav.ts      Nav items and external URLs
   lib/              pageMeta.ts (per-page metadata), productMeta.ts, form helpers
 messages/
   en.json, fr.json  Translated copy for the two languages
-public/             Static assets (logos in public/assets/logos/)
+public/             Static assets (logos in public/assets/logos/, team photos in public/assets/team/)
+scripts/
+  team-photo.mjs    Converts a team photo to the 800 × 1000 WebP the leadership cards use
 ```
+
+## Pages and navigation
+
+The header menu (Services, Ecosystem, How we work, Leadership) and "Book a consultation" each open their own page; nothing scrolls to an anchor any more. Every page of the new design uses `SiteShell`, so it shares the header and footer, highlights its own menu entry (`current`, with `aria-current="page"`; on /contact the "Book a consultation" button is highlighted), and has its own title, description, canonical and hreflang through `pageMeta()`.
+
+The home page keeps a short teaser of each section with a link to its page. Links from before the split, such as `/#services` or `/fr#leadership`, still work: `LegacyHashRedirect` on the home page sends them to the matching page in the same language (the map is `legacyHashPaths` in `components/site/ui.ts`). A browser never sends the `#…` part to the server, so this cannot be a `next.config.ts` redirect.
+
+## Ecosystem
+
+Six platforms, shown in a 3 × 2 grid on desktop in this order: WaterAgent, RFALA Studio, Islamic School Review / RFALA Institute, RFALA Voice, Maroclist. The order lives in several index-aligned lists that must be changed together:
+
+- `ecosystem.items`, `home.ecosystem.cards` and `nav.productsMenu.existing` in both message files
+- `ecosystemAssets` in `components/ContentPage.tsx` (links, logos)
+- `cardBrands` in `components/site/ui.ts` (top border and link colour of each card)
+- `existingProductHrefs` in `components/siteNav.ts`
+
+RFALA Voice (https://voice.rfala.com/, a demo) uses purple `#6D5BD0` for its border and link. It has no logo file, so /products shows its name in the logo box.
+
+## Team photos
+
+Leader photos are 800 × 1000 WebP (4:5) in `public/assets/team/`, listed in `leaderPhotos` in `components/site/ui.ts` in the same order as `leaders` in the messages. An entry set to `null` shows the person's initials until a photo exists. To add one:
+
+```bash
+node scripts/team-photo.mjs path/to/photo.jpg firstname-lastname
+```
+
+then set that person's `leaderPhotos` entry to `/assets/team/firstname-lastname.webp`. The script crops from the top so the face stays in frame. Keep the original in `assets-src/team/` (outside `public/`, so it is not deployed) in case the photo needs to be cropped again.
 
 ## Languages
 
-The site is bilingual. English pages live at the root (`/about`, `/services`, …) and French pages under `/fr` (`/fr/about`, `/fr/services`, …), with copy sourced from `messages/en.json` and `messages/fr.json`. `LanguageSwitcher` toggles between the two.
+The site is bilingual. English pages live at the root (`/services`, `/leadership`, …) and French pages under `/fr` (`/fr/services`, `/fr/leadership`, …), with copy sourced from `messages/en.json` and `messages/fr.json`. The EN / FR switch in the header keeps the visitor on the same page.
 
 Every page exists in both languages. When you add a page, add both versions and their copy to both message files.
 

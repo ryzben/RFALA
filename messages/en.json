@@ -13,7 +13,7 @@
     "productsMenu": {
       "groupExisting": "Existing RFALA Products",
       "viewAll": "View all products",
-      "existing": ["WaterAgent", "Maroclist", "Islamic School Review", "RFALA Institute", "RFALA Studio"],
+      "existing": ["WaterAgent", "RFALA Studio", "Islamic School Review", "RFALA Institute", "RFALA Voice", "Maroclist"],
       "newTab": "opens in a new tab"
     },
     "capabilitiesMenu": {
@@ -24,7 +24,6 @@
   },
   "home": {
     "brandTagline": "Consulting, data and AI",
-    "homeLabel": "RFALA home",
     "nav": {
       "label": "Main",
       "services": "Services",
@@ -73,7 +72,7 @@
           "name": "Product Build",
           "tag": "FULL-STACK",
           "line": "Websites, web apps and platforms, designed, built and run in-house.",
-          "proof": "5 platforms built and operated by RFALA."
+          "proof": "6 platforms built and operated by RFALA."
         },
         {
           "name": "Growth & Marketing",
@@ -94,10 +93,10 @@
       "items": [
         {
           "value": "25+ years",
-          "label": "in data engineering and architecture"
+          "label": "in enterprise data and solution architecture"
         },
         {
-          "value": "5 platforms",
+          "value": "6 platforms",
           "label": "designed, built and run in-house"
         },
         {
@@ -112,16 +111,15 @@
     },
     "ecosystem": {
       "label": "THE ECOSYSTEM",
-      "title": "Five platforms. One standard of quality.",
+      "title": "Six platforms. One standard of quality.",
       "intro": "Every RFALA brand solves a real problem, and every one is proof of how we build for clients.",
       "cards": [
         {
           "summary": "Groundwater decision support. Know what lies beneath before you drill."
         },
         {
-          "status": "Live",
-          "summary": "Moroccan property sellers, connected with buyers in the US and Canada.",
-          "cta": "Visit Maroclist"
+          "status": "Client work",
+          "summary": "Websites, apps, Google Ads, SEO and AI for growing businesses."
         },
         {
           "status": "Launching",
@@ -134,8 +132,14 @@
           "cta": "Start learning"
         },
         {
-          "status": "Client work",
-          "summary": "Websites, apps, Google Ads, SEO and AI for growing businesses."
+          "status": "Demo",
+          "summary": "An AI phone receptionist that answers calls, books appointments and follows up, for businesses in the US and Morocco.",
+          "cta": "Try the demo"
+        },
+        {
+          "status": "Live",
+          "summary": "Moroccan property sellers, connected with buyers in the US and Canada.",
+          "cta": "Visit Maroclist"
         }
       ]
     },
@@ -216,9 +220,9 @@
       "name": "Dr. Abdellah Benaoussar",
       "initials": "AB",
       "role": "Founder & CEO",
-      "short": "Doctor of Science in Computer Science, with more than 25 years in analytics, data engineering and data architecture for large enterprises. He leads the strategy and technical direction of every RFALA project.",
+      "short": "Doctor of Science in Computer Science, with more than 25 years designing data and AI solutions for large enterprises as a solution architect. He leads the strategy and technical direction of every RFALA project.",
       "bio": [
-        "Abdellah has spent more than 25 years in analytics, data engineering and data architecture for large enterprises. He holds a Doctor of Science in Computer Science from Aspen University, with research in machine learning, and has taught as an online adjunct faculty member at Southern New Hampshire University since 2016.",
+        "Abdellah has spent more than 25 years designing data and AI solutions for large enterprises as a solution architect. He holds a Doctor of Science in Computer Science, with research in machine learning, and has taught as an adjunct faculty member at a US university since 2016.",
         "He founded RFALA to give growing businesses the same engineering and data rigor large companies pay for, and he personally leads the strategy and technical direction of every RFALA project."
       ]
     },
@@ -226,10 +230,10 @@
       "name": "Dr. Houda Rabah",
       "initials": "HR",
       "role": "Vice President, Customer Relationships",
-      "short": "More than 20 years in customer relationships. She is every client’s main point of contact, from the first meeting to long after launch.",
+      "short": "Houda holds a doctorate in economics and has spent more than 25 years in customer relationships with major US companies, including leading insurers. At RFALA, she makes sure every client is heard, understood and well served, from the first conversation to long after launch.",
       "bio": [
-        "Dr. Houda brings more than 20 years of experience in customer relationships. At RFALA, she is every client’s main point of contact.",
-        "She makes sure each project starts with a clear understanding of the client’s goals, that communication stays open and honest throughout, and that every client is satisfied with the result long after launch."
+        "Houda holds a doctorate in economics and has spent more than 25 years in customer relationships with major US companies, including leading insurers.",
+        "At RFALA, she makes sure every client is heard, understood and well served, from the first conversation to long after launch."
       ]
     },
     {
@@ -315,8 +319,8 @@
   },
   "ecosystemPage": {
     "meta": {
-      "title": "RFALA Ecosystem | Five platforms built and run by RFALA",
-      "description": "WaterAgent, Maroclist, Islamic School Review, RFALA Institute and RFALA Studio: five platforms RFALA designs, builds and runs in the USA and Morocco."
+      "title": "RFALA Ecosystem | Six platforms built and run by RFALA",
+      "description": "WaterAgent, RFALA Studio, Islamic School Review, RFALA Institute, RFALA Voice and Maroclist: six platforms RFALA designs, builds and runs in the USA and Morocco."
     }
   },
   "methodPage": {
@@ -408,8 +412,11 @@
         "cta": "Assess a location"
       },
       {
-        "name": "Maroclist",
-        "description": "Modern platform for listings, rentals, and marketplace services focused on Morocco."
+        "name": "RFALA Studio",
+        "badge": "USA & Morocco",
+        "tagline": "Digital Solutions Built on Data",
+        "description": "Websites, apps, Google Ads, SEO and AI for growing businesses, built on 25+ years of enterprise data and solution architecture. One senior team works in English, French and Arabic.",
+        "cta": "Visit the Studio"
       },
       {
         "name": "Islamic School Review (ISR)",
@@ -420,11 +427,14 @@
         "description": "Educational branch focused on AI, technology, mentorship, and future-ready learning."
       },
       {
-        "name": "RFALA Studio",
-        "badge": "USA & Morocco",
-        "tagline": "Digital Solutions Built on Data",
-        "description": "Websites, apps, Google Ads, SEO and AI for growing businesses, built on 25+ years of data engineering. One senior team works in English, French and Arabic.",
-        "cta": "Visit the Studio"
+        "name": "RFALA Voice",
+        "badge": "Demo",
+        "description": "An AI phone receptionist that answers calls, books appointments and follows up, for businesses in the US and Morocco.",
+        "cta": "Try the demo"
+      },
+      {
+        "name": "Maroclist",
+        "description": "Modern platform for listings, rentals, and marketplace services focused on Morocco."
       }
     ]
   },

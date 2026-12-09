@@ -1,3 +1,4 @@
+import { localizedPath } from "../siteNav";
 import type { Locale, Messages } from "../siteNav";
 import { BookButton, ContactBand, PageIntro } from "./sections";
 import { SiteShell } from "./SiteShell";
@@ -15,7 +16,7 @@ export function MethodView({ dictionary, locale }: { dictionary: Messages; local
   return (
     <SiteShell dictionary={t} locale={locale} path="/how-we-work" current="method">
       <PageIntro label={p.label} title={h.method.title} intro={h.method.intro}>
-        <BookButton label={h.bookConsultation} />
+        <BookButton label={h.bookConsultation} href={localizedPath(locale, "/contact")} />
       </PageIntro>
 
       {/* Quality first */}
@@ -81,7 +82,7 @@ export function MethodView({ dictionary, locale }: { dictionary: Messages; local
         </div>
       </section>
 
-      <ContactBand label={t.contactBand.label} title={t.contactBand.title} body={t.contactBand.body} cta={h.bookConsultation} />
+      <ContactBand label={t.contactBand.label} title={t.contactBand.title} body={t.contactBand.body} cta={h.bookConsultation} ctaHref={localizedPath(locale, "/contact")} />
     </SiteShell>
   );
 }

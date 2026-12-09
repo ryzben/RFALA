@@ -102,13 +102,6 @@ export function BrandBar({ accent }: { accent: EcosystemAccentKey }) {
   return <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${ecosystemAccents[accent].bar}`} />;
 }
 
-/**
- * Five ecosystem cards: one column on phones; two columns from md with the first (featured) card spanning both,
- * so the rows read 1 + 2 + 2; a single row of five from xl.
- */
-export const ecosystemGrid = "grid gap-5 md:grid-cols-2 xl:grid-cols-5";
-export const ecosystemFeatured = "md:col-span-2 xl:col-span-1";
-
 export function ProductVisual({ dictionary, className }: { dictionary: Messages; className?: string }) {
   const p = dictionary.products;
   return <WaterAgentVisual labels={p.visuals} illustrationLabel={p.illustration} className={className} />;

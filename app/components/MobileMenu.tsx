@@ -19,6 +19,8 @@ type NavItem = {
   newTabLabel?: string;
   /** Top-level link to another site: opens in a new tab. */
   external?: boolean;
+  /** The page being shown: highlighted and marked aria-current="page". */
+  current?: boolean;
 };
 
 function MobileGroup({ item, onNavigate }: { item: NavItem & { groups: NavGroup[] }; onNavigate: () => void }) {
@@ -101,7 +103,7 @@ export function MobileMenu({ items, locale }: { items: NavItem[]; locale: Locale
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label="Open navigation menu"
+        aria-label={locale === "fr" ? "Menu de navigation" : "Navigation menu"}
         className="grid size-11 place-items-center rounded-lg border border-white/10 bg-white/10 text-white backdrop-blur-xl transition hover:border-mint hover:text-mint"
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -120,7 +122,10 @@ export function MobileMenu({ items, locale }: { items: NavItem[]; locale: Locale
                   onClick={() => setOpen(false)}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener" : undefined}
-                  className="flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-black text-white/80 transition hover:bg-white/10 hover:text-mint"
+                  aria-current={item.current ? "page" : undefined}
+                  className={`flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-black transition hover:bg-white/10 hover:text-mint ${
+                    item.current ? "bg-white/10 text-white" : "text-white/80"
+                  }`}
                 >
                   {item.label}
                   {item.external ? (
