@@ -216,9 +216,7 @@
     },
     "more": {
       "services": "Voir tous les services",
-      "ecosystem": "Voir tout l’écosystème",
-      "method": "Voir notre méthode",
-      "leadership": "Découvrir l’équipe de direction"
+      "method": "Voir notre méthode"
     },
     "footer": {
       "copyright": "© 2026 RFALA LLC · Floride, États-Unis"
@@ -234,7 +232,6 @@
       "name": "Dr Abdellah Benaoussar",
       "initials": "AB",
       "role": "Fondateur et PDG",
-      "short": "Docteur ès sciences en informatique, avec plus de 25 ans à concevoir des solutions de données et d’IA pour de grandes entreprises, en tant qu’architecte de solutions. Il dirige la stratégie et l’orientation technique de chaque projet RFALA.",
       "bio": [
         "Abdellah a passé plus de 25 ans à concevoir des solutions de données et d’IA pour de grandes entreprises, en tant qu’architecte de solutions. Il est titulaire d’un Doctor of Science en informatique, avec des recherches en apprentissage automatique, et enseigne comme chargé de cours (adjunct faculty) dans une université américaine depuis 2016.",
         "Il a fondé RFALA pour offrir aux entreprises en croissance la même rigueur d’ingénierie et de données que celle que paient les grandes entreprises, et il dirige personnellement la stratégie et l’orientation technique de chaque projet RFALA."
@@ -244,7 +241,6 @@
       "name": "Dr Houda Rabah",
       "initials": "HR",
       "role": "Vice-présidente, relations clients",
-      "short": "Houda est titulaire d’un doctorat en économie et compte plus de 25 ans d’expérience en relation client auprès de grandes entreprises américaines, dont des assureurs de premier plan. Chez RFALA, elle veille à ce que chaque client soit écouté, compris et bien servi, du premier échange à bien après la mise en ligne.",
       "bio": [
         "Houda est titulaire d’un doctorat en économie et compte plus de 25 ans d’expérience en relation client auprès de grandes entreprises américaines, dont des assureurs de premier plan.",
         "Chez RFALA, elle veille à ce que chaque client soit écouté, compris et bien servi, du premier échange à bien après la mise en ligne."
@@ -254,7 +250,6 @@
       "name": "Rayan Yahya",
       "initials": "RY",
       "role": "Directeur informatique",
-      "short": "Ingénieur électricien, il dirige la technologie de RFALA : le développement, les performances et la sécurité des sites, applications et plateformes que nous créons.",
       "bio": [
         "Rayan est ingénieur électricien et dirige la technologie de RFALA.",
         "Il supervise le développement, les performances et la sécurité des sites, applications et plateformes que nous créons."
@@ -264,7 +259,6 @@
       "name": "Ilyass Ajdaini",
       "initials": "IA",
       "role": "Directeur du marketing digital",
-      "short": "Il dirige le marketing digital de RFALA : stratégie, croissance de la marque et présence en ligne sur nos plateformes et initiatives.",
       "bio": [
         "Ilyass dirige le marketing digital de RFALA : stratégie, croissance de la marque et présence en ligne sur nos plateformes et initiatives.",
         "Il planifie les campagnes, les réseaux sociaux et les contenus qui aident les marques de RFALA à toucher le bon public aux États-Unis et au Maroc."

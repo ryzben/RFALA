@@ -35,7 +35,7 @@ Keep the working copy outside OneDrive (for example `C:\dev\RFALA`). OneDrive's 
 ```
 app/
   (en)/             English pages (route group with <html lang="en">):
-    page.tsx          Home: hero, proof strip and a short teaser of each section
+    page.tsx          Home: hero, proof strip, services and how-we-work teasers, contact band
     services/         Services, plus technology-product-advisory/
     ecosystem/        The six platforms
     how-we-work/      Method
@@ -65,7 +65,7 @@ scripts/
 
 The header menu (Services, Ecosystem, How we work, Leadership) and "Book a consultation" each open their own page; nothing scrolls to an anchor any more. Every page of the new design uses `SiteShell`, so it shares the header and footer, highlights its own menu entry (`current`, with `aria-current="page"`; on /contact the "Book a consultation" button is highlighted), and has its own title, description, canonical and hreflang through `pageMeta()`.
 
-The home page keeps a short teaser of each section with a link to its page. Links from before the split, such as `/#services` or `/fr#leadership`, still work: `LegacyHashRedirect` on the home page sends them to the matching page in the same language (the map is `legacyHashPaths` in `components/site/ui.ts`). A browser never sends the `#…` part to the server, so this cannot be a `next.config.ts` redirect.
+The home page is a short overview: hero, proof strip, a services teaser ("Advise. Build. Teach.") and a how-we-work teaser ("Quality first"), each linking to its page, then the vision/contact band. It has no ecosystem or leadership section, since those would repeat /ecosystem and /leadership; the hero's "Explore the ecosystem" button links to /ecosystem. Links from before the split, such as `/#services` or `/fr#leadership`, still work: `LegacyHashRedirect` on the home page sends them to the matching page in the same language (the map is `legacyHashPaths` in `components/site/ui.ts`). A browser never sends the `#…` part to the server, so this cannot be a `next.config.ts` redirect.
 
 ## Ecosystem
 

@@ -1,8 +1,17 @@
 # Changelog
 
-## Unreleased: separate pages, RFALA Voice, leadership cards
+## Unreleased: shorter home page
 
-Branch `feature/pages-voice-leadership`, built on `feature/site-pages`.
+Branch `fix/home-remove-duplicates`.
+
+- Removed the Ecosystem section ("Six platforms. One standard of quality.", the six cards and "See the full ecosystem") and the Leadership section ("The people you meet are the people who build.", the four team cards and "Meet the leadership team") from the home page, EN and FR. Both repeated their own pages, /ecosystem and /leadership, which are unchanged.
+- Home page order is now: hero, proof strip, "Advise. Build. Teach.", "Quality first", vision/contact.
+- The hero's "Explore the ecosystem" button already opens /ecosystem (/fr/ecosystem), and old `/#ecosystem` and `/#leadership` links still go to those pages.
+- Removed what only those sections used: the leaders' `short` texts, `home.more.ecosystem` and `home.more.leadership` in both message files, the `summary` field of ecosystem entries, and the ivory variant of `MoreLink`.
+
+## 2026-12-09: separate pages, RFALA Voice, leadership cards
+
+Branch `feature/pages-voice-leadership`, built on `feature/site-pages`; merged to `main` and deployed.
 
 ### Pages and navigation
 - "Book a consultation" (header, buttons and the contact band on every page) now opens /contact (/fr/contact), and no longer scrolls to the band. It is highlighted while /contact is open.

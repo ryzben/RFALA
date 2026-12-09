@@ -202,9 +202,7 @@
     },
     "more": {
       "services": "See all services",
-      "ecosystem": "See the full ecosystem",
-      "method": "See how we work",
-      "leadership": "Meet the leadership team"
+      "method": "See how we work"
     },
     "footer": {
       "copyright": "© 2026 RFALA LLC · Florida, USA"
@@ -220,7 +218,6 @@
       "name": "Dr. Abdellah Benaoussar",
       "initials": "AB",
       "role": "Founder & CEO",
-      "short": "Doctor of Science in Computer Science, with more than 25 years designing data and AI solutions for large enterprises as a solution architect. He leads the strategy and technical direction of every RFALA project.",
       "bio": [
         "Abdellah has spent more than 25 years designing data and AI solutions for large enterprises as a solution architect. He holds a Doctor of Science in Computer Science, with research in machine learning, and has taught as an adjunct faculty member at a US university since 2016.",
         "He founded RFALA to give growing businesses the same engineering and data rigor large companies pay for, and he personally leads the strategy and technical direction of every RFALA project."
@@ -230,7 +227,6 @@
       "name": "Dr. Houda Rabah",
       "initials": "HR",
       "role": "Vice President, Customer Relationships",
-      "short": "Houda holds a doctorate in economics and has spent more than 25 years in customer relationships with major US companies, including leading insurers. At RFALA, she makes sure every client is heard, understood and well served, from the first conversation to long after launch.",
       "bio": [
         "Houda holds a doctorate in economics and has spent more than 25 years in customer relationships with major US companies, including leading insurers.",
         "At RFALA, she makes sure every client is heard, understood and well served, from the first conversation to long after launch."
@@ -240,7 +236,6 @@
       "name": "Rayan Yahya",
       "initials": "RY",
       "role": "IT Director",
-      "short": "Electrical engineer who leads the technology behind RFALA: the development, performance and security of the websites, apps and platforms we build.",
       "bio": [
         "Rayan is an electrical engineer who leads the technology behind RFALA.",
         "He oversees the development, performance and security of the websites, apps and platforms we build."
@@ -250,7 +245,6 @@
       "name": "Ilyass Ajdaini",
       "initials": "IA",
       "role": "Digital Marketing Director",
-      "short": "Leads RFALA’s digital marketing: strategy, brand growth and online presence across our platforms and initiatives.",
       "bio": [
         "Ilyass leads RFALA’s digital marketing: strategy, brand growth and online presence across our platforms and initiatives.",
         "He plans the campaigns, social media and content that help RFALA’s brands reach the right audience in the USA and Morocco."

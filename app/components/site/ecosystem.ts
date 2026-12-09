@@ -9,9 +9,7 @@ export type EcosystemEntry = {
   href: string;
   external: boolean;
   status: string;
-  /** One-line summary from `home.ecosystem.cards`, used on the home page. */
-  summary: string;
-  /** Opening line on the ecosystem page: the brand's tagline, or the summary when it has none. */
+  /** Opening line on the ecosystem page: the brand's tagline, or its `home.ecosystem.cards` summary when it has none. */
   lead: string;
   /** Longer description from `ecosystem.items`; empty when it would repeat `lead` word for word (RFALA Voice). */
   description: string;
@@ -21,7 +19,7 @@ export type EcosystemEntry = {
 
 /**
  * The six platforms, in grid order (see `ecosystemAssets`), combining `ecosystem.items` (names, descriptions, approved
- * copy) with the home card copy and brand colours.
+ * copy) with the status, summary and button text in `home.ecosystem.cards` and the brand colours. Used by /ecosystem.
  */
 export function ecosystemEntries(t: Messages, locale: Locale): EcosystemEntry[] {
   return (t.ecosystem.items as EcosystemItem[]).map((item, index) => {
@@ -34,7 +32,6 @@ export function ecosystemEntries(t: Messages, locale: Locale): EcosystemEntry[] 
       href: external ? asset.href : localizedPath(locale, asset.href),
       external,
       status: card.status ?? item.badge ?? "",
-      summary: card.summary,
       lead,
       description: item.description === lead ? "" : item.description,
       cta: card.cta ?? item.cta ?? t.ecosystem.learnMore,

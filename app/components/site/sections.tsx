@@ -14,17 +14,13 @@ export function PageIntro({ label, title, intro, children }: { label: string; ti
   );
 }
 
-/**
- * Link from a home-page teaser to its full page, e.g. "See all services". Text only, no arrow;
- * `tone` picks gold on the ink background or a darker gold on ivory.
- */
-export function MoreLink({ href, label, tone = "ink" }: { href: string; label: string; tone?: "ink" | "ivory" }) {
-  const colours =
-    tone === "ink"
-      ? "border-rf-gold/60 text-rf-gold hover:border-rf-gold hover:bg-rf-gold/[0.1] hover:text-rf-gold-light"
-      : "border-rf-gold-deep/60 text-rf-gold-deep hover:border-rf-gold-deep hover:bg-rf-gold-deep/[0.08]";
+/** Gold outline link from a home-page teaser (on the ink background) to its full page, e.g. "See all services". Text only, no arrow. */
+export function MoreLink({ href, label }: { href: string; label: string }) {
   return (
-    <a href={href} className={`self-start rounded-full border px-5 py-2.5 text-[15px] font-semibold transition-colors duration-300 ${colours} ${focusRing}`}>
+    <a
+      href={href}
+      className={`self-start rounded-full border border-rf-gold/60 px-5 py-2.5 text-[15px] font-semibold text-rf-gold transition-colors duration-300 hover:border-rf-gold hover:bg-rf-gold/[0.1] hover:text-rf-gold-light ${focusRing}`}
+    >
       {label}
     </a>
   );
