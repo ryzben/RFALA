@@ -11,3 +11,6 @@ NotToUpload/
 .mcp.json
 .claude/
 .babelrc
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo
