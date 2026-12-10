@@ -1,8 +1,19 @@
 # Changelog
 
-## Unreleased: simpler proof band
+## Unreleased: home page audit
 
-Branch `fix/home-proof-band`.
+Branch `fix/home-audit`. EN and FR.
+
+- Proof band, new order and labels (each starting with a capital): "25+ years" (Our founder's experience designing enterprise data and technology systems), "6 platforms" (Explore the products and services we've built in-house →, the whole figure still opens /ecosystem), "2 doctorates" (Leadership expertise in computer science and economics), "U.S. and beyond" (U.S.-based, growing across the Gulf and Morocco; FR "USA et au-delà", short enough to stay on one line). Four columns from 1280px (every figure on one line), 2 × 2 below, 1 column on phones. "3 markets" and "EN, FR, AR" are removed. The arrow is decorative (hidden from screen readers).
+- Hero: the small line reads "U.S.-BASED · CONSULTING · DATA · AI" ("SINCE 2006" removed); new paragraph ("We help small businesses decide what to build…"), which is also the home page's search description; the second button is "See our services" / "Voir nos services" and opens /services; the leadership line reads "Led by Dr. Abdellah Benaoussar, Doctor of Science in Computer Science", the name still linking to /leadership.
+- Geography on the home page, USA first: the vision band now reads "…across the U.S., the Gulf and Morocco." and "Based in the U.S., and growing across the Gulf and Morocco." (FR "Basés aux États-Unis, et en développement dans le Golfe et au Maroc."), matching the hero and proof band.
+- Service ring: "Product Build" is now "Software Development" (FULL-STACK) and "Learning" is "AI Training" (RFALA INSTITUTE); the detail panel and the strength cards on /services follow. Each strength opens its section on /services, which now has anchors: Business Consulting and Tech & Product Advisory → `#consulting-advisory`, Software Development and Growth & Marketing → `#rfala-studio`, AI Training → `#rfala-institute`. AI & Machine Learning has no section of its own and opens the top of /services. Keyboard access, auto-rotation and pause are unchanged.
+- /ecosystem: the WaterAgent badge reads "Pilot · Morocco" / "Pilote · Maroc".
+- Wrapping: the hero's small line breaks only between its segments, in balanced lines (no lone "IA" on phones); the hero paragraph, the leadership line and the proof-band labels avoid a single word on their last line (`text-pretty`).
+
+## 2026-12-09: simpler proof band
+
+Branch `fix/home-proof-band`; merged to `main` and deployed.
 
 - Home proof band (EN/FR): removed the second row (the sand divider, "SERVICES" and "OUR PLATFORMS" / "NOS PLATEFORMES" with their brand links). Only the four figures remain; bottom padding tightened (36px, 44px from 640px) so the band stays balanced.
 - "6 platforms" (figure and label) links to /ecosystem (/fr/ecosystem), with a gold underline on hover and keyboard focus only.

@@ -52,14 +52,14 @@
       "message": "Bonjour RFALA, je souhaite discuter d'un projet."
     },
     "hero": {
-      "eyebrow": "RFALA · CONSEIL · DATA · IA · DEPUIS 2006",
+      "eyebrow": "BASÉS AUX ÉTATS-UNIS · CONSEIL · DONNÉES · IA",
       "titleLead": "Le conseil des grands cabinets.",
       "titleAccent": "Pensé pour les petites entreprises.",
-      "subhead": "Stratégie, données et technologie avec la rigueur d’un grand cabinet, à un prix accessible aux entreprises en croissance. Aux États-Unis, dans le Golfe et au Maroc.",
-      "secondary": "Découvrir l’écosystème",
-      "ledBy": "Dirigé par",
+      "subhead": "Nous aidons les petites entreprises à décider quoi développer, à mieux exploiter leurs données et à mettre l’IA à leur service grâce à des logiciels sur mesure, à l’automatisation et à des formations concrètes.",
+      "secondary": "Voir nos services",
+      "ledBy": "Dirigé par le",
       "leaderName": "Dr Abdellah Benaoussar",
-      "leaderCredential": "Docteur ès sciences en informatique"
+      "leaderCredential": "docteur ès sciences en informatique"
     },
     "ring": {
       "label": "Les forces de RFALA",
@@ -87,7 +87,7 @@
           "proof": "des exigences claires, des priorités et un contrôle qualité sur chaque projet."
         },
         {
-          "name": "Développement produit",
+          "name": "Développement logiciel",
           "tag": "FULL-STACK",
           "line": "Sites web, applications web et plateformes, conçus, développés et exploités en interne.",
           "proof": "6 plateformes développées et exploitées par RFALA."
@@ -99,8 +99,8 @@
           "proof": "des indicateurs de réussite définis avant le lancement, pas après."
         },
         {
-          "name": "Formation",
-          "tag": "FORMATION IA",
+          "name": "Formation IA",
+          "tag": "RFALA INSTITUTE",
           "line": "Parcours d’apprentissage et bootcamps IA pour étudiants et équipes.",
           "proof": "RFALA Institute et 10 ans d’enseignement universitaire."
         }
@@ -111,19 +111,19 @@
       "items": [
         {
           "value": "25+ ans",
-          "label": "d’architecture de données et de solutions d’entreprise"
-        },
-        {
-          "value": "2 doctorats",
-          "label": "en informatique et en économie au sein de la direction"
-        },
-        {
-          "value": "3 marchés",
-          "label": "les États-Unis d’abord, puis le Golfe et le Maroc · EN, FR, AR"
+          "label": "L’expérience de notre fondateur dans la conception de systèmes de données et de technologie pour de grandes entreprises"
         },
         {
           "value": "6 plateformes",
-          "label": "conçues, développées et exploitées en interne"
+          "label": "Découvrez les produits et services que nous avons créés en interne"
+        },
+        {
+          "value": "2 doctorats",
+          "label": "Une direction experte en informatique et en économie"
+        },
+        {
+          "value": "USA et au-delà",
+          "label": "Basés aux États-Unis, en développement dans le Golfe et au Maroc"
         }
       ]
     },
@@ -215,7 +215,7 @@
     "vision": {
       "label": "VISION",
       "title": "Des données et une IA qui résolvent de vrais problèmes, aux États-Unis, dans le Golfe et au Maroc.",
-      "body": "Présents d’abord aux États-Unis, et en développement dans le Golfe et au Maroc. Vous avez un défi qui mérite d’être relevé ? Parlons-en.",
+      "body": "Basés aux États-Unis, et en développement dans le Golfe et au Maroc. Vous avez un défi qui mérite d’être relevé ? Parlons-en.",
       "cta": "Travailler avec RFALA"
     },
     "more": {
@@ -419,7 +419,7 @@
     "items": [
       {
         "name": "WaterAgent",
-        "badge": "Pilote Maroc",
+        "badge": "Pilote · Maroc",
         "tagline": "Sachez ce qui se trouve sous terre avant de forer.",
         "description": "Aide à la décision pour les eaux souterraines au Maroc. Choisissez un site pour voir les données disponibles, sourcées et datées, ce qui manque et ce qu’il faut étudier ensuite. Vous obtenez un rapport imprimable. Pilote en cours à Oulad Teima.",
         "cta": "Évaluer un site"

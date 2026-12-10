@@ -39,11 +39,11 @@
       "message": "Hello RFALA, I would like to discuss a project."
     },
     "hero": {
-      "eyebrow": "RFALA · CONSULTING · DATA · AI · SINCE 2006",
+      "eyebrow": "U.S.-BASED · CONSULTING · DATA · AI",
       "titleLead": "Big-firm consulting.",
       "titleAccent": "Built for small businesses.",
-      "subhead": "Strategy, data and technology with the rigor of a top consulting firm, at a price growing businesses can afford. In the USA, the Gulf and Morocco.",
-      "secondary": "Explore the ecosystem",
+      "subhead": "We help small businesses decide what to build, improve how they use data, and put AI to work through custom software, automation and practical training.",
+      "secondary": "See our services",
       "ledBy": "Led by",
       "leaderName": "Dr. Abdellah Benaoussar",
       "leaderCredential": "Doctor of Science in Computer Science"
@@ -74,7 +74,7 @@
           "proof": "clear requirements, priorities and quality control on every project."
         },
         {
-          "name": "Product Build",
+          "name": "Software Development",
           "tag": "FULL-STACK",
           "line": "Websites, web apps and platforms, designed, built and run in-house.",
           "proof": "6 platforms built and operated by RFALA."
@@ -86,8 +86,8 @@
           "proof": "success measures defined before launch, not after."
         },
         {
-          "name": "Learning",
-          "tag": "AI TRAINING",
+          "name": "AI Training",
+          "tag": "RFALA INSTITUTE",
           "line": "AI learning pathways and bootcamps for students and teams.",
           "proof": "RFALA Institute and 10 years of university teaching."
         }
@@ -98,19 +98,19 @@
       "items": [
         {
           "value": "25+ years",
-          "label": "enterprise data and solution architecture"
-        },
-        {
-          "value": "2 doctorates",
-          "label": "in computer science and economics on the leadership team"
-        },
-        {
-          "value": "3 markets",
-          "label": "USA first, then the Gulf and Morocco · EN, FR, AR"
+          "label": "Our founder's experience designing enterprise data and technology systems"
         },
         {
           "value": "6 platforms",
-          "label": "designed, built and run in-house"
+          "label": "Explore the products and services we've built in-house"
+        },
+        {
+          "value": "2 doctorates",
+          "label": "Leadership expertise in computer science and economics"
+        },
+        {
+          "value": "U.S. and beyond",
+          "label": "U.S.-based, growing across the Gulf and Morocco"
         }
       ]
     },
@@ -201,8 +201,8 @@
     },
     "vision": {
       "label": "VISION",
-      "title": "Data and AI that solve real problems, across the USA, the Gulf and Morocco.",
-      "body": "Active in the USA first, and growing across the Gulf and Morocco. Have a challenge worth solving? Let’s talk.",
+      "title": "Data and AI that solve real problems, across the U.S., the Gulf and Morocco.",
+      "body": "Based in the U.S., and growing across the Gulf and Morocco. Have a challenge worth solving? Let’s talk.",
       "cta": "Work with RFALA"
     },
     "more": {
@@ -405,7 +405,7 @@
     "items": [
       {
         "name": "WaterAgent",
-        "badge": "Morocco pilot",
+        "badge": "Pilot · Morocco",
         "tagline": "Know what lies beneath before you drill.",
         "description": "Groundwater decision support for Morocco. Pick a location to see the sourced, dated evidence that exists, what data is missing, and what to investigate next. You get a printable site report. The pilot runs in Oulad Teima.",
         "cta": "Assess a location"

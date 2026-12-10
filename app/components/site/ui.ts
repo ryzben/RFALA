@@ -63,3 +63,17 @@ export const leaderPhotos: (string | null)[] = [
   "/assets/team/rayan-yahya.webp",
   "/assets/team/ilyass-ajdaini.webp"
 ];
+
+/**
+ * Anchors of the three offer sections on /services, index-aligned with `servicesPage.offers` and `home.clients.items`:
+ * Consulting & Advisory, RFALA Studio, RFALA Institute. Same ids in English and French.
+ */
+export const serviceSectionIds = ["consulting-advisory", "rfala-studio", "rfala-institute"] as const;
+
+/**
+ * The /services offer section each strength in the home-page ring opens, index-aligned with `home.ring.items`
+ * (clockwise from the top): Business Consulting and Tech & Product Advisory open Consulting & Advisory; Software
+ * Development and Growth & Marketing open RFALA Studio; AI Training opens RFALA Institute. AI & Machine Learning has
+ * no section of its own (null): it opens the top of /services.
+ */
+export const strengthServiceSection: ReadonlyArray<number | null> = [0, null, 0, 1, 1, 2];

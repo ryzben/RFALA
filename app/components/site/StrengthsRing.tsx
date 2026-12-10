@@ -16,8 +16,8 @@ type StrengthsRingProps = {
   coreLabel: string;
   /** Label in front of the proof line in the preview card, e.g. "Proof:". */
   proofLabel: string;
-  /** Where each strength links to. */
-  href: string;
+  /** Where each strength links to, index-aligned with `items` (its section on /services). */
+  hrefs: string[];
   /** Accessible names of the pause / play button. */
   pauseLabel: string;
   playLabel: string;
@@ -63,7 +63,7 @@ const SPOKES: ReadonlyArray<readonly [number, number, number, number]> = [
  *   hover and focus still change the active strength.
  * - The preview card is announced politely only when a person picks a strength, not on every automatic step.
  */
-export function StrengthsRing({ items, label, coreLabel, proofLabel, href, pauseLabel, playLabel }: StrengthsRingProps) {
+export function StrengthsRing({ items, label, coreLabel, proofLabel, hrefs, pauseLabel, playLabel }: StrengthsRingProps) {
   const [active, setActive] = useState(0);
   const [userDriven, setUserDriven] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -177,7 +177,7 @@ export function StrengthsRing({ items, label, coreLabel, proofLabel, href, pause
           return (
             <a
               key={item.name}
-              href={href}
+              href={hrefs[index]}
               className={`${styles.node} absolute flex flex-col items-center gap-1 rounded-lg text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rf-gold sm:gap-1.5`}
               style={{
                 left: `${left}%`,
