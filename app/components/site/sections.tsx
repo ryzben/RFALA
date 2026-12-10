@@ -35,13 +35,15 @@ type ContactBandProps = {
   ctaHref: string;
   /** Id of the heading, unique on the page. */
   headingId?: string;
+  /** Optional WhatsApp link after the phone number (home vision band): wa.me href, accessible label, new-tab hint. */
+  whatsapp?: { href: string; label: string; newTab: string };
 };
 
 /**
- * Ivory closing band: a button to the contact page (`ctaHref`, the localized /contact), the email address and the
- * phone number.
+ * Ivory closing band: a button to the contact page (`ctaHref`, the localized /contact), the email address, the
+ * phone number and, when given, a WhatsApp link.
  */
-export function ContactBand({ label, title, body, cta, ctaHref, headingId = "contact-title" }: ContactBandProps) {
+export function ContactBand({ label, title, body, cta, ctaHref, headingId = "contact-title", whatsapp }: ContactBandProps) {
   return (
     <section aria-labelledby={headingId} className="bg-rf-ivory text-rf-ink">
       <div className={`${container} flex flex-wrap items-end justify-between gap-12 py-20 sm:py-[104px]`}>
@@ -67,6 +69,15 @@ export function ContactBand({ label, title, body, cta, ctaHref, headingId = "con
             <a href="tel:+19175822768" className="hover:text-rf-ink hover:underline">
               (917) 582-2768
             </a>
+            {whatsapp ? (
+              <>
+                {" · "}
+                <a href={whatsapp.href} target="_blank" rel="noopener" title={whatsapp.label} className="hover:text-rf-ink hover:underline">
+                  WhatsApp
+                  <span className="sr-only"> ({whatsapp.label}, {whatsapp.newTab})</span>
+                </a>
+              </>
+            ) : null}
           </p>
         </div>
       </div>

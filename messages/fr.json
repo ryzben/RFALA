@@ -3,7 +3,6 @@
     "ecosystem.items[0] (WaterAgent: badge, tagline, description, cta)",
     "ecosystem.items[4] (RFALA Studio: badge, tagline, description, cta)",
     "contact.whatsappLabel",
-    "contact.whatsappMessage",
     "products.illustration",
     "products.meta.index",
     "products.meta.water",
@@ -276,14 +275,14 @@
       "role": "Directeur du marketing digital",
       "bio": [
         "Ilyass dirige le marketing digital de RFALA : stratégie, croissance de la marque et présence en ligne sur nos plateformes et initiatives.",
-        "Il planifie les campagnes, les réseaux sociaux et les contenus qui aident les marques de RFALA à toucher le bon public aux États-Unis et au Maroc."
+        "Il planifie les campagnes, les réseaux sociaux et les contenus qui aident les marques de RFALA à toucher le bon public aux États-Unis, dans le Golfe et au Maroc."
       ]
     }
   ],
   "servicesPage": {
     "meta": {
       "title": "Services RFALA | Conseil, Studio et Institute",
-      "description": "Conseil de grand cabinet et supervision technologique indépendante, sites et applications par RFALA Studio, formation à l’IA par RFALA Institute."
+      "description": "Conseil de grand cabinet et supervision technologique indépendante, sites et applications par RFALA Studio, formation à l’IA par RFALA Institute. Aux États-Unis, dans le Golfe et au Maroc."
     },
     "label": "SERVICES",
     "intro": "Trois façons de travailler avec RFALA, avec l’exigence que nous appliquons à nos propres plateformes. Commencez par celle qui vous convient, ajoutez les autres quand vous en avez besoin.",
@@ -343,7 +342,7 @@
   "ecosystemPage": {
     "meta": {
       "title": "Écosystème RFALA | Six plateformes conçues et exploitées par RFALA",
-      "description": "WaterAgent, RFALA Studio, Islamic School Review, RFALA Institute, RFALA Voice et Maroclist : six plateformes que RFALA conçoit et exploite aux États-Unis et au Maroc."
+      "description": "WaterAgent, RFALA Studio, Islamic School Review, RFALA Institute, RFALA Voice et Maroclist : six plateformes que RFALA conçoit et exploite aux États-Unis, dans le Golfe et au Maroc."
     }
   },
   "methodPage": {
@@ -437,7 +436,7 @@
       },
       {
         "name": "RFALA Studio",
-        "badge": "USA & Maroc",
+        "badge": "USA · Golfe · Maroc",
         "tagline": "Des solutions digitales fondées sur les données",
         "description": "Sites web, applications, Google Ads, SEO et IA pour les entreprises en croissance, appuyés sur plus de 25 ans d’architecture de données et de solutions en entreprise. Une seule équipe senior, qui travaille en anglais, français et arabe.",
         "cta": "Découvrir le Studio"
@@ -560,7 +559,7 @@
     "phone": "(917) 582-2768",
     "whatsapp": "WhatsApp",
     "whatsappLabel": "Discuter sur WhatsApp",
-    "whatsappMessage": "Bonjour RFALA, je souhaite vous contacter.",
+    "whatsappMessage": "Bonjour RFALA, je souhaite discuter d'un projet.",
     "call": "Appeler",
     "response": "Nous étudions chaque message et revenons avec la meilleure prochaine étape pour votre projet, votre marque ou votre initiative d’apprentissage.",
     "cards": [

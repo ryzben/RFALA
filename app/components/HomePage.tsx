@@ -4,6 +4,7 @@ import { BookButton, ContactBand, MoreLink } from "./site/sections";
 import { LegacyHashRedirect } from "./site/LegacyHashRedirect";
 import { SiteShell } from "./site/SiteShell";
 import { StrengthsRing } from "./site/StrengthsRing";
+import { whatsappProjectHref } from "./site/WhatsApp";
 import { container, eyebrow, focusRing, outlineButton, sectionTitle } from "./site/ui";
 
 /*
@@ -193,7 +194,10 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
       </section>
 
       {/* Vision and contact */}
-      <ContactBand label={h.vision.label} title={h.vision.title} body={h.vision.body} cta={h.vision.cta} ctaHref={localizedPath(locale, "/contact")} />
+      <ContactBand label={h.vision.label} title={h.vision.title} body={h.vision.body} cta={h.vision.cta}
+        ctaHref={localizedPath(locale, "/contact")}
+        whatsapp={{ href: whatsappProjectHref(h.whatsapp), label: h.whatsapp.label, newTab: t.nav.productsMenu.newTab }}
+      />
     </SiteShell>
   );
 }
