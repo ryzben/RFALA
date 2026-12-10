@@ -1,8 +1,19 @@
 # Changelog
 
-## Unreleased: home page audit
+## Unreleased: self-hosted fonts
 
-Branch `fix/home-audit`. EN and FR.
+Branch `fix/self-host-fonts`.
+
+- Inter and Tinos are now served from the site (`public/fonts/`, rules in `app/fonts.css`) instead of being downloaded from Google Fonts by `next/font/google` at build time. A failed download had broken the 2026-12-09 production build (Turbopack "next/font/google queries have exactly one entry"); builds no longer depend on Google Fonts.
+- Same files, subsets (`unicode-range`), weights (Inter 400 to 900, Tinos 400 and 700), `font-display: swap` and fallback metrics as before; only the Inter latin file is preloaded, as before. Screenshots of /, /fr, /leadership and /institute at 1440 and 768 px are pixel-identical before and after.
+- Font files are cached for a year (`next.config.ts`); their names carry a content hash.
+- Added the SIL Open Font License 1.1 for both fonts (`public/fonts/LICENSE-Inter-OFL.txt`, `public/fonts/LICENSE-Tinos-OFL.txt`). The Tinos files Google serves are the OFL release (the older Tinos was Apache 2.0).
+- Added `@types/react-dom` (dev only) for React's `preload()`.
+- README: new "Fonts" section.
+
+## 2026-12-09: home page audit
+
+Branch `fix/home-audit`; merged to `main` and deployed (the first production build failed on a Google Fonts download and was redeployed). EN and FR.
 
 - Proof band, new order and labels (each starting with a capital): "25+ years" (Our founder's experience designing enterprise data and technology systems), "6 platforms" (Explore the products and services we've built in-house →, the whole figure still opens /ecosystem), "2 doctorates" (Leadership expertise in computer science and economics), "U.S. and beyond" (U.S.-based, growing across the Gulf and Morocco; FR "USA et au-delà", short enough to stay on one line). Four columns from 1280px (every figure on one line), 2 × 2 below, 1 column on phones. "3 markets" and "EN, FR, AR" are removed. The arrow is decorative (hidden from screen readers).
 - Hero: the small line reads "U.S.-BASED · CONSULTING · DATA · AI" ("SINCE 2006" removed); new paragraph ("We help small businesses decide what to build…"), which is also the home page's search description; the second button is "See our services" / "Voir nos services" and opens /services; the leadership line reads "Led by Dr. Abdellah Benaoussar, Doctor of Science in Computer Science", the name still linking to /leadership.
