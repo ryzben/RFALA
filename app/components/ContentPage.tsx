@@ -21,6 +21,7 @@ import type { EcosystemAccentKey } from "./ProductsShowcase";
 import { whatsappHref } from "../lib/contact";
 import { capabilitiesMobileItem, capabilitiesNav, localizedPath, productsMobileItem, productsNav, studioMobileItem, studioUrl, voiceUrl, wateragentUrl } from "./siteNav";
 import { SocialLinks, StudioNavLink } from "./ExternalLinks";
+import { MobileContactActions, WhatsAppIconLink } from "./site/WhatsApp";
 import type { Locale, Messages } from "./siteNav";
 type PageKind = "institute" | "vision";
 
@@ -31,6 +32,8 @@ type PageKind = "institute" | "vision";
  * `logo` is optional: a platform without one (RFALA Voice) shows its name in the logo box on /products.
  */
 export const ecosystemAssets: {
+  /** Id of the platform's card on /ecosystem, e.g. /ecosystem#rfala-voice (linked from the home proof band). */
+  slug: string;
   href: string;
   logo?: string;
   logoClassName: string;
@@ -39,6 +42,7 @@ export const ecosystemAssets: {
   accent?: EcosystemAccentKey;
 }[] = [
   {
+    slug: "wateragent",
     href: wateragentUrl,
     logo: "/assets/logos/wateragent.svg",
     logoClassName: "bg-white",
@@ -47,6 +51,7 @@ export const ecosystemAssets: {
     accent: "wateragent"
   },
   {
+    slug: "rfala-studio",
     href: studioUrl,
     logo: "/assets/logos/rfala-studio.svg",
     logoClassName: "border-studio-ink bg-studio-ink",
@@ -54,23 +59,27 @@ export const ecosystemAssets: {
     accent: "studio"
   },
   {
+    slug: "islamic-school-review",
     href: "https://islamicschoolreview.com",
     logo: "/assets/logos/islamic-school-review.svg",
     logoClassName: "bg-white",
     icon: SearchCheck
   },
   {
+    slug: "rfala-institute",
     href: "/institute",
     logo: "/assets/logos/rfala-institute.svg",
     logoClassName: "bg-ink",
     icon: GraduationCap
   },
   {
+    slug: "rfala-voice",
     href: voiceUrl,
     logoClassName: "bg-white",
     icon: PhoneCall
   },
   {
+    slug: "maroclist",
     href: "https://maroclist.com",
     logo: "/assets/logos/maroclist-logo2.jpg",
     logoClassName: "bg-white",
@@ -125,8 +134,20 @@ export function Header({ dictionary, locale }: { dictionary: Messages; locale: L
           <Link href={localizedPath(locale, "/vision")} className="transition hover:text-mint">{t.nav.vision}</Link>
           <Link href={localizedPath(locale, "/contact")} className="transition hover:text-mint">{t.nav.contact}</Link>
           <LanguageSwitcher locale={locale} />
+          <WhatsAppIconLink strings={t.home.whatsapp} newTab={t.nav.productsMenu.newTab} className="inline-flex" />
         </div>
-        <MobileMenu items={navItems} locale={locale} />
+        <MobileMenu
+          items={navItems}
+          locale={locale}
+          actions={
+            <MobileContactActions
+              contactHref={localizedPath(locale, "/contact")}
+              bookLabel={t.home.bookConsultation}
+              strings={t.home.whatsapp}
+              newTab={t.nav.productsMenu.newTab}
+            />
+          }
+        />
       </nav>
     </header>
   );
@@ -220,6 +241,8 @@ export function Footer({ dictionary, locale }: { dictionary: Messages; locale: L
             <p className="pt-4 text-sm">{t.footer.copyright}</p>
           </div>
         </div>
+        {/* Legal note on the trade names, under the footer row. */}
+        <p className="mt-10 border-t border-white/10 pt-6 text-xs leading-6 text-slate-400">{t.footer.tradeNames}</p>
       </div>
     </footer>
   );

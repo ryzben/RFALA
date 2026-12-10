@@ -48,8 +48,14 @@ body {
   background: #f8fafc;
 }
 
-a {
-  text-decoration: none;
+/*
+ * Links have no underline by default. The reset sits in the base layer so that utility classes such as
+ * `underline` and `hover:underline` can still add one: unlayered CSS would beat every Tailwind utility.
+ */
+@layer base {
+  a {
+    text-decoration: none;
+  }
 }
 
 ::selection {

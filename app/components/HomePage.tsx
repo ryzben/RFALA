@@ -1,19 +1,29 @@
-import type { CSSProperties } from "react";
 import { localizedPath, studioUrl } from "./siteNav";
 import type { Locale, Messages } from "./siteNav";
-import { ecosystemEntries } from "./site/ecosystem";
-import { BookButton, ContactBand, LeaderPortrait, MoreLink } from "./site/sections";
+import { BookButton, ContactBand, MoreLink } from "./site/sections";
 import { LegacyHashRedirect } from "./site/LegacyHashRedirect";
 import { SiteShell } from "./site/SiteShell";
 import { StrengthsRing } from "./site/StrengthsRing";
+import { whatsappProjectHref } from "./site/WhatsApp";
 import { container, eyebrow, focusRing, outlineButton, sectionTitle } from "./site/ui";
 
 /*
  * Home page, rebuilt from the approved mock-up (docs/design/rfala-home-mockup.dc.html) and brief
- * (docs/design/home-redesign-brief.md). All copy comes from `home`, `leaders` and `ecosystem.items` in
- * messages/en.json and fr.json. Each section is a short teaser that links to its full page
- * (/services, /ecosystem, /how-we-work, /leadership). Only the mobile menu and the strengths ring run in the browser.
+ * (docs/design/home-redesign-brief.md). Order: hero, proof band (figures, then services and platforms by name), services teaser ("Advise. Build. Teach."),
+ * how-we-work teaser ("Quality first"), vision/contact band. The ecosystem and leadership sections were removed
+ * because they repeated /ecosystem and /leadership; the hero's "Explore the ecosystem" button links to /ecosystem.
+ * All copy comes from `home` in messages/en.json and fr.json. Only the mobile menu and the strengths ring run in
+ * the browser.
  */
+
+/**
+ * Card ids on /ecosystem (`ecosystemAssets[].slug`) for the names in `home.proof.groups`, index-aligned:
+ * services first (RFALA Studio, RFALA Institute), then our platforms.
+ */
+const proofGroupSlugs = [
+  ["rfala-studio", "rfala-institute"],
+  ["rfala-voice", "islamic-school-review", "wateragent", "maroclist"]
+];
 
 function NewTabHint({ label }: { label: string }) {
   return <span className="sr-only"> ({label})</span>;
@@ -23,7 +33,6 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
   const t = dictionary;
   const h = t.home;
   const newTab = t.nav.productsMenu.newTab;
-  const ecosystemCards = ecosystemEntries(t, locale);
 
   const clientLinks = [
     { href: localizedPath(locale, "/contact"), external: false },
@@ -49,7 +58,14 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
             </a>
           </div>
           <p className="m-0 border-t border-rf-rule pt-5 text-sm text-rf-subtle">
-            {h.hero.ledBy} <span className="text-rf-ivory">{h.hero.leaderName}</span> · {h.hero.leaderCredential}
+            {h.hero.ledBy}{" "}
+            <a
+              href={localizedPath(locale, "/leadership")}
+              className={`rounded-sm text-rf-ivory underline decoration-rf-gold underline-offset-4 hover:text-rf-gold-light ${focusRing}`}
+            >
+              {h.hero.leaderName}
+            </a>{" "}
+            · {h.hero.leaderCredential}
           </p>
         </div>
 
@@ -66,56 +82,57 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
         </div>
       </section>
 
-      {/* Proof strip */}
+      {/*
+        Proof band. Row 1: four figures, each with a 2px gold rule on its left (4 columns on desktop, 2 × 2 on
+        tablets, 1 on phones). Row 2: the services and platforms by name, each linking to its card on /ecosystem.
+      */}
       <section aria-label={h.proof.label} className="bg-rf-ivory text-rf-ink">
-        <ul className={`${container} m-0 grid list-none grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4`}>
-          {h.proof.items.map((item) => (
-            <li key={item.value}>
-              <p className="m-0 text-[30px] sm:text-[34px]">{item.value}</p>
-              <p className="m-0 text-sm text-rf-slate">{item.label}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Ecosystem teaser */}
-      <section aria-labelledby="ecosystem-title" className="border-t border-rf-sand bg-rf-ivory text-rf-ink">
-        <div className={`${container} flex flex-col gap-12 py-20 sm:py-24`}>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[640px]">
-              <p className={`m-0 ${eyebrow} text-rf-gold-deep`}>{h.ecosystem.label}</p>
-              <h2 id="ecosystem-title" className={`${sectionTitle} mt-3`}>
-                {h.ecosystem.title}
-              </h2>
-            </div>
-            <p className="m-0 max-w-[420px] text-base leading-[1.6] text-rf-slate">{h.ecosystem.intro}</p>
-          </div>
-          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {ecosystemCards.map((card) => (
-              <li key={card.name} className="flex">
-                <a
-                  href={card.href}
-                  target={card.external ? "_blank" : undefined}
-                  rel={card.external ? "noopener" : undefined}
-                  className={`flex min-h-[230px] w-full flex-col gap-3 rounded-lg border border-t-4 p-[26px] ${focusRing} ${
-                    card.brand.dark ? "border-studio-ink bg-studio-ink text-rf-ivory" : "border-rf-sand bg-white text-rf-ink"
-                  }`}
-                  style={{ borderTopColor: card.brand.top } as CSSProperties}
-                >
-                  <span className="text-[11px] uppercase tracking-[0.1em]" style={{ color: card.brand.dark ? "#F08A82" : "#8A6A20" }}>
-                    {card.status}
-                  </span>
-                  <span className="text-[26px] leading-tight">{card.name}</span>
-                  <span className={`flex-1 text-[15px] leading-[1.55] ${card.brand.dark ? "text-rf-muted" : "text-rf-slate"}`}>{card.summary}</span>
-                  <span className="text-sm font-semibold" style={{ color: card.brand.cta }}>
-                    {card.cta} <span aria-hidden="true">→</span>
-                    {card.external ? <NewTabHint label={newTab} /> : null}
-                  </span>
-                </a>
+        <div className={`${container} py-10 sm:py-12`}>
+          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-7 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {h.proof.items.map((item) => (
+              <li key={item.value} className="border-l-2 border-rf-gold pl-5">
+                <p className="m-0 text-[30px] leading-tight sm:text-[34px]">{item.value}</p>
+                <p className="m-0 mt-1.5 text-sm leading-[1.5] text-rf-slate">{item.label}</p>
               </li>
             ))}
           </ul>
-          <MoreLink href={localizedPath(locale, "/ecosystem")} label={h.more.ecosystem} tone="ivory" />
+
+          <div className="mt-9 flex flex-wrap gap-x-12 gap-y-4 border-t border-rf-sand pt-6">
+            {h.proof.groups.map((group, groupIndex) => {
+              const labelId = `proof-group-${groupIndex}`;
+              return (
+                <div key={group.label} className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
+                  <p id={labelId} className={`m-0 ${eyebrow} text-rf-gold-deep`}>
+                    {group.label}
+                  </p>
+                  {/*
+                    Dots that wrap cleanly: each name carries its dot in a 20px slot on its left (-ml-5 pl-5) that sits
+                    in the 20px gap. At the start of a line that slot falls outside the list's box and is clipped
+                    (overflow-hidden), so no line begins with a dot. The 4px / 8px padding, cancelled by negative
+                    margins, keeps focus outlines and underlines inside the clipping box.
+                  */}
+                  <ul
+                    aria-labelledby={labelId}
+                    className="-my-2 -ml-1 flex list-none flex-wrap items-baseline gap-x-5 gap-y-1.5 overflow-hidden py-2 pl-1 pr-1"
+                  >
+                    {group.names.map((name, index) => (
+                      <li key={name} className="relative -ml-5 flex items-baseline pl-5">
+                        <span aria-hidden="true" className="absolute left-0 w-5 text-center text-rf-gold">
+                          ·
+                        </span>
+                        <a
+                          href={`${localizedPath(locale, "/ecosystem")}#${proofGroupSlugs[groupIndex][index]}`}
+                          className={`rounded-sm text-[17px] text-rf-ink decoration-rf-gold decoration-2 underline-offset-[6px] hover:underline focus-visible:underline ${focusRing}`}
+                        >
+                          {name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -176,31 +193,11 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
         </div>
       </section>
 
-      {/* Leadership teaser */}
-      <section aria-labelledby="leadership-title" className={`${container} flex flex-col gap-11 py-20 sm:py-[104px]`}>
-        <div>
-          <p className={`m-0 ${eyebrow} text-rf-gold`}>{h.leadership.label}</p>
-          <h2 id="leadership-title" className={`${sectionTitle} mt-3`}>
-            {h.leadership.title}
-          </h2>
-        </div>
-        <ul className="m-0 grid list-none grid-cols-1 gap-x-7 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {t.leaders.map((leader, index) => (
-            <li key={leader.name} className="flex flex-col gap-4">
-              <LeaderPortrait leader={leader} index={index} sizes="(min-width: 1280px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" />
-              <div>
-                <h3 className="m-0 text-[19px] font-semibold">{leader.name}</h3>
-                <p className="m-0 mt-1 text-sm text-rf-gold">{leader.role}</p>
-                <p className="m-0 mt-2.5 text-[15px] leading-[1.6] text-rf-muted">{leader.short}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <MoreLink href={localizedPath(locale, "/leadership")} label={h.more.leadership} />
-      </section>
-
       {/* Vision and contact */}
-      <ContactBand label={h.vision.label} title={h.vision.title} body={h.vision.body} cta={h.vision.cta} ctaHref={localizedPath(locale, "/contact")} />
+      <ContactBand label={h.vision.label} title={h.vision.title} body={h.vision.body} cta={h.vision.cta}
+        ctaHref={localizedPath(locale, "/contact")}
+        whatsapp={{ href: whatsappProjectHref(h.whatsapp), label: h.whatsapp.label, newTab: t.nav.productsMenu.newTab }}
+      />
     </SiteShell>
   );
 }

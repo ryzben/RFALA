@@ -33,11 +33,16 @@
       "language": "Language"
     },
     "bookConsultation": "Book a consultation",
+    "whatsapp": {
+      "label": "Chat with RFALA on WhatsApp",
+      "button": "WhatsApp",
+      "message": "Hello RFALA, I would like to discuss a project."
+    },
     "hero": {
       "eyebrow": "RFALA · CONSULTING · DATA · AI · SINCE 2006",
       "titleLead": "Big-firm consulting.",
       "titleAccent": "Built for small businesses.",
-      "subhead": "Strategy, data and technology with the rigor of a top consulting firm, at a price growing businesses can afford. In the USA and Morocco.",
+      "subhead": "Strategy, data and technology with the rigor of a top consulting firm, at a price growing businesses can afford. In the USA, the Gulf and Morocco.",
       "secondary": "Explore the ecosystem",
       "ledBy": "Led by",
       "leaderName": "Dr. Abdellah Benaoussar",
@@ -93,19 +98,29 @@
       "items": [
         {
           "value": "25+ years",
-          "label": "in enterprise data and solution architecture"
+          "label": "enterprise data and solution architecture"
+        },
+        {
+          "value": "2 doctorates",
+          "label": "in computer science and economics on the leadership team"
+        },
+        {
+          "value": "3 markets",
+          "label": "USA first, then the Gulf and Morocco · EN, FR, AR"
         },
         {
           "value": "6 platforms",
           "label": "designed, built and run in-house"
+        }
+      ],
+      "groups": [
+        {
+          "label": "SERVICES",
+          "names": ["RFALA Studio", "RFALA Institute"]
         },
         {
-          "value": "US & Morocco",
-          "label": "two markets, one team"
-        },
-        {
-          "value": "EN · FR · AR",
-          "label": "we work in three languages"
+          "label": "OUR PLATFORMS",
+          "names": ["RFALA Voice", "Islamic School Review", "WaterAgent", "Maroclist"]
         }
       ]
     },
@@ -196,15 +211,13 @@
     },
     "vision": {
       "label": "VISION",
-      "title": "Data and AI that solve real problems, from Morocco to the USA.",
-      "body": "In water, property, education and business. Have a challenge worth solving? Let’s talk.",
+      "title": "Data and AI that solve real problems, across the USA, the Gulf and Morocco.",
+      "body": "Active in the USA first, and growing across the Gulf and Morocco. Have a challenge worth solving? Let’s talk.",
       "cta": "Work with RFALA"
     },
     "more": {
       "services": "See all services",
-      "ecosystem": "See the full ecosystem",
-      "method": "See how we work",
-      "leadership": "Meet the leadership team"
+      "method": "See how we work"
     },
     "footer": {
       "copyright": "© 2026 RFALA LLC · Florida, USA"
@@ -220,7 +233,6 @@
       "name": "Dr. Abdellah Benaoussar",
       "initials": "AB",
       "role": "Founder & CEO",
-      "short": "Doctor of Science in Computer Science, with more than 25 years designing data and AI solutions for large enterprises as a solution architect. He leads the strategy and technical direction of every RFALA project.",
       "bio": [
         "Abdellah has spent more than 25 years designing data and AI solutions for large enterprises as a solution architect. He holds a Doctor of Science in Computer Science, with research in machine learning, and has taught as an adjunct faculty member at a US university since 2016.",
         "He founded RFALA to give growing businesses the same engineering and data rigor large companies pay for, and he personally leads the strategy and technical direction of every RFALA project."
@@ -230,7 +242,6 @@
       "name": "Dr. Houda Rabah",
       "initials": "HR",
       "role": "Vice President, Customer Relationships",
-      "short": "Houda holds a doctorate in economics and has spent more than 25 years in customer relationships with major US companies, including leading insurers. At RFALA, she makes sure every client is heard, understood and well served, from the first conversation to long after launch.",
       "bio": [
         "Houda holds a doctorate in economics and has spent more than 25 years in customer relationships with major US companies, including leading insurers.",
         "At RFALA, she makes sure every client is heard, understood and well served, from the first conversation to long after launch."
@@ -240,7 +251,6 @@
       "name": "Rayan Yahya",
       "initials": "RY",
       "role": "IT Director",
-      "short": "Electrical engineer who leads the technology behind RFALA: the development, performance and security of the websites, apps and platforms we build.",
       "bio": [
         "Rayan is an electrical engineer who leads the technology behind RFALA.",
         "He oversees the development, performance and security of the websites, apps and platforms we build."
@@ -250,17 +260,16 @@
       "name": "Ilyass Ajdaini",
       "initials": "IA",
       "role": "Digital Marketing Director",
-      "short": "Leads RFALA’s digital marketing: strategy, brand growth and online presence across our platforms and initiatives.",
       "bio": [
         "Ilyass leads RFALA’s digital marketing: strategy, brand growth and online presence across our platforms and initiatives.",
-        "He plans the campaigns, social media and content that help RFALA’s brands reach the right audience in the USA and Morocco."
+        "He plans the campaigns, social media and content that help RFALA’s brands reach the right audience in the USA, the Gulf and Morocco."
       ]
     }
   ],
   "servicesPage": {
     "meta": {
       "title": "RFALA Services | Consulting, Studio and Institute",
-      "description": "Big-firm consulting and independent technology advisory, websites and apps from RFALA Studio, and AI training from RFALA Institute. USA and Morocco."
+      "description": "Big-firm consulting and independent technology advisory, websites and apps from RFALA Studio, and AI training from RFALA Institute. USA, the Gulf and Morocco."
     },
     "label": "SERVICES",
     "intro": "Three ways to work with RFALA, held to the standard we use on our own platforms. Start with the one that fits and add the others when you need them.",
@@ -320,7 +329,7 @@
   "ecosystemPage": {
     "meta": {
       "title": "RFALA Ecosystem | Six platforms built and run by RFALA",
-      "description": "WaterAgent, RFALA Studio, Islamic School Review, RFALA Institute, RFALA Voice and Maroclist: six platforms RFALA designs, builds and runs in the USA and Morocco."
+      "description": "WaterAgent, RFALA Studio, Islamic School Review, RFALA Institute, RFALA Voice and Maroclist: six platforms RFALA designs, builds and runs in the USA, the Gulf and Morocco."
     }
   },
   "methodPage": {
@@ -413,7 +422,7 @@
       },
       {
         "name": "RFALA Studio",
-        "badge": "USA & Morocco",
+        "badge": "USA · Gulf · Morocco",
         "tagline": "Digital Solutions Built on Data",
         "description": "Websites, apps, Google Ads, SEO and AI for growing businesses, built on 25+ years of enterprise data and solution architecture. One senior team works in English, French and Arabic.",
         "cta": "Visit the Studio"
@@ -536,7 +545,7 @@
     "phone": "(917) 582-2768",
     "whatsapp": "WhatsApp",
     "whatsappLabel": "Chat on WhatsApp",
-    "whatsappMessage": "Hello RFALA, I'd like to get in touch.",
+    "whatsappMessage": "Hello RFALA, I would like to discuss a project.",
     "call": "Call",
     "response": "We review every message and respond with the right next step for your project, brand, or learning initiative.",
     "cards": [
@@ -865,6 +874,7 @@
     "contact": "Contact Us",
     "copyright": "Copyright 2026 RFALA LLC. All rights reserved.",
     "linkedin": "RFALA on LinkedIn",
-    "youtube": "RFALA Institute on YouTube"
+    "youtube": "RFALA Institute on YouTube",
+    "tradeNames": "RFALA Studio, RFALA Institute, RFALA Voice and Islamic School Review are trade names of RFALA LLC, a Florida limited liability company."
   }
 }

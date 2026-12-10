@@ -22,17 +22,21 @@ export function SiteShell({ dictionary, locale, path, current, children }: SiteS
     <div className="min-h-screen bg-rf-ink font-times text-rf-ivory">
       <SiteHeader dictionary={t} locale={locale} path={path} current={current} />
       <main>{children}</main>
-      <footer className={`${container} flex flex-wrap justify-between gap-4 py-9 text-[13px] text-rf-subtle`}>
-        <p className="m-0">{t.home.footer.copyright}</p>
-        <p className="m-0">{t.ecosystem.items.map((item) => item.name).join(" · ")}</p>
-        <p className="m-0 flex gap-4">
-          <a href={localizedPath(locale, "/contact")} className={`rounded-sm hover:text-rf-gold ${focusRing}`}>
-            {t.footer.contact}
-          </a>
-          <a href={localizedPath(locale, "/privacy")} className={`rounded-sm hover:text-rf-gold ${focusRing}`}>
-            {t.footer.privacy}
-          </a>
-        </p>
+      <footer className={`${container} py-9 text-[13px] text-rf-subtle`}>
+        <div className="flex flex-wrap justify-between gap-4">
+          <p className="m-0">{t.home.footer.copyright}</p>
+          <p className="m-0">{t.ecosystem.items.map((item) => item.name).join(" · ")}</p>
+          <p className="m-0 flex gap-4">
+            <a href={localizedPath(locale, "/contact")} className={`rounded-sm hover:text-rf-gold ${focusRing}`}>
+              {t.footer.contact}
+            </a>
+            <a href={localizedPath(locale, "/privacy")} className={`rounded-sm hover:text-rf-gold ${focusRing}`}>
+              {t.footer.privacy}
+            </a>
+          </p>
+        </div>
+        {/* Legal note on the trade names, under the footer row. */}
+        <p className="m-0 mt-4 text-xs leading-[1.6]">{t.footer.tradeNames}</p>
       </footer>
     </div>
   );
