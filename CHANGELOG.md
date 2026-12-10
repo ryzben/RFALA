@@ -1,8 +1,16 @@
 # Changelog
 
-## Unreleased: shorter home page, proof band, markets
+## Unreleased: simpler proof band
 
-Branch `fix/home-remove-duplicates`.
+Branch `fix/home-proof-band`.
+
+- Home proof band (EN/FR): removed the second row (the sand divider, "SERVICES" and "OUR PLATFORMS" / "NOS PLATEFORMES" with their brand links). Only the four figures remain; bottom padding tightened (36px, 44px from 640px) so the band stays balanced.
+- "6 platforms" (figure and label) links to /ecosystem (/fr/ecosystem), with a gold underline on hover and keyboard focus only.
+- Removed what only that row used: `home.proof.groups` in both message files, the card slugs in `ecosystemAssets` and the per-card ids on /ecosystem (`#rfala-voice`, …).
+
+## 2026-12-09: shorter home page, proof band, markets, WhatsApp
+
+Branch `fix/home-remove-duplicates`; merged to `main` and deployed.
 
 - Hero: "Dr. Abdellah Benaoussar" in "Led by…" links to /leadership (/fr/leadership).
 - The stats strip is replaced by a proof band (ivory, right after the hero). First row, four figures, each with a 2px gold rule on its left: 25+ years, 2 doctorates, 3 markets, 6 platforms (2 × 2 on tablet, 1 column on phones). Second row, after a sand divider: "SERVICES" (RFALA Studio · RFALA Institute) and "OUR PLATFORMS" (RFALA Voice · Islamic School Review · WaterAgent · Maroclist). Each name links to its card on /ecosystem, which now carries an id per card (`#rfala-voice`, …), and gets a gold underline on hover and focus.

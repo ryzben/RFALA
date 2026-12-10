@@ -125,16 +125,6 @@
           "value": "6 plateformes",
           "label": "conçues, développées et exploitées en interne"
         }
-      ],
-      "groups": [
-        {
-          "label": "SERVICES",
-          "names": ["RFALA Studio", "RFALA Institute"]
-        },
-        {
-          "label": "NOS PLATEFORMES",
-          "names": ["RFALA Voice", "Islamic School Review", "WaterAgent", "Maroclist"]
-        }
       ]
     },
     "ecosystem": {

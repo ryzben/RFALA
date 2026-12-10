@@ -28,8 +28,7 @@ export function EcosystemView({ dictionary, locale }: { dictionary: Messages; lo
             return (
               <li
                 key={entry.name}
-                id={entry.slug}
-                className={`flex scroll-mt-28 flex-col gap-4 rounded-lg border border-t-4 p-7 sm:p-9 ${
+                className={`flex flex-col gap-4 rounded-lg border border-t-4 p-7 sm:p-9 ${
                   dark ? "border-studio-ink bg-studio-ink text-rf-ivory" : "border-rf-sand bg-white"
                 }`}
                 style={{ borderTopColor: entry.brand.top } as CSSProperties}
