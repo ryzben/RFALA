@@ -1,28 +1,18 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Inter, Tinos } from "next/font/google";
+import { preload } from "react-dom";
 import type { Locale } from "./pageMeta";
+import "../fonts.css";
 import "../globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"]
-});
-
 /**
- * Tinos is metrically compatible with Times New Roman. It is only the fallback in the home page's
- * font stack ("Times New Roman", Tinos, Times, serif), for devices without Times New Roman such as
- * Android, so it is not preloaded: browsers that have Times New Roman never download it.
+ * Fonts are self-hosted (app/fonts.css, files in public/fonts), so neither the build nor the browser contacts
+ * Google Fonts. Inter, the sans-serif of the older pages, is preloaded in its latin subset, as next/font/google did.
+ * Tinos is metrically compatible with Times New Roman. It is only the fallback in the home page's font stack
+ * ("Times New Roman", Tinos, Times, serif), for devices without Times New Roman such as Android, so it is not
+ * preloaded: browsers that have Times New Roman never download it.
  */
-const tinos = Tinos({
-  subsets: ["latin"],
-  variable: "--font-tinos",
-  display: "swap",
-  weight: ["400", "700"],
-  preload: false
-});
+const INTER_PRELOAD = "/fonts/inter-latin.b7d69baf.woff2";
 
 /** Site-wide defaults. Every page overrides the title, description, canonical URL and social tags via pageMeta(). */
 export function siteMetadata(locale: Locale): Metadata {
@@ -74,8 +64,9 @@ export function siteMetadata(locale: Locale): Metadata {
  * on every page while all pages stay static.
  */
 export function RootDocument({ lang, children }: { lang: Locale; children: ReactNode }) {
+  preload(INTER_PRELOAD, { as: "font", type: "font/woff2", crossOrigin: "" });
   return (
-    <html lang={lang} className={`${inter.variable} ${tinos.variable}`}>
+    <html lang={lang}>
       <body>{children}</body>
     </html>
   );

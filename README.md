@@ -88,6 +88,16 @@ node scripts/team-photo.mjs path/to/photo.jpg firstname-lastname
 
 then set that person's `leaderPhotos` entry to `/assets/team/firstname-lastname.webp`. The script crops from the top so the face stays in frame. Keep the original in `assets-src/team/` (outside `public/`, so it is not deployed) in case the photo needs to be cropped again.
 
+## Fonts
+
+The new design uses Times New Roman, with Tinos (metrically compatible) as the fallback on devices without it, such as Android. The older pages use Inter. Both are self-hosted, so neither the build nor visitors' browsers contact Google Fonts:
+
+- Files: `public/fonts/`, the same WOFF2 files next/font/google used to download. Inter is one variable file per subset (weights 400 to 900); Tinos has 400 and 700. Each font is split into Google's subsets (latin, latin-ext, cyrillic, greek, vietnamese, plus hebrew for Tinos), and the browser fetches a subset only when the page uses a character in its range.
+- Rules: `app/fonts.css` (`@font-face` with `unicode-range`, the size-adjusted "Inter Fallback" and "Tinos Fallback" faces that limit layout shift, and the `--font-inter` / `--font-tinos` variables used in `globals.css`).
+- Preload: only the Inter latin file, from `RootDocument` in `app/lib/rootDocument.tsx` (`INTER_PRELOAD`). Tinos is not preloaded.
+- Caching: file names end in the first 8 hex digits of the file's SHA-256, and `next.config.ts` serves `/fonts/*.woff2` with a one-year immutable cache. If you replace a font file, give it a new name and update `app/fonts.css` (and `INTER_PRELOAD` for the Inter latin file).
+- Licenses: both fonts are under the SIL Open Font License 1.1, kept next to the files in `public/fonts/LICENSE-Inter-OFL.txt` and `public/fonts/LICENSE-Tinos-OFL.txt`.
+
 ## Languages
 
 The site is bilingual. English pages live at the root (`/services`, `/leadership`, …) and French pages under `/fr` (`/fr/services`, `/fr/leadership`, …), with copy sourced from `messages/en.json` and `messages/fr.json`. The EN / FR switch in the header keeps the visitor on the same page.

@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true
   },
+  async headers() {
+    return [
+      // Self-hosted fonts (app/fonts.css): file names change with their content, so they can be cached for a year.
+      { source: "/fonts/:file(.*\\.woff2)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }
+    ];
+  },
   async redirects() {
     return [
       // Water Intelligence was renamed WaterAgent; keep the old product URLs working.
