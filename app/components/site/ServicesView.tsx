@@ -3,10 +3,11 @@ import type { Locale, Messages } from "../siteNav";
 import { STRENGTH_ICONS } from "./icons";
 import { BookButton, ContactBand, PageIntro } from "./sections";
 import { SiteShell } from "./SiteShell";
-import { container, eyebrow, focusRing, sectionTitle } from "./ui";
+import { container, eyebrow, focusRing, sectionTitle, serviceSectionIds } from "./ui";
 
 /**
- * /services: the three offers in depth (Consulting & Advisory, RFALA Studio, RFALA Institute), the six strengths
+ * /services: the three offers in depth (Consulting & Advisory, RFALA Studio, RFALA Institute; anchors in
+ * `serviceSectionIds`, opened from the home-page ring), the six strengths
  * from the home-page ring with their proof lines, and the contact band. Kickers and titles come from
  * `home.clients`, the strengths from `home.ring`, everything else from `servicesPage`.
  */
@@ -34,7 +35,7 @@ export function ServicesView({ dictionary, locale }: { dictionary: Messages; loc
           const link = links[index];
           const titleId = `offer-${index}`;
           return (
-            <section key={card.title} aria-labelledby={titleId} className="border-b border-rf-rule">
+            <section key={card.title} id={serviceSectionIds[index]} aria-labelledby={titleId} className="scroll-mt-24 border-b border-rf-rule">
               <div className={`${container} grid gap-10 py-16 sm:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16`}>
                 <div className="flex flex-col gap-4">
                   <p className="m-0 text-[13px] text-rf-gold">{card.kicker}</p>

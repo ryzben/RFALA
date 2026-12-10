@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { localizedPath, studioUrl } from "./siteNav";
 import type { Locale, Messages } from "./siteNav";
 import { BookButton, ContactBand, MoreLink } from "./site/sections";
@@ -5,19 +6,23 @@ import { LegacyHashRedirect } from "./site/LegacyHashRedirect";
 import { SiteShell } from "./site/SiteShell";
 import { StrengthsRing } from "./site/StrengthsRing";
 import { whatsappProjectHref } from "./site/WhatsApp";
-import { container, eyebrow, focusRing, outlineButton, sectionTitle } from "./site/ui";
+import { container, eyebrow, focusRing, outlineButton, sectionTitle, serviceSectionIds, strengthServiceSection } from "./site/ui";
 
 /*
  * Home page, rebuilt from the approved mock-up (docs/design/rfala-home-mockup.dc.html) and brief
  * (docs/design/home-redesign-brief.md). Order: hero, proof band (four figures), services teaser ("Advise. Build. Teach."),
  * how-we-work teaser ("Quality first"), vision/contact band. The ecosystem and leadership sections were removed
- * because they repeated /ecosystem and /leadership; the hero's "Explore the ecosystem" button links to /ecosystem.
+ * because they repeated /ecosystem and /leadership; the hero's second button ("See our services") opens /services, and
+ * each strength in the ring opens its section there.
  * All copy comes from `home` in messages/en.json and fr.json. Only the mobile menu and the strengths ring run in
  * the browser.
  */
 
-/** Figures in the proof band that open a page, index-aligned with `home.proof.items`: "6 platforms" opens /ecosystem. */
-const proofItemPaths: (string | undefined)[] = [undefined, undefined, undefined, "/ecosystem"];
+/**
+ * Figures in the proof band that open a page, index-aligned with `home.proof.items` (25+ years, 6 platforms,
+ * 2 doctorates, U.S. and beyond): "6 platforms" opens /ecosystem. A linked figure ends its label with an arrow.
+ */
+const proofItemPaths: (string | undefined)[] = [undefined, "/ecosystem", undefined, undefined];
 
 function NewTabHint({ label }: { label: string }) {
   return <span className="sr-only"> ({label})</span>;
@@ -27,6 +32,11 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
   const t = dictionary;
   const h = t.home;
   const newTab = t.nav.productsMenu.newTab;
+
+  const servicesHref = localizedPath(locale, "/services");
+  const strengthHrefs = strengthServiceSection.map((section) =>
+    section === null ? servicesHref : `${servicesHref}#${serviceSectionIds[section]}`
+  );
 
   const clientLinks = [
     { href: localizedPath(locale, "/contact"), external: false },
@@ -40,26 +50,37 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
       {/* Hero: headline and buttons on the left, strengths ring on the right. */}
       <section id="top" className={`${container} flex flex-wrap items-center gap-12 pb-[72px] pt-10 sm:pt-12`}>
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
-          <p className={`m-0 ${eyebrow} text-rf-ivory`}>{h.hero.eyebrow}</p>
+          {/* Wraps only between segments (each segment keeps its trailing dot), in balanced lines. */}
+          <p className={`m-0 text-balance ${eyebrow} text-rf-ivory`}>
+            {h.hero.eyebrow.split(" · ").map((segment, index, all) => (
+              <Fragment key={segment}>
+                <span className="whitespace-nowrap">
+                  {segment}
+                  {index < all.length - 1 ? " ·" : ""}
+                </span>
+                {index < all.length - 1 ? " " : ""}
+              </Fragment>
+            ))}
+          </p>
           <h1 className="m-0 text-[40px] font-normal leading-[1.05] tracking-[-0.01em] sm:text-[64px]">
             {h.hero.titleLead} <span className="text-rf-gold">{h.hero.titleAccent}</span>
           </h1>
-          <p className="m-0 max-w-[520px] text-[19px] leading-[1.6] text-rf-muted">{h.hero.subhead}</p>
+          <p className="m-0 max-w-[520px] text-pretty text-[19px] leading-[1.6] text-rf-muted">{h.hero.subhead}</p>
           <div className="flex flex-wrap gap-3.5">
             <BookButton label={h.bookConsultation} href={localizedPath(locale, "/contact")} />
-            <a href={localizedPath(locale, "/ecosystem")} className={outlineButton}>
+            <a href={servicesHref} className={outlineButton}>
               {h.hero.secondary}
             </a>
           </div>
-          <p className="m-0 border-t border-rf-rule pt-5 text-sm text-rf-subtle">
+          <p className="m-0 text-pretty border-t border-rf-rule pt-5 text-sm text-rf-subtle">
             {h.hero.ledBy}{" "}
             <a
               href={localizedPath(locale, "/leadership")}
               className={`rounded-sm text-rf-ivory underline decoration-rf-gold underline-offset-4 hover:text-rf-gold-light ${focusRing}`}
             >
               {h.hero.leaderName}
-            </a>{" "}
-            · {h.hero.leaderCredential}
+            </a>
+            , {h.hero.leaderCredential}
           </p>
         </div>
 
@@ -71,24 +92,27 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
             proofLabel={h.ring.proofLabel}
             pauseLabel={h.ring.pause}
             playLabel={h.ring.play}
-            href={localizedPath(locale, "/services")}
+            hrefs={strengthHrefs}
           />
         </div>
       </section>
 
       {/*
-        Proof band: four figures, each with a 2px gold rule on its left (4 columns on desktop, 2 × 2 on tablets, 1 on
-        phones). "6 platforms" links to /ecosystem, with a gold underline on hover and keyboard focus only.
+        Proof band: four figures, each with a 2px gold rule on its left (4 columns from 1280px, where every figure fits
+        on one line; 2 × 2 on tablets and small laptops; 1 column on phones). Labels wrap without a lone last word. "6 platforms" links to /ecosystem, with a gold underline on hover and keyboard focus only.
       */}
       <section aria-label={h.proof.label} className="bg-rf-ivory text-rf-ink">
         <div className={`${container} pb-9 pt-10 sm:pb-11 sm:pt-12`}>
-          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-7 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-7 p-0 sm:grid-cols-2 xl:grid-cols-4">
             {h.proof.items.map((item, index) => {
               const path = proofItemPaths[index];
               const figure = (
                 <>
-                  <span className="block text-[30px] leading-tight sm:text-[34px]">{item.value}</span>
-                  <span className="mt-1.5 block text-sm leading-[1.5] text-rf-slate">{item.label}</span>
+                  <span className="block text-balance text-[30px] leading-tight sm:text-[34px]">{item.value}</span>
+                  <span className="mt-1.5 block text-pretty text-sm leading-[1.5] text-rf-slate">
+                    {item.label}
+                    {path ? <span aria-hidden="true">{"\u00a0→"}</span> : null}
+                  </span>
                 </>
               );
               return (

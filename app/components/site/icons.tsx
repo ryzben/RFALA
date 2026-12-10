@@ -19,7 +19,7 @@ export const STRENGTH_ICONS: ReactNode[] = [
   <svg key="network" {...iconProps}><circle cx="6" cy="6" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /><path d="M7.6 7.2l2.8 3.6M16.4 7.2l-2.8 3.6M12 14v3" /></svg>,
   // Target: Tech & Product Advisory
   <svg key="target" {...iconProps}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></svg>,
-  // Code: Product Build
+  // Code: Software Development
   <svg key="code" {...iconProps}><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>,
   // Trend: Growth & Marketing
   <svg key="trend" {...iconProps}><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg>,
