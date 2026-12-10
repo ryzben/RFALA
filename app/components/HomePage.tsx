@@ -8,12 +8,21 @@ import { container, eyebrow, focusRing, outlineButton, sectionTitle } from "./si
 
 /*
  * Home page, rebuilt from the approved mock-up (docs/design/rfala-home-mockup.dc.html) and brief
- * (docs/design/home-redesign-brief.md). Order: hero, proof strip, services teaser ("Advise. Build. Teach."),
+ * (docs/design/home-redesign-brief.md). Order: hero, proof band (figures, then services and platforms by name), services teaser ("Advise. Build. Teach."),
  * how-we-work teaser ("Quality first"), vision/contact band. The ecosystem and leadership sections were removed
  * because they repeated /ecosystem and /leadership; the hero's "Explore the ecosystem" button links to /ecosystem.
  * All copy comes from `home` in messages/en.json and fr.json. Only the mobile menu and the strengths ring run in
  * the browser.
  */
+
+/**
+ * Card ids on /ecosystem (`ecosystemAssets[].slug`) for the names in `home.proof.groups`, index-aligned:
+ * services first (RFALA Studio, RFALA Institute), then our platforms.
+ */
+const proofGroupSlugs = [
+  ["rfala-studio", "rfala-institute"],
+  ["rfala-voice", "islamic-school-review", "wateragent", "maroclist"]
+];
 
 function NewTabHint({ label }: { label: string }) {
   return <span className="sr-only"> ({label})</span>;
@@ -48,7 +57,14 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
             </a>
           </div>
           <p className="m-0 border-t border-rf-rule pt-5 text-sm text-rf-subtle">
-            {h.hero.ledBy} <span className="text-rf-ivory">{h.hero.leaderName}</span> · {h.hero.leaderCredential}
+            {h.hero.ledBy}{" "}
+            <a
+              href={localizedPath(locale, "/leadership")}
+              className={`rounded-sm text-rf-ivory underline decoration-rf-gold underline-offset-4 hover:text-rf-gold-light ${focusRing}`}
+            >
+              {h.hero.leaderName}
+            </a>{" "}
+            · {h.hero.leaderCredential}
           </p>
         </div>
 
@@ -65,16 +81,58 @@ export function HomePage({ dictionary, locale }: { dictionary: Messages; locale:
         </div>
       </section>
 
-      {/* Proof strip */}
+      {/*
+        Proof band. Row 1: four figures, each with a 2px gold rule on its left (4 columns on desktop, 2 × 2 on
+        tablets, 1 on phones). Row 2: the services and platforms by name, each linking to its card on /ecosystem.
+      */}
       <section aria-label={h.proof.label} className="bg-rf-ivory text-rf-ink">
-        <ul className={`${container} m-0 grid list-none grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4`}>
-          {h.proof.items.map((item) => (
-            <li key={item.value}>
-              <p className="m-0 text-[30px] sm:text-[34px]">{item.value}</p>
-              <p className="m-0 text-sm text-rf-slate">{item.label}</p>
-            </li>
-          ))}
-        </ul>
+        <div className={`${container} py-10 sm:py-12`}>
+          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-7 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {h.proof.items.map((item) => (
+              <li key={item.value} className="border-l-2 border-rf-gold pl-5">
+                <p className="m-0 text-[30px] leading-tight sm:text-[34px]">{item.value}</p>
+                <p className="m-0 mt-1.5 text-sm leading-[1.5] text-rf-slate">{item.label}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-9 flex flex-wrap gap-x-12 gap-y-4 border-t border-rf-sand pt-6">
+            {h.proof.groups.map((group, groupIndex) => {
+              const labelId = `proof-group-${groupIndex}`;
+              return (
+                <div key={group.label} className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
+                  <p id={labelId} className={`m-0 ${eyebrow} text-rf-gold-deep`}>
+                    {group.label}
+                  </p>
+                  {/*
+                    Dots that wrap cleanly: each name carries its dot in a 20px slot on its left (-ml-5 pl-5) that sits
+                    in the 20px gap. At the start of a line that slot falls outside the list's box and is clipped
+                    (overflow-hidden), so no line begins with a dot. The 4px / 8px padding, cancelled by negative
+                    margins, keeps focus outlines and underlines inside the clipping box.
+                  */}
+                  <ul
+                    aria-labelledby={labelId}
+                    className="-my-2 -ml-1 flex list-none flex-wrap items-baseline gap-x-5 gap-y-1.5 overflow-hidden py-2 pl-1 pr-1"
+                  >
+                    {group.names.map((name, index) => (
+                      <li key={name} className="relative -ml-5 flex items-baseline pl-5">
+                        <span aria-hidden="true" className="absolute left-0 w-5 text-center text-rf-gold">
+                          ·
+                        </span>
+                        <a
+                          href={`${localizedPath(locale, "/ecosystem")}#${proofGroupSlugs[groupIndex][index]}`}
+                          className={`rounded-sm text-[17px] text-rf-ink decoration-rf-gold decoration-2 underline-offset-[6px] hover:underline focus-visible:underline ${focusRing}`}
+                        >
+                          {name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       {/* Services teaser */}

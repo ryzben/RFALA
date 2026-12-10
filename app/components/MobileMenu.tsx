@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronDown, ExternalLink, Menu, X } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -80,7 +81,8 @@ function MobileGroup({ item, onNavigate }: { item: NavItem & { groups: NavGroup[
   );
 }
 
-export function MobileMenu({ items, locale }: { items: NavItem[]; locale: Locale }) {
+/** `actions`: optional full-width buttons shown after the links (the headers pass "Book a consultation" and WhatsApp). */
+export function MobileMenu({ items, locale, actions }: { items: NavItem[]; locale: Locale; actions?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -138,6 +140,7 @@ export function MobileMenu({ items, locale }: { items: NavItem[]; locale: Locale
               )
             )}
           </div>
+          {actions ? <div className="mt-3 border-t border-white/10 pt-3">{actions}</div> : null}
           <div className="mt-3 border-t border-white/10 pt-3">
             <LanguageSwitcher locale={locale} />
           </div>

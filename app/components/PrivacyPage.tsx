@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MobileMenu } from "./MobileMenu";
 import { Footer } from "./ContentPage";
+import { MobileContactActions, WhatsAppIconLink } from "./site/WhatsApp";
 import {
   capabilitiesMobileItem,
   capabilitiesNav,
@@ -36,8 +37,20 @@ export function PrivacyPage({ dictionary, locale }: { dictionary: Messages; loca
             <Link href={localizedPath(locale, "/leadership")} className="hover:text-mint">{t.home.nav.leadership}</Link>
             <Link href={localizedPath(locale, "/ecosystem")} className="hover:text-mint">{t.nav.ecosystem}</Link>
             <Link href={localizedPath(locale, "/contact")} className="hover:text-mint">{t.nav.contact}</Link>
+            <WhatsAppIconLink strings={t.home.whatsapp} newTab={t.nav.productsMenu.newTab} className="inline-flex" />
           </div>
-          <MobileMenu items={navItems} locale={locale} />
+          <MobileMenu
+            items={navItems}
+            locale={locale}
+            actions={
+              <MobileContactActions
+                contactHref={localizedPath(locale, "/contact")}
+                bookLabel={t.home.bookConsultation}
+                strings={t.home.whatsapp}
+                newTab={t.nav.productsMenu.newTab}
+              />
+            }
+          />
         </nav>
       </header>
       <section className="mx-auto w-[min(820px,calc(100%-32px))] py-20">

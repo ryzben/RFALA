@@ -2,6 +2,7 @@ import { MobileMenu } from "../MobileMenu";
 import { advisoryPath, localizedPath, productsMobileItem, productsNav, studioMobileItem } from "../siteNav";
 import type { Locale, Messages } from "../siteNav";
 import { RfalaMark, RfalaWordmark } from "./RfalaMark";
+import { MobileContactActions, WhatsAppIconLink } from "./WhatsApp";
 import { focusRing, sitePages } from "./ui";
 import type { SitePageKey } from "./ui";
 
@@ -23,7 +24,7 @@ type SiteHeaderProps = {
 
 /**
  * Sticky header of the new design (docs/design/home-redesign-brief.md, section 2): orbit logo and wordmark,
- * the four pages in one pill bar with the current page highlighted, the EN / FR switch and "Book a consultation",
+ * the four pages in one pill bar with the current page highlighted, the EN / FR switch, the WhatsApp button and "Book a consultation",
  * which opens the contact page.
  * Below 1024 px the menu collapses into the site's mobile menu, which also lists the other pages and marks the current one.
  */
@@ -87,6 +88,7 @@ export function SiteHeader({ dictionary, locale, path, current }: SiteHeaderProp
               </a>
             ))}
           </div>
+          <WhatsAppIconLink strings={h.whatsapp} newTab={t.nav.productsMenu.newTab} className="hidden lg:inline-flex" />
           <a
             href={contactHref}
             aria-current={current === "contact" ? "page" : undefined}
@@ -94,7 +96,19 @@ export function SiteHeader({ dictionary, locale, path, current }: SiteHeaderProp
           >
             {h.bookConsultation}
           </a>
-          <MobileMenu items={mobileItems} locale={locale} />
+          <MobileMenu
+            items={mobileItems}
+            locale={locale}
+            actions={
+              <MobileContactActions
+                contactHref={contactHref}
+                bookLabel={h.bookConsultation}
+                strings={h.whatsapp}
+                newTab={t.nav.productsMenu.newTab}
+                contactCurrent={current === "contact"}
+              />
+            }
+          />
         </div>
       </div>
     </header>

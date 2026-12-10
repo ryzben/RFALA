@@ -1,8 +1,15 @@
 # Changelog
 
-## Unreleased: shorter home page
+## Unreleased: shorter home page, proof band, markets
 
 Branch `fix/home-remove-duplicates`.
+
+- Hero: "Dr. Abdellah Benaoussar" in "Led by…" links to /leadership (/fr/leadership).
+- The stats strip is replaced by a proof band (ivory, right after the hero). First row, four figures, each with a 2px gold rule on its left: 25+ years, 2 doctorates, 3 markets, 6 platforms (2 × 2 on tablet, 1 column on phones). Second row, after a sand divider: "SERVICES" (RFALA Studio · RFALA Institute) and "OUR PLATFORMS" (RFALA Voice · Islamic School Review · WaterAgent · Maroclist). Each name links to its card on /ecosystem, which now carries an id per card (`#rfala-voice`, …), and gets a gold underline on hover and focus.
+- Markets, USA first: the hero ends "In the USA, the Gulf and Morocco."; the vision band reads "…across the USA, the Gulf and Morocco." with "Active in the USA first, and growing across the Gulf and Morocco." (EN/FR).
+- Footer on every page: "RFALA Studio, RFALA Institute, RFALA Voice and Islamic School Review are trade names of RFALA LLC, a Florida limited liability company." (EN/FR).
+- WhatsApp on every page (EN/FR). Desktop header: a 40px round icon button with a thin gold outline and the green WhatsApp glyph (inline SVG), between the EN | FR switch and "Book a consultation"; light gold background on hover, gold focus ring, tooltip and accessible name "Chat with RFALA on WhatsApp" / "Discuter avec RFALA sur WhatsApp". It opens wa.me/19175822768 in a new tab with "Hello RFALA, I would like to discuss a project." / "Bonjour RFALA, je souhaite discuter d'un projet." prefilled. Mobile menu: full-width "Book a consultation" and "WhatsApp" buttons after the links. Code: `app/components/site/WhatsApp.tsx`, strings in `home.whatsapp`.
+- CSS fix: the global `a { text-decoration: none }` moved into `@layer base`, so Tailwind's `underline` classes work again. Links that were meant to be underlined now are: the hero's leader link, the inline links on the advisory page, product pages and the product-interest form's privacy note, and the hover underlines in the contact band.
 
 - Removed the Ecosystem section ("Six platforms. One standard of quality.", the six cards and "See the full ecosystem") and the Leadership section ("The people you meet are the people who build.", the four team cards and "Meet the leadership team") from the home page, EN and FR. Both repeated their own pages, /ecosystem and /leadership, which are unchanged.
 - Home page order is now: hero, proof strip, "Advise. Build. Teach.", "Quality first", vision/contact.

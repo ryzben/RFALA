@@ -33,11 +33,16 @@
       "language": "Language"
     },
     "bookConsultation": "Book a consultation",
+    "whatsapp": {
+      "label": "Chat with RFALA on WhatsApp",
+      "button": "WhatsApp",
+      "message": "Hello RFALA, I would like to discuss a project."
+    },
     "hero": {
       "eyebrow": "RFALA · CONSULTING · DATA · AI · SINCE 2006",
       "titleLead": "Big-firm consulting.",
       "titleAccent": "Built for small businesses.",
-      "subhead": "Strategy, data and technology with the rigor of a top consulting firm, at a price growing businesses can afford. In the USA and Morocco.",
+      "subhead": "Strategy, data and technology with the rigor of a top consulting firm, at a price growing businesses can afford. In the USA, the Gulf and Morocco.",
       "secondary": "Explore the ecosystem",
       "ledBy": "Led by",
       "leaderName": "Dr. Abdellah Benaoussar",
@@ -93,19 +98,29 @@
       "items": [
         {
           "value": "25+ years",
-          "label": "in enterprise data and solution architecture"
+          "label": "enterprise data and solution architecture"
+        },
+        {
+          "value": "2 doctorates",
+          "label": "in computer science and economics on the leadership team"
+        },
+        {
+          "value": "3 markets",
+          "label": "USA first, then the Gulf and Morocco · EN, FR, AR"
         },
         {
           "value": "6 platforms",
           "label": "designed, built and run in-house"
+        }
+      ],
+      "groups": [
+        {
+          "label": "SERVICES",
+          "names": ["RFALA Studio", "RFALA Institute"]
         },
         {
-          "value": "US & Morocco",
-          "label": "two markets, one team"
-        },
-        {
-          "value": "EN · FR · AR",
-          "label": "we work in three languages"
+          "label": "OUR PLATFORMS",
+          "names": ["RFALA Voice", "Islamic School Review", "WaterAgent", "Maroclist"]
         }
       ]
     },
@@ -196,8 +211,8 @@
     },
     "vision": {
       "label": "VISION",
-      "title": "Data and AI that solve real problems, from Morocco to the USA.",
-      "body": "In water, property, education and business. Have a challenge worth solving? Let’s talk.",
+      "title": "Data and AI that solve real problems, across the USA, the Gulf and Morocco.",
+      "body": "Active in the USA first, and growing across the Gulf and Morocco. Have a challenge worth solving? Let’s talk.",
       "cta": "Work with RFALA"
     },
     "more": {
@@ -859,6 +874,7 @@
     "contact": "Contact Us",
     "copyright": "Copyright 2026 RFALA LLC. All rights reserved.",
     "linkedin": "RFALA on LinkedIn",
-    "youtube": "RFALA Institute on YouTube"
+    "youtube": "RFALA Institute on YouTube",
+    "tradeNames": "RFALA Studio, RFALA Institute, RFALA Voice and Islamic School Review are trade names of RFALA LLC, a Florida limited liability company."
   }
 }

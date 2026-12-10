@@ -5,6 +5,8 @@ import type { Locale, Messages } from "../siteNav";
 import { cardBrands } from "./ui";
 
 export type EcosystemEntry = {
+  /** Id of the card on /ecosystem (`ecosystemAssets[].slug`). */
+  slug: string;
   name: string;
   href: string;
   external: boolean;
@@ -28,6 +30,7 @@ export function ecosystemEntries(t: Messages, locale: Locale): EcosystemEntry[] 
     const external = asset.href.startsWith("http");
     const lead = item.tagline ?? card.summary;
     return {
+      slug: asset.slug,
       name: item.name,
       href: external ? asset.href : localizedPath(locale, asset.href),
       external,
