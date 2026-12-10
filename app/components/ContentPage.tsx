@@ -32,8 +32,6 @@ type PageKind = "institute" | "vision";
  * `logo` is optional: a platform without one (RFALA Voice) shows its name in the logo box on /products.
  */
 export const ecosystemAssets: {
-  /** Id of the platform's card on /ecosystem, e.g. /ecosystem#rfala-voice (linked from the home proof band). */
-  slug: string;
   href: string;
   logo?: string;
   logoClassName: string;
@@ -42,7 +40,6 @@ export const ecosystemAssets: {
   accent?: EcosystemAccentKey;
 }[] = [
   {
-    slug: "wateragent",
     href: wateragentUrl,
     logo: "/assets/logos/wateragent.svg",
     logoClassName: "bg-white",
@@ -51,7 +48,6 @@ export const ecosystemAssets: {
     accent: "wateragent"
   },
   {
-    slug: "rfala-studio",
     href: studioUrl,
     logo: "/assets/logos/rfala-studio.svg",
     logoClassName: "border-studio-ink bg-studio-ink",
@@ -59,27 +55,23 @@ export const ecosystemAssets: {
     accent: "studio"
   },
   {
-    slug: "islamic-school-review",
     href: "https://islamicschoolreview.com",
     logo: "/assets/logos/islamic-school-review.svg",
     logoClassName: "bg-white",
     icon: SearchCheck
   },
   {
-    slug: "rfala-institute",
     href: "/institute",
     logo: "/assets/logos/rfala-institute.svg",
     logoClassName: "bg-ink",
     icon: GraduationCap
   },
   {
-    slug: "rfala-voice",
     href: voiceUrl,
     logoClassName: "bg-white",
     icon: PhoneCall
   },
   {
-    slug: "maroclist",
     href: "https://maroclist.com",
     logo: "/assets/logos/maroclist-logo2.jpg",
     logoClassName: "bg-white",
